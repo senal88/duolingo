@@ -8,7 +8,8 @@ import {
   type ConnectorStatus,
 } from '../../lib/skipConnectors'
 
-const errorText = (error: unknown) => (error instanceof Error ? error.message : String(error))
+const errorText = (error: unknown) =>
+  error instanceof Error ? error.message : String(error)
 
 /** Connect / reconnect / disconnect one toolkit for the signed-in user. */
 export function ConnectorButton({
@@ -34,7 +35,8 @@ export function ConnectorButton({
     setError(null)
     listConnectors()
       .then((all) => {
-        if (!cancelled) setStatus(all.find((c) => c.toolkit === toolkit)?.status ?? null)
+        if (!cancelled)
+          setStatus(all.find((c) => c.toolkit === toolkit)?.status ?? null)
       })
       .catch((e: unknown) => {
         if (!cancelled) setError(errorText(e))
@@ -51,7 +53,8 @@ export function ConnectorButton({
     const refresh = () => {
       listConnectors()
         .then((all) => {
-          if (!cancelled) setStatus(all.find((c) => c.toolkit === toolkit)?.status ?? null)
+          if (!cancelled)
+            setStatus(all.find((c) => c.toolkit === toolkit)?.status ?? null)
         })
         .catch(() => {
           // The next click or load reports it; a background refresh must not.
