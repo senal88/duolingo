@@ -207,11 +207,8 @@ export default function PraticarOuvir() {
         </>
       )}
 
-      <p className="text-[11px] leading-relaxed text-muted-foreground">
-        As frases vêm do conteúdo das trilhas.{' '}
-        {usandoLuiz
-          ? 'Voz ativa: Luiz Sena (Avatar Lab), trocável em Ajustes.'
-          : 'A voz é a do próprio navegador, em inglês.'}
+      <p className="text-[11px] text-muted-foreground">
+        {usandoLuiz ? 'Voz: Luiz Sena' : 'Voz: navegador'}
       </p>
     </div>
   )

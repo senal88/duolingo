@@ -32,6 +32,7 @@ export interface VozDisponivel {
 
 export interface OpcoesFala {
   rate?: number
+  onErro?: () => void
 }
 
 /** Lista as vozes nativas do navegador, priorizando inglês (en-US/en-GB). */
@@ -101,7 +102,7 @@ export const resolverVoz = (
 let vozPreferida: string | null = VOZ_LUIZ_AVATAR_LAB_URI
 
 export const definirVozPreferida = (uri: string | null): void => {
-  vozPreferida = uri ?? VOZ_LUIZ_AVATAR_LAB_URI
+  vozPreferida = uri || VOZ_LUIZ_AVATAR_LAB_URI
 }
 
 export const vozPreferidaAtual = (): string | null => vozPreferida
@@ -161,23 +162,26 @@ const falarPeloNavegador = (
 }
 
 /** Reproduz um trecho curto da gravação original em PT-BR do Avatar Lab. */
-export const tocarAmostraOriginalLuiz = (): void => {
+export const tocarAmostraOriginalLuiz = (onErro?: () => void): void => {
   pararFala()
-  if (typeof window === 'undefined' || typeof Audio === 'undefined') return
+  if (typeof window === 'undefined' || typeof Audio === 'undefined') {
+    onErro?.()
+    return
+  }
   try {
     const audio = new Audio(VOZ_LUIZ_AMOSTRA_ORIGINAL_URL)
     audioAtivo = audio
+    const falhou = () => {
+      if (audioAtivo === audio) audioAtivo = null
+      onErro?.()
+    }
     audio.onended = () => {
       if (audioAtivo === audio) audioAtivo = null
     }
-    audio.onerror = () => {
-      if (audioAtivo === audio) audioAtivo = null
-    }
-    void audio.play().catch(() => {
-      if (audioAtivo === audio) audioAtivo = null
-    })
+    audio.onerror = falhou
+    void audio.play().catch(falhou)
   } catch {
-    /* navegador bloqueou reprodução */
+    onErro?.()
   }
 }
 
@@ -205,6 +209,7 @@ export const falarComVoz = (
         audioAtivo = audio
         const cairParaNavegador = () => {
           if (audioAtivo === audio) audioAtivo = null
+          opcoes?.onErro?.()
           falarPeloNavegador(texto, VOZ_NAVEGADOR_AUTO_URI, taxa)
         }
         audio.onended = () => {

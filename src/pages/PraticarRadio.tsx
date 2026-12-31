@@ -244,11 +244,9 @@ export default function PraticarRadio() {
         </ul>
       </div>
 
-      <p className="text-[11px] leading-relaxed text-muted-foreground">
-        {units.length} unidades no curso.{' '}
-        {ehVozAvatarLuiz(state.vozUri)
-          ? 'Voz ativa: Luiz Sena (Avatar Lab), configurável em Ajustes.'
-          : 'A voz é a do navegador, em inglês — no celular, o sotaque pode variar conforme o sistema.'}
+      <p className="text-[11px] text-muted-foreground">
+        {units.length} unidades ·{' '}
+        {ehVozAvatarLuiz(state.vozUri) ? 'Voz: Luiz Sena' : 'Voz: navegador'}
       </p>
     </div>
   )

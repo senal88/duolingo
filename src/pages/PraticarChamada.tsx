@@ -341,10 +341,8 @@ export default function PraticarChamada() {
         ))}
       </div>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
-        {ehVozAvatarLuiz(state.vozUri)
-          ? 'Falando com a voz configurada em Ajustes (Luiz Sena · Avatar Lab). Nenhum áudio seu é gravado ou enviado.'
-          : 'A Lily fala pelo sintetizador do navegador. Nenhum áudio seu é gravado ou enviado.'}
+      <p className="mt-4 text-[11px] text-muted-foreground">
+        {ehVozAvatarLuiz(state.vozUri) ? 'Voz: Luiz Sena' : 'Voz: navegador'}
       </p>
     </div>
   )

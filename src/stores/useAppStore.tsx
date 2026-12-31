@@ -310,7 +310,12 @@ export const carregarEstado = (): AppState => {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return estadoInicial()
     const salvo = JSON.parse(raw) as Partial<AppState>
-    return { ...estadoInicial(), ...salvo, versao: VERSAO_ESTADO }
+    return {
+      ...estadoInicial(),
+      ...salvo,
+      vozUri: salvo.vozUri || VOZ_LUIZ_AVATAR_LAB_URI,
+      versao: VERSAO_ESTADO,
+    }
   } catch {
     return estadoInicial()
   }
@@ -339,7 +344,13 @@ export const lerBackup = (): AppState | null => {
     const raw = localStorage.getItem(BACKUP_KEY)
     if (!raw) return null
     const parsed = JSON.parse(raw)
-    return parsed?.estado ? { ...estadoInicial(), ...parsed.estado } : null
+    return parsed?.estado
+      ? {
+          ...estadoInicial(),
+          ...parsed.estado,
+          vozUri: parsed.estado.vozUri || VOZ_LUIZ_AVATAR_LAB_URI,
+        }
+      : null
   } catch {
     return null
   }
@@ -962,7 +973,12 @@ const reduzir = (estado: AppState, action: Action): AppState => {
       }
 
     case 'IMPORTAR_ESTADO':
-      return { ...estadoInicial(), ...action.payload, versao: VERSAO_ESTADO }
+      return {
+        ...estadoInicial(),
+        ...action.payload,
+        vozUri: action.payload.vozUri || VOZ_LUIZ_AVATAR_LAB_URI,
+        versao: VERSAO_ESTADO,
+      }
 
     case 'TICK':
       return { ...recarregarEnergia(estado), liga: atualizarLiga(estado) }
