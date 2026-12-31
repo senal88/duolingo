@@ -1,12 +1,5 @@
 import * as React from 'react'
-import {
-  ArrowLeft,
-  Trophy,
-  CalendarDays,
-  Award,
-  Users,
-  Settings,
-} from 'lucide-react'
+import { Trophy, CalendarDays, Award, Users, Settings } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Barra, Cartao, Etiqueta, Numero } from '@/components/ui/Primitivos'
 import { Botao } from '@/components/ui/Botao'
@@ -19,6 +12,7 @@ import useAppStore, {
 import { achievements, monthlyChallenge } from '@/data/mechanics'
 import { lastNDays, weekdayShort } from '@/lib/dates'
 import { cn } from '@/lib/utils'
+import { CartaoConta } from '@/components/conta/CartaoConta'
 
 export default function Perfil() {
   const { state } = useAppStore()
@@ -62,6 +56,8 @@ export default function Perfil() {
         </Link>
       </header>
 
+      <CartaoConta />
+
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         <Cartao className="p-3">
           <Numero valor={state.xp} rotulo="XP total" tom="brand" />
@@ -77,7 +73,6 @@ export default function Perfil() {
         </Cartao>
       </div>
 
-      {/* Desafio do mês */}
       <Link to="/missoes" className="block">
         <Cartao className="border-brand/30 bg-brand-soft/40 transition-colors hover:bg-brand-soft/70">
           <div className="flex items-start justify-between gap-3">
@@ -103,7 +98,6 @@ export default function Perfil() {
         </Cartao>
       </Link>
 
-      {/* Missão com amigo */}
       <Link to="/praticar/amigo" className="block">
         <Cartao className="transition-colors hover:bg-muted/40">
           <div className="flex items-start justify-between gap-3">
@@ -133,7 +127,6 @@ export default function Perfil() {
         </Cartao>
       </Link>
 
-      {/* Semana */}
       <Cartao>
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -344,5 +337,3 @@ function rotuloTipo(tipo: string): string {
     }[tipo] ?? tipo
   )
 }
-
-export { ArrowLeft }
