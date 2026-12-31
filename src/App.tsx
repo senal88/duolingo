@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { ProvedorPaleta } from './lib/paleta'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -28,35 +29,45 @@ import NaoEncontrado from './pages/NaoEncontrado'
 const App = () => (
   <BrowserRouter>
     <AppProvider>
-      <SyncProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<Trilha />} />
-              <Route path="/praticar" element={<Praticar />} />
-              <Route path="/praticar/palavras" element={<PraticarPalavras />} />
-              <Route path="/praticar/conversa" element={<PraticarConversa />} />
-              <Route path="/praticar/ouvir" element={<PraticarOuvir />} />
-              <Route path="/praticar/radio" element={<PraticarRadio />} />
-              <Route path="/praticar/chamada" element={<PraticarChamada />} />
-              <Route path="/praticar/amigo" element={<PraticarAmigo />} />
-              <Route path="/missoes" element={<Missoes />} />
-              <Route path="/liga" element={<Liga />} />
-              <Route path="/loja" element={<Loja />} />
-              <Route path="/perfil" element={<Perfil />} />
-              <Route path="/conquistas" element={<Conquistas />} />
-              <Route path="/ajustes" element={<Ajustes />} />
-              <Route path="/conta" element={<Conta />} />
-            </Route>
-            <Route path="/licao/:id" element={<Licao />} />
-            <Route path="/historia/:id" element={<Historia />} />
-            <Route path="/redefinir" element={<Redefinir />} />
-            <Route path="*" element={<NaoEncontrado />} />
-          </Routes>
-        </TooltipProvider>
-      </SyncProvider>
+      {/* A paleta lê/espelha state.paleta da store, então precisa ficar
+          DENTRO do AppProvider (era a causa do crash na "/"). */}
+      <ProvedorPaleta>
+        <SyncProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
+            <Routes>
+              <Route element={<Layout />}>
+                <Route path="/" element={<Trilha />} />
+                <Route path="/praticar" element={<Praticar />} />
+                <Route
+                  path="/praticar/palavras"
+                  element={<PraticarPalavras />}
+                />
+                <Route
+                  path="/praticar/conversa"
+                  element={<PraticarConversa />}
+                />
+                <Route path="/praticar/ouvir" element={<PraticarOuvir />} />
+                <Route path="/praticar/radio" element={<PraticarRadio />} />
+                <Route path="/praticar/chamada" element={<PraticarChamada />} />
+                <Route path="/praticar/amigo" element={<PraticarAmigo />} />
+                <Route path="/missoes" element={<Missoes />} />
+                <Route path="/liga" element={<Liga />} />
+                <Route path="/loja" element={<Loja />} />
+                <Route path="/perfil" element={<Perfil />} />
+                <Route path="/conquistas" element={<Conquistas />} />
+                <Route path="/ajustes" element={<Ajustes />} />
+                <Route path="/conta" element={<Conta />} />
+              </Route>
+              <Route path="/licao/:id" element={<Licao />} />
+              <Route path="/historia/:id" element={<Historia />} />
+              <Route path="/redefinir" element={<Redefinir />} />
+              <Route path="*" element={<NaoEncontrado />} />
+            </Routes>
+          </TooltipProvider>
+        </SyncProvider>
+      </ProvedorPaleta>
     </AppProvider>
   </BrowserRouter>
 )
