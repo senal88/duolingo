@@ -149,7 +149,7 @@ const estadoInicial = (): AppState => {
   const semana = weekStart()
   return {
     perfil: { nome: 'Você', desde: hoje, avatar: 'V' },
-    plano: 'free',
+    plano: 'super',
     xp: 0,
     gems: 120,
     energia: ENERGY_MAX,
