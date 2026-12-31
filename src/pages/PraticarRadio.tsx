@@ -134,9 +134,11 @@ export default function PraticarRadio() {
             xp: Math.min(20, ouvidas * 2),
             exercises: [],
           },
-          acertos: ouvidas,
+          acertos: 0,
           erros: 0,
           tipo: 'revisao',
+          perfeita: false,
+          xpReal: 0,
         },
       })
     }

@@ -94,6 +94,8 @@ export default function PraticarOuvir() {
                 acertos,
                 erros: total - acertos,
                 tipo: 'revisao',
+                perfeita: acertos === total,
+                xpReal: xp,
               },
             })
             navigate('/praticar')

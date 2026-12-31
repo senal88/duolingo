@@ -90,6 +90,8 @@ export default function PraticarConversa() {
           acertos: otimas,
           erros: notas.filter((n) => n === 'fraco').length,
           tipo: 'revisao',
+          perfeita: otimas === roteiro.turnos.length,
+          xpReal: xp,
         },
       })
       tocarSom('conclusao')

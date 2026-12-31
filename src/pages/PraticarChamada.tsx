@@ -217,6 +217,8 @@ export default function PraticarChamada() {
                   acertos: otimas,
                   erros: roteiro.length - otimas,
                   tipo: 'revisao',
+                  perfeita: otimas === roteiro.length,
+                  xpReal: xp,
                 },
               })
               navigate('/praticar')
