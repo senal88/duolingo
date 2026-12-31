@@ -5,6 +5,7 @@
 
 import type { Exercise, Lesson } from '@/data/curriculum'
 import { temasProntos, type TemaDef } from '@/data/temas'
+import { temaDeNomeLivre } from '@/lib/temaLivre'
 import useAppStore, { type TrilhaCustom } from '@/stores/useAppStore'
 import { cn } from '@/lib/utils'
 import { Botao } from '@/components/ui/Botao'
@@ -158,7 +159,7 @@ const normalizar = (s: string) =>
     .trim()
 
 /** Dicionário embutido EN→PT usado para traduzir palavras dos trechos. */
-const dicionario: Record<string, string> = {
+export const dicionario: Record<string, string> = {
   hello: 'olá',
   hi: 'oi',
   hey: 'ei',
@@ -719,34 +720,10 @@ export const trilhaDeTema = (tema: TemaDef, titulo?: string): PlanoTrilha =>
     3,
   )
 
-/** Tema livre: usa o nome do tema como contexto e busca palavras relacionadas
-    no dicionário embutido; sem match suficiente, cai para frases genéricas. */
-export const vocabDeTemaLivre = (nome: string): TemaDef => {
-  const palavras = nome
-    .toLowerCase()
-    .split(/[\s,]+/)
-    .filter(Boolean)
-  const vocab = Object.entries(dicionario)
-    .filter(([en]) => palavras.some((p) => en.includes(p) || p.includes(en)))
-    .slice(0, 8)
-    .map(([en, pt]) => ({ en, pt }))
-  return {
-    id: `livre-${normalizarId(nome)}`,
-    titulo: nome,
-    glyph: '✨',
-    vocab,
-    // Frases conversacionais genéricas que funcionam com qualquer tema.
-    frases: [
-      {
-        en: 'I want to talk about it.',
-        pt: `Eu quero falar sobre ${nome.toLowerCase()}.`,
-      },
-      { en: 'Tell me more about it.', pt: 'Me conte mais sobre isso.' },
-      { en: 'That sounds great to me.', pt: 'Isso parece ótimo para mim.' },
-      { en: 'What do you think about it?', pt: 'O que você acha disso?' },
-    ],
-  }
-}
+/** Tema livre: delega ao motor de domínios semânticos (src/lib/temaLivre.ts),
+    que cruza o tema digitado com vocabulário curado e compõe frases variadas.
+    Mantém a assinatura antiga para compatibilidade. */
+export const vocabDeTemaLivre = (nome: string): TemaDef => temaDeNomeLivre(nome)
 
 /* ---------- interface da seção Ultra Max (usada pela Trilha) ---------- */
 
