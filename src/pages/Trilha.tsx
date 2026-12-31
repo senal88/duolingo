@@ -9,10 +9,13 @@ import {
   BookOpen,
   Quote,
   Gift,
+  UserPlus,
 } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
 import { Barra, Cartao, Dialogo, Etiqueta } from '@/components/ui/Primitivos'
 import { AvisoPlano } from '@/components/aula/Anuncio'
+import { SecaoUltraMax } from '@/components/ultra/UltraMax'
+import { temSessao } from '@/lib/backend'
 import useAppStore, {
   proximaLicao,
   xpDoDia,
@@ -36,6 +39,8 @@ export default function Trilha() {
   const { state } = useAppStore()
   const navigate = useNavigate()
   const [guia, setGuia] = React.useState<string | null>(null)
+  // Sessão lida uma vez por montagem: banner aparece só para visitante.
+  const [logado] = React.useState(() => temSessao())
 
   const proximo = React.useMemo(() => proximaLicao(state), [state])
   const xpHoje = xpDoDia(state)
@@ -86,6 +91,37 @@ export default function Trilha() {
       </section>
 
       <AvisoPlano />
+
+      {/* Banner de cadastro (visitante sem sessão) */}
+      {!logado ? (
+        <Link
+          to="/conta"
+          className="surface flex items-center gap-3 border-brand/40 bg-brand-soft/60 p-4 transition-colors hover:bg-brand-soft"
+        >
+          <span
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-brand text-brand-foreground"
+            aria-hidden="true"
+          >
+            <UserPlus className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[14px] font-semibold text-brand-strong">
+              Crie sua conta grátis
+            </span>
+            <span className="block text-[12px] text-foreground/75">
+              Salve seu progresso, XP e conquistas em qualquer aparelho. Sem
+              verificação de e-mail — leva segundos.
+            </span>
+          </span>
+          <ChevronRight
+            className="h-4 w-4 shrink-0 text-brand-strong"
+            aria-hidden="true"
+          />
+        </Link>
+      ) : null}
+
+      {/* Ultra Max — trilha customizada, sempre ativa */}
+      <SecaoUltraMax />
 
       {/* Continuar */}
       {proximo ? (

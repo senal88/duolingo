@@ -5,7 +5,7 @@
 
 import type { Exercise, Lesson } from '@/data/curriculum'
 import { temasProntos, type TemaDef } from '@/data/temas'
-import { useAppStore, type TrilhaCustom } from '@/stores/useAppStore'
+import useAppStore, { type TrilhaCustom } from '@/stores/useAppStore'
 import { cn } from '@/lib/utils'
 import { Botao } from '@/components/ui/Botao'
 import { Cartao, Dialogo, Etiqueta } from '@/components/ui/Primitivos'

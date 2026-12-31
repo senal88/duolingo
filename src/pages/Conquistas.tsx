@@ -84,7 +84,7 @@ export default function Conquistas() {
                 </div>
                 <div className="mt-auto flex flex-wrap gap-1.5">
                   {ok ? (
-                    <Etiqueta tom="positivo">Desbloqueada</Etiqueta>
+                    <Etiqueta tom="sucesso">Desbloqueada</Etiqueta>
                   ) : (
                     <Etiqueta tom="neutro">Bloqueada</Etiqueta>
                   )}
