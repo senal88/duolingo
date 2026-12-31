@@ -23,9 +23,16 @@ import { SeletorPaleta } from '@/lib/paleta'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
 import {
+  VOZ_LUIZ_AVATAR_LAB_URI,
+  VOZ_LUIZ_META,
+  VOZ_NAVEGADOR_AUTO_URI,
   aoCarregarVozes,
+  ehVozAvatarLuiz,
   falarComVoz,
   listarVozes,
+  pararFala,
+  suportaVozNoApp,
+  tocarAmostraOriginalLuiz,
   type VozDisponivel,
 } from '@/lib/voz'
 
@@ -42,14 +49,22 @@ export default function Ajustes() {
   const [texto, setTexto] = React.useState('')
   const [erroImport, setErroImport] = React.useState<string | null>(null)
   const [vozes, setVozes] = React.useState<VozDisponivel[]>(() => listarVozes())
-  const [vozUri, setVozUri] = React.useState<string | null>(
-    state.vozUri ?? null,
+  const [vozUri, setVozUri] = React.useState<string>(
+    state.vozUri ?? VOZ_LUIZ_AVATAR_LAB_URI,
   )
-  const suportaVoz =
-    typeof window !== 'undefined' && 'speechSynthesis' in window
+  const suportaVoz = suportaVozNoApp()
+  const usandoLuiz = ehVozAvatarLuiz(vozUri)
 
   React.useEffect(() => {
-    return aoCarregarVozes(() => setVozes(listarVozes()))
+    setVozUri(state.vozUri ?? VOZ_LUIZ_AVATAR_LAB_URI)
+  }, [state.vozUri])
+
+  React.useEffect(() => {
+    const parar = aoCarregarVozes(() => setVozes(listarVozes()))
+    return () => {
+      parar()
+      pararFala()
+    }
   }, [])
 
   React.useEffect(() => {
@@ -255,12 +270,18 @@ export default function Ajustes() {
       </Cartao>
 
       <Cartao>
-        <p className="flex items-center gap-1.5 text-[13px] font-semibold">
-          <Mic className="h-3.5 w-3.5" /> Voz dos exercícios
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="flex items-center gap-1.5 text-[13px] font-semibold">
+            <Mic className="h-3.5 w-3.5" /> Voz dos exercícios
+          </p>
+          {usandoLuiz ? (
+            <Etiqueta tom="marca">Avatar Lab · padrão</Etiqueta>
+          ) : null}
+        </div>
         <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
-          Vozes nativas do navegador, sem serviço externo. Escolha a que soa
-          melhor para você — vale para todos os exercícios que falam.
+          Por padrão o app fala com a voz gravada do Luiz no projeto Avatar Lab
+          (clonada localmente, sem API paga). Você pode alternar para qualquer
+          voz nativa do navegador quando quiser.
         </p>
         {suportaVoz ? (
           <>
@@ -273,20 +294,29 @@ export default function Ajustes() {
             <div className="mt-1 flex gap-2">
               <select
                 id="voz-seletor"
-                value={vozUri ?? ''}
+                value={vozUri}
                 onChange={(e) => {
-                  const uri = e.target.value || null
+                  const uri = e.target.value || VOZ_LUIZ_AVATAR_LAB_URI
                   setVozUri(uri)
                   dispatch({ type: 'DEFINIR_VOZ', payload: uri })
                 }}
                 className="min-w-0 flex-1 rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <option value="">Automática (melhor voz de inglês)</option>
-                {vozes.map((v) => (
-                  <option key={v.uri} value={v.uri}>
-                    {v.nome} ({v.lang})
-                  </option>
-                ))}
+                <option value={VOZ_LUIZ_AVATAR_LAB_URI}>
+                  Luiz Sena · Avatar Lab (padrão · voz gravada)
+                </option>
+                <option value={VOZ_NAVEGADOR_AUTO_URI}>
+                  Automática do navegador (melhor voz de inglês)
+                </option>
+                {vozes.length ? (
+                  <optgroup label="Vozes nativas do navegador">
+                    {vozes.map((v) => (
+                      <option key={v.uri} value={v.uri}>
+                        {v.nome} ({v.lang})
+                      </option>
+                    ))}
+                  </optgroup>
+                ) : null}
               </select>
               <Botao
                 tamanho="sm"
@@ -297,17 +327,35 @@ export default function Ajustes() {
                 Testar
               </Botao>
             </div>
-            {!vozes.length ? (
+            {usandoLuiz ? (
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-brand/25 bg-brand-soft/40 px-3 py-2">
+                <p className="text-[11px] leading-snug text-foreground/80">
+                  {VOZ_LUIZ_META.totalClipes} frases gravadas em inglês (Avatar
+                  Lab · tomada{' '}
+                  <span className="font-mono">
+                    {VOZ_LUIZ_META.assetSha256Curto}
+                  </span>
+                  ). Textos colados livres usam fallback automático em inglês.
+                </p>
+                <Botao
+                  tamanho="sm"
+                  variante="quieto"
+                  onClick={() => tocarAmostraOriginalLuiz()}
+                >
+                  Ouvir original (PT-BR)
+                </Botao>
+              </div>
+            ) : !vozes.length ? (
               <p className="mt-2 text-[12px] text-muted-foreground">
-                Nenhuma voz encontrada ainda — alguns navegadores só listam as
-                vozes depois do primeiro uso.
+                Nenhuma voz nativa listada ainda — alguns navegadores só listam
+                as vozes depois do primeiro uso.
               </p>
             ) : null}
           </>
         ) : (
           <p className="mt-3 text-[12px] text-muted-foreground">
-            Este navegador não oferece síntese de voz; os exercícios continuam
-            com o texto na tela.
+            Este navegador não oferece áudio nem síntese de voz; os exercícios
+            continuam com o texto na tela.
           </p>
         )}
       </Cartao>

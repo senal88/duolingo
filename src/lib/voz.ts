@@ -1,6 +1,25 @@
-/* Vozes do navegador (Web Speech API) — decisão do projeto: NÃO usar
-   ElevenLabs nem outra API paga. A voz escolhida em Ajustes é usada em todos
-   os pontos do app que falam (perguntas, respostas, frases, modelos). */
+/* Voz gravada no projeto Avatar Lab (Luiz Sena) + fallback para vozes nativas
+   do navegador (Web Speech API) — decisão do projeto: NÃO usar ElevenLabs nem
+   outra API paga. A voz escolhida em Ajustes vale para todos os pontos do app
+   que falam (perguntas, respostas, frases, modelos, rádio e chamada). */
+
+import {
+  VOZ_LUIZ_AMOSTRA_ORIGINAL_URL,
+  VOZ_LUIZ_AVATAR_LAB_URI,
+  VOZ_LUIZ_META,
+  VOZ_NAVEGADOR_AUTO_URI,
+  ehVozAvatarLuiz,
+  resolverAudioLuiz,
+} from '@/lib/vozAvatarLuiz'
+
+export {
+  VOZ_LUIZ_AMOSTRA_ORIGINAL_URL,
+  VOZ_LUIZ_AVATAR_LAB_URI,
+  VOZ_LUIZ_META,
+  VOZ_NAVEGADOR_AUTO_URI,
+  ehVozAvatarLuiz,
+  resolverAudioLuiz,
+}
 
 export interface VozDisponivel {
   /** voiceURI — identificador estável da voz */
@@ -11,7 +30,11 @@ export interface VozDisponivel {
   prioridade: number
 }
 
-/** Lista as vozes do navegador, priorizando inglês (en-US/en-GB). */
+export interface OpcoesFala {
+  rate?: number
+}
+
+/** Lista as vozes nativas do navegador, priorizando inglês (en-US/en-GB). */
 export const listarVozes = (): VozDisponivel[] => {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return []
   const vozes = window.speechSynthesis.getVoices()
@@ -42,7 +65,12 @@ export const aoCarregarVozes = (cb: () => void): (() => void) => {
   return () => synth.removeEventListener('voiceschanged', cb)
 }
 
-/** Resolve a voz escolhida (ou a melhor voz de inglês disponível). */
+/** Indica se o ambiente pode reproduzir áudio gravado ou síntese de voz. */
+export const suportaVozNoApp = (): boolean =>
+  typeof window !== 'undefined' &&
+  (typeof Audio !== 'undefined' || 'speechSynthesis' in window)
+
+/** Resolve a voz nativa escolhida (ou a melhor voz de inglês disponível). */
 export const resolverVoz = (
   uriEscolhida?: string | null,
 ): SpeechSynthesisVoice | null => {
@@ -50,7 +78,11 @@ export const resolverVoz = (
     return null
   const vozes = window.speechSynthesis.getVoices()
   if (!vozes.length) return null
-  if (uriEscolhida) {
+  if (
+    uriEscolhida &&
+    uriEscolhida !== VOZ_LUIZ_AVATAR_LAB_URI &&
+    uriEscolhida !== VOZ_NAVEGADOR_AUTO_URI
+  ) {
     const exata = vozes.find((v) => v.voiceURI === uriEscolhida)
     if (exata) return exata
   }
@@ -64,33 +96,131 @@ export const resolverVoz = (
   return [...vozes].sort((a, b) => pontuar(a) - pontuar(b))[0] ?? null
 }
 
-/** Guarda a voz preferida (definida em Ajustes) para uso global no app. */
-let vozPreferida: string | null = null
+/** Guarda a voz preferida (definida em Ajustes) para uso global no app.
+    Padrão: voz gravada do Luiz Sena (Avatar Lab). */
+let vozPreferida: string | null = VOZ_LUIZ_AVATAR_LAB_URI
 
 export const definirVozPreferida = (uri: string | null): void => {
-  vozPreferida = uri
+  vozPreferida = uri ?? VOZ_LUIZ_AVATAR_LAB_URI
 }
 
 export const vozPreferidaAtual = (): string | null => vozPreferida
 
-/** Fala um texto com a voz configurada (padrão: melhor voz de inglês). */
-export const falarComVoz = (
-  texto: string,
-  uriEscolhida?: string | null,
-): void => {
-  const alvo = uriEscolhida ?? vozPreferida
+/** Referência ao áudio em reprodução para interromper sem sobreposição. */
+let audioAtivo: HTMLAudioElement | null = null
+
+/** Interrompe imediatamente qualquer áudio gravado ou fala do navegador. */
+export const pararFala = (): void => {
+  if (audioAtivo) {
+    try {
+      audioAtivo.onended = null
+      audioAtivo.onerror = null
+      audioAtivo.pause()
+      audioAtivo.currentTime = 0
+    } catch {
+      /* ignora erro ao interromper reprodução */
+    }
+    audioAtivo = null
+  }
   try {
-    if (!('speechSynthesis' in window) || !texto) return
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel()
+    }
+  } catch {
+    /* sem síntese de voz */
+  }
+}
+
+const falarPeloNavegador = (
+  texto: string,
+  uri?: string | null,
+  rate = 0.9,
+): void => {
+  try {
+    if (
+      typeof window === 'undefined' ||
+      !('speechSynthesis' in window) ||
+      !texto
+    ) {
+      return
+    }
     window.speechSynthesis.cancel()
     const fala = new SpeechSynthesisUtterance(texto)
-    const voz = resolverVoz(alvo)
+    const voz = resolverVoz(uri)
     if (voz) {
       fala.voice = voz
       fala.lang = voz.lang
+    } else {
+      fala.lang = 'en-US'
     }
-    fala.rate = 0.9
+    fala.rate = rate
     window.speechSynthesis.speak(fala)
   } catch {
     /* sem síntese de voz: o texto continua visível */
   }
+}
+
+/** Reproduz um trecho curto da gravação original em PT-BR do Avatar Lab. */
+export const tocarAmostraOriginalLuiz = (): void => {
+  pararFala()
+  if (typeof window === 'undefined' || typeof Audio === 'undefined') return
+  try {
+    const audio = new Audio(VOZ_LUIZ_AMOSTRA_ORIGINAL_URL)
+    audioAtivo = audio
+    audio.onended = () => {
+      if (audioAtivo === audio) audioAtivo = null
+    }
+    audio.onerror = () => {
+      if (audioAtivo === audio) audioAtivo = null
+    }
+    void audio.play().catch(() => {
+      if (audioAtivo === audio) audioAtivo = null
+    })
+  } catch {
+    /* navegador bloqueou reprodução */
+  }
+}
+
+/** Fala um texto com a voz configurada (padrão: voz gravada do Luiz no Avatar
+    Lab; fallback automático para a melhor voz em inglês do navegador). */
+export const falarComVoz = (
+  texto: string,
+  uriEscolhida?: string | null,
+  opcoes?: OpcoesFala,
+): void => {
+  if (!texto || typeof window === 'undefined') return
+  const alvo = uriEscolhida === undefined ? vozPreferida : uriEscolhida
+  const taxa = opcoes?.rate ?? 0.94
+
+  pararFala()
+
+  if (ehVozAvatarLuiz(alvo)) {
+    const urlClipe = resolverAudioLuiz(texto)
+    if (urlClipe && typeof Audio !== 'undefined') {
+      try {
+        const audio = new Audio(urlClipe)
+        audio.preload = 'auto'
+        // Mantém velocidade natural para a voz gravada (próximo de 1.0x)
+        audio.playbackRate = Math.min(1.15, Math.max(0.85, taxa + 0.04))
+        audioAtivo = audio
+        const cairParaNavegador = () => {
+          if (audioAtivo === audio) audioAtivo = null
+          falarPeloNavegador(texto, VOZ_NAVEGADOR_AUTO_URI, taxa)
+        }
+        audio.onended = () => {
+          if (audioAtivo === audio) audioAtivo = null
+        }
+        audio.onerror = cairParaNavegador
+        void audio.play().catch(cairParaNavegador)
+        return
+      } catch {
+        /* cai para o sintetizador do navegador abaixo */
+      }
+    }
+    // Frase fora do catálogo gravado (ex.: texto colado no Ultra Max)
+    falarPeloNavegador(texto, VOZ_NAVEGADOR_AUTO_URI, taxa)
+    return
+  }
+
+  falarPeloNavegador(texto, alvo, taxa)
 }

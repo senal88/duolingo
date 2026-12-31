@@ -6,10 +6,15 @@ import { Barra, Etiqueta } from '@/components/ui/Primitivos'
 import useAppStore from '@/stores/useAppStore'
 import { cn } from '@/lib/utils'
 import { tocarSom } from '@/lib/som'
-import { resolverVoz, vozPreferidaAtual } from '@/lib/voz'
+import {
+  ehVozAvatarLuiz,
+  falarComVoz,
+  pararFala,
+  suportaVozNoApp,
+} from '@/lib/voz'
 
-/* Treino de escuta: o navegador lê a frase em inglês, você escolhe qual ouviu.
-   Sem serviço externo e sem guardar áudio. */
+/* Treino de escuta: fala a frase em inglês usando a voz preferida
+   (padrão: voz gravada do Luiz no Avatar Lab; alternativa: voz do navegador). */
 
 const frases: string[] = [
   'My name is Ana and I am from Brazil.',
@@ -25,32 +30,18 @@ const frases: string[] = [
 ]
 
 export function falarIngles(texto: string, taxa = 0.92) {
-  try {
-    if (!('speechSynthesis' in window) || !texto) return
-    window.speechSynthesis.cancel()
-    const u = new SpeechSynthesisUtterance(texto)
-    const voz = resolverVoz(vozPreferidaAtual())
-    if (voz) {
-      u.voice = voz
-      u.lang = voz.lang
-    } else {
-      u.lang = 'en-US'
-    }
-    u.rate = taxa
-    window.speechSynthesis.speak(u)
-  } catch {
-    /* sem voz disponível */
-  }
+  falarComVoz(texto, undefined, { rate: taxa })
 }
 
 export default function PraticarOuvir() {
   const navigate = useNavigate()
-  const { dispatch } = useAppStore()
+  const { state, dispatch } = useAppStore()
   const [rodada, setRodada] = React.useState(0)
   const [acertos, setAcertos] = React.useState(0)
   const [escolha, setEscolha] = React.useState<string | null>(null)
   const [fim, setFim] = React.useState(false)
-  const [suportado] = React.useState(() => 'speechSynthesis' in window)
+  const [suportado] = React.useState(() => suportaVozNoApp())
+  const usandoLuiz = ehVozAvatarLuiz(state.vozUri)
 
   const total = 6
 
@@ -68,7 +59,10 @@ export default function PraticarOuvir() {
   React.useEffect(() => {
     if (fim || !suportado) return
     const t = setTimeout(() => falarIngles(rodadaAtual.alvo), 320)
-    return () => clearTimeout(t)
+    return () => {
+      clearTimeout(t)
+      pararFala()
+    }
   }, [rodada, fim, suportado, rodadaAtual.alvo])
 
   if (fim) {
@@ -214,8 +208,10 @@ export default function PraticarOuvir() {
       )}
 
       <p className="text-[11px] leading-relaxed text-muted-foreground">
-        As frases vêm do conteúdo das trilhas. A voz é a do próprio navegador,
-        em inglês.
+        As frases vêm do conteúdo das trilhas.{' '}
+        {usandoLuiz
+          ? 'Voz ativa: Luiz Sena (Avatar Lab), trocável em Ajustes.'
+          : 'A voz é a do próprio navegador, em inglês.'}
       </p>
     </div>
   )

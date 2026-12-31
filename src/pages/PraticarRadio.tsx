@@ -6,6 +6,7 @@ import { Cartao, Etiqueta } from '@/components/ui/Primitivos'
 import useAppStore from '@/stores/useAppStore'
 import { units } from '@/data/curriculum'
 import { falarIngles } from './PraticarOuvir'
+import { ehVozAvatarLuiz, pararFala } from '@/lib/voz'
 import { cn } from '@/lib/utils'
 
 /* Rádio: sequência de frases em inglês, sem interação, para ouvir enquanto
@@ -88,13 +89,16 @@ const faixas: Faixa[] = [
 
 export default function PraticarRadio() {
   const navigate = useNavigate()
-  const { dispatch } = useAppStore()
+  const { state, dispatch } = useAppStore()
   const [tocando, setTocando] = React.useState(false)
   const [atual, setAtual] = React.useState(0)
   const [ouvidas, setOuvidas] = React.useState(0)
 
   React.useEffect(() => {
-    if (!tocando) return
+    if (!tocando) {
+      pararFala()
+      return
+    }
     const faixa = faixas[atual]
     if (!faixa) {
       setTocando(false)
@@ -102,7 +106,7 @@ export default function PraticarRadio() {
     }
     falarIngles(faixa.frase, 0.9)
     setOuvidas((o) => Math.max(o, atual + 1))
-    const espera = Math.max(3200, faixa.frase.length * 78)
+    const espera = Math.max(3600, faixa.frase.length * 85)
     const t = setTimeout(() => {
       if (atual + 1 >= faixas.length) {
         setTocando(false)
@@ -111,10 +115,14 @@ export default function PraticarRadio() {
       }
       setAtual((a) => a + 1)
     }, espera)
-    return () => clearTimeout(t)
+    return () => {
+      clearTimeout(t)
+      pararFala()
+    }
   }, [tocando, atual])
 
   const encerrar = () => {
+    pararFala()
     if (ouvidas >= 3) {
       dispatch({
         type: 'COMPLETAR_LICAO',
@@ -237,8 +245,10 @@ export default function PraticarRadio() {
       </div>
 
       <p className="text-[11px] leading-relaxed text-muted-foreground">
-        {units.length} unidades no curso. A voz é a do navegador, em inglês — no
-        celular, o sotaque pode variar conforme o sistema.
+        {units.length} unidades no curso.{' '}
+        {ehVozAvatarLuiz(state.vozUri)
+          ? 'Voz ativa: Luiz Sena (Avatar Lab), configurável em Ajustes.'
+          : 'A voz é a do navegador, em inglês — no celular, o sotaque pode variar conforme o sistema.'}
       </p>
     </div>
   )
