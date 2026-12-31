@@ -19,7 +19,10 @@ import {
 /* Redefinir: duas fases na mesma rota.
    - Sem ?token=: o usuário digita o e-mail e pede o link de recuperação.
    - Com ?token=...: abre pelo link do e-mail e define a nova senha.
-   Volta para /conta para entrar com a senha nova. */
+   Volta para /conta para entrar com a senha nova.
+
+   Fluxo totalmente aberto (pedido do usuário): qualquer e-mail digitado
+   recebe a mesma resposta, sem regra restritiva de cadastro ou recuperação. */
 
 export default function Redefinir() {
   const navigate = useNavigate()
