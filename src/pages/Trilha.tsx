@@ -15,6 +15,9 @@ import { Botao } from '@/components/ui/Botao'
 import { Barra, Cartao, Dialogo, Etiqueta } from '@/components/ui/Primitivos'
 import { AvisoPlano } from '@/components/aula/Anuncio'
 import { SecaoUltraMax } from '@/components/ultra/UltraMax'
+import { CartaoNivel } from '@/components/nivel/CartaoNivel'
+import { limiteDeBanda, unidadeLiberada } from '@/lib/nivelamento'
+import { NIVEIS_CEFR } from '@/data/nivelamento'
 import { temSessao } from '@/lib/backend'
 import useAppStore, {
   proximaLicao,
@@ -91,6 +94,9 @@ export default function Trilha() {
       </section>
 
       <AvisoPlano />
+
+      {/* Nivelamento: escolha inicial ("do zero" ou teste) e atalho para o teste */}
+      <CartaoNivel />
 
       {/* Banner de cadastro (visitante sem sessão) */}
       {!logado ? (
@@ -201,6 +207,11 @@ export default function Trilha() {
 
             {unidadesDaTrilha.map((unidade) => {
               const unidadeIdx = units.indexOf(unidade)
+              // Com nível aceito, unidades acima do degrau ficam trancadas (moeda não libera aula).
+              const travada =
+                state.nivelamento.aceito === true &&
+                NIVEIS_CEFR.some((n) => n.unidadeId === unidade.id) &&
+                !unidadeLiberada(unidade.id, limiteDeBanda(state.nivelamento))
               const feitas = unidade.lessons.filter((l) =>
                 state.licoesConcluidas.includes(l.id),
               ).length
@@ -233,7 +244,7 @@ export default function Trilha() {
 
                   <ol className="relative ml-3 flex flex-col gap-2 border-l border-dashed border-border pl-6">
                     {unidade.lessons.map((lesson) => {
-                      const st = statusDe(lesson)
+                      const st = travada ? 'bloqueada' : statusDe(lesson)
                       return (
                         <li key={lesson.id} className="relative">
                           <span

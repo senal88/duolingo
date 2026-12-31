@@ -23,6 +23,7 @@ import Conquistas from './pages/Conquistas'
 import Ajustes from './pages/Ajustes'
 import Conta from './pages/Conta'
 import Historia from './pages/Historia'
+import Nivelamento from './pages/Nivelamento'
 import Redefinir from './pages/Redefinir'
 import NaoEncontrado from './pages/NaoEncontrado'
 
@@ -59,6 +60,7 @@ const App = () => (
                 <Route path="/conquistas" element={<Conquistas />} />
                 <Route path="/ajustes" element={<Ajustes />} />
                 <Route path="/conta" element={<Conta />} />
+                <Route path="/nivelamento" element={<Nivelamento />} />
               </Route>
               <Route path="/licao/:id" element={<Licao />} />
               <Route path="/historia/:id" element={<Historia />} />

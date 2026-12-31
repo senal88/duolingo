@@ -976,6 +976,11 @@ const reduzir = (estado: AppState, action: Action): AppState => {
       return {
         ...estadoInicial(),
         ...action.payload,
+        // Registros antigos não têm o bloco inteiro: completa com os padrões.
+        nivelamento: {
+          ...estadoInicial().nivelamento,
+          ...(action.payload.nivelamento ?? {}),
+        },
         vozUri: action.payload.vozUri || VOZ_LUIZ_AVATAR_LAB_URI,
         versao: VERSAO_ESTADO,
       }
