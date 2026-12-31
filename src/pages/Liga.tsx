@@ -1,19 +1,9 @@
-import { Shield, TrendingUp, TrendingDown, Info } from 'lucide-react'
+import { Shield, TrendingUp, TrendingDown, Info, Trophy } from 'lucide-react'
 import { Cartao, Etiqueta } from '@/components/ui/Primitivos'
 import useAppStore from '@/stores/useAppStore'
+import { LIGAS } from '@/data/mechanics'
 import { cn } from '@/lib/utils'
 import { weekStart } from '@/lib/dates'
-
-const LIGAS = [
-  'Bronze',
-  'Prata',
-  'Ouro',
-  'Safira',
-  'Rubi',
-  'Esmeralda',
-  'Ametista',
-  'Diamante',
-]
 
 export default function Liga() {
   const { state } = useAppStore()
@@ -22,11 +12,12 @@ export default function Liga() {
   const zonaPromocao = 3
   const zonaRebaixamento = ranking.length - 2
   const semanaAtual = state.ligaSemana === weekStart()
+  const lider = ranking[0]?.xp ?? 1
 
   return (
     <div className="flex flex-col gap-6 pb-6">
       <header className="flex flex-col items-center gap-2 text-center">
-        <span className="grid h-16 w-16 place-items-center rounded-full bg-brand-soft text-3xl text-brand-strong">
+        <span className="grid h-16 w-16 place-items-center rounded-full bg-brand-soft text-brand-strong">
           <Shield className="h-8 w-8" aria-hidden="true" />
         </span>
         <h1 className="text-2xl font-semibold">Liga {LIGAS[0]}</h1>
@@ -110,11 +101,24 @@ export default function Liga() {
             aria-hidden="true"
           />
           <p className="text-[13px] leading-relaxed text-foreground/80">
-            Você está em <strong>{minhaPosicao}º lugar</strong> com {state.xp}{' '}
-            XP acumulados. A liga usa o XP total do período — cada lição,
-            revisão e desafio conta.
+            Você está em <strong>{minhaPosicao}º lugar</strong>. A liderança
+            está a <strong>{Math.max(0, lider - state.xp)} XP</strong> à frente.
+            Cada lição, revisão e desafio conta.
           </p>
         </div>
+      </Cartao>
+
+      <Cartao>
+        <p className="flex items-center gap-1.5 text-[13px] font-semibold">
+          <Trophy className="h-3.5 w-3.5 text-brand-strong" /> Como a posição
+          muda
+        </p>
+        <ul className="mt-2 flex flex-col gap-1.5 text-[12px] leading-relaxed text-muted-foreground">
+          <li>· Lição comum: 20 a 25 XP</li>
+          <li>· Lição perfeita: +5 XP</li>
+          <li>· Desafio concluído: +20 XP</li>
+          <li>· Impulso ativo: dobra o ganho</li>
+        </ul>
       </Cartao>
     </div>
   )

@@ -1,66 +1,65 @@
 import * as React from 'react'
 import {
-  Flame,
-  Zap,
-  Star,
+  ArrowLeft,
   Trophy,
-  Target,
   CalendarDays,
-  Users,
   Award,
+  Users,
+  Settings,
 } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Barra, Cartao, Etiqueta, Numero } from '@/components/ui/Primitivos'
 import { Botao } from '@/components/ui/Botao'
-import useAppStore, { nivelConquista, resumoMensal } from '@/stores/useAppStore'
-import {
-  achievements,
-  dailyQuests,
-  friendQuest,
-  monthlyChallenge,
-  plans,
-  weeklyQuests,
-} from '@/data/mechanics'
+import useAppStore, {
+  nivelConquista,
+  resumoMensal,
+  missaoAmigoInfo,
+  erroNaFila,
+} from '@/stores/useAppStore'
+import { achievements, monthlyChallenge } from '@/data/mechanics'
 import { lastNDays, weekdayShort } from '@/lib/dates'
 import { cn } from '@/lib/utils'
 
 export default function Perfil() {
-  const { state, dispatch } = useAppStore()
-  const [aba, setAba] = React.useState<'conquistas' | 'missoes' | 'historico'>(
-    'conquistas',
-  )
+  const { state } = useAppStore()
+  const navigate = useNavigate()
+  const [aba, setAba] = React.useState<'conquistas' | 'historico'>('conquistas')
   const resumo = resumoMensal(state)
   const semana = lastNDays(7)
-  const limite = plans[state.plano]
   const diasEstudados = new Set(state.historico.map((h) => h.dia))
+  const amigo = missaoAmigoInfo(state)
+  const pontos = Math.min(monthlyChallenge.alvo, state.pontosMes)
+  const erros = erroNaFila(state)
 
-  const pontosMes =
-    state.diarias.resgatadas.length + state.semanais.resgatadas.length * 5
-  const mesesCompletos = state.desafiosConcluidos.length
+  const posicao = state.liga.findIndex((m) => m.eu) + 1
 
   return (
     <div className="flex flex-col gap-6 pb-6">
       <header className="flex items-center gap-4">
-        <span className="grid h-16 w-16 place-items-center rounded-full bg-brand text-2xl font-semibold text-brand-foreground">
+        <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-brand text-2xl font-semibold text-brand-foreground">
           {state.perfil.avatar}
         </span>
-        <div className="min-w-0">
-          <h1 className="text-xl font-semibold">{state.perfil.nome}</h1>
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-xl font-semibold">
+            {state.perfil.nome}
+          </h1>
           <p className="text-[13px] text-muted-foreground">
             Plano {state.plano === 'super' ? 'completo' : 'grátis'} ·{' '}
-            {state.licoesConcluidas.length} lições concluídas
+            {state.licoesConcluidas.length} lições
           </p>
           <div className="mt-1 flex flex-wrap gap-1.5">
-            <Etiqueta tom="marca">
-              <Flame className="h-3 w-3" /> {state.ofensiva} dias
-            </Etiqueta>
+            <Etiqueta tom="marca">ofensiva {state.ofensiva}</Etiqueta>
             <Etiqueta tom="neutro">recorde {state.melhorOfensiva}</Etiqueta>
-            {mesesCompletos > 0 ? (
-              <Etiqueta tom="sucesso">
-                <Award className="h-3 w-3" /> {mesesCompletos} selo(s)
-              </Etiqueta>
-            ) : null}
+            <Etiqueta tom="info">{posicao}º na liga</Etiqueta>
           </div>
         </div>
+        <Link
+          to="/ajustes"
+          aria-label="Ajustes"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <Settings className="h-4 w-4" />
+        </Link>
       </header>
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -74,85 +73,65 @@ export default function Perfil() {
           <Numero valor={state.desafiosConcluidos.length} rotulo="desafios" />
         </Cartao>
         <Cartao className="p-3">
-          <Numero valor={state.palavrasDominadas.length} rotulo="palavras" />
+          <Numero valor={erros} rotulo="na revisão" />
         </Cartao>
       </div>
 
       {/* Desafio do mês */}
-      <Cartao className="border-brand/30 bg-brand-soft/40">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="flex items-center gap-1.5 text-[13px] font-semibold text-brand-strong">
-              <Award className="h-3.5 w-3.5" /> {monthlyChallenge.titulo}
-            </p>
-            <p className="mt-1 text-[12px] leading-snug text-foreground/80">
-              {monthlyChallenge.alvo} pontos de missão no mês rendem o selo no
-              perfil.
-            </p>
+      <Link to="/missoes" className="block">
+        <Cartao className="border-brand/30 bg-brand-soft/40 transition-colors hover:bg-brand-soft/70">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="flex items-center gap-1.5 text-[13px] font-semibold text-brand-strong">
+                <Award className="h-3.5 w-3.5" /> {monthlyChallenge.titulo}
+              </p>
+              <p className="mt-1 text-[12px] leading-snug text-foreground/80">
+                {monthlyChallenge.alvo} pontos no mês rendem o{' '}
+                {monthlyChallenge.selo.toLowerCase()}.
+              </p>
+            </div>
+            <span className="num shrink-0 text-[13px] font-semibold">
+              {pontos}/{monthlyChallenge.alvo}
+            </span>
           </div>
-          <span className="num shrink-0 text-[13px] font-semibold">
-            {Math.min(pontosMes, monthlyChallenge.alvo)}/{monthlyChallenge.alvo}
-          </span>
-        </div>
-        <Barra
-          valor={pontosMes}
-          max={monthlyChallenge.alvo}
-          className="mt-2.5"
-          altura="h-1.5"
-          etiqueta="Progresso do desafio mensal"
-        />
-      </Cartao>
+          <Barra
+            valor={pontos}
+            max={monthlyChallenge.alvo}
+            className="mt-2.5"
+            altura="h-1.5"
+          />
+        </Cartao>
+      </Link>
 
       {/* Missão com amigo */}
-      <Cartao>
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-[13px] font-semibold">
-              <Users className="h-3.5 w-3.5 text-info" /> {friendQuest.titulo}
-            </p>
-            <p className="mt-1 text-[12px] leading-snug text-muted-foreground">
-              {friendQuest.descricao}
-            </p>
+      <Link to="/praticar/amigo" className="block">
+        <Cartao className="transition-colors hover:bg-muted/40">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="flex items-center gap-1.5 text-[13px] font-semibold">
+                <Users className="h-3.5 w-3.5 text-info" /> Missão com amigo
+              </p>
+              <p className="mt-1 truncate text-[12px] text-muted-foreground">
+                {amigo.total} de {amigo.alvo} XP com{' '}
+                {state.amigos[0]?.nome ?? 'seu amigo'}
+              </p>
+            </div>
+            <Etiqueta tom={amigo.completa ? 'sucesso' : 'info'}>
+              {amigo.resgatada
+                ? 'recebido'
+                : amigo.completa
+                  ? 'pronto'
+                  : 'em andamento'}
+            </Etiqueta>
           </div>
-          <Etiqueta tom="info">{friendQuest.dias} dias</Etiqueta>
-        </div>
-        <div className="mt-3 flex flex-col gap-2">
-          {state.amigos.slice(0, 2).map((a, i) => {
-            const progresso = Math.min(
-              friendQuest.alvo,
-              Math.round(
-                (state.xp / (friendQuest.alvo * 2)) * friendQuest.alvo,
-              ) + (i === 0 ? 6 : 0),
-            )
-            return (
-              <div key={a.id} className="flex items-center gap-2.5">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground">
-                  {a.inicial}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="truncate">{a.nome}</span>
-                    <span className="num shrink-0 text-muted-foreground">
-                      {progresso}/{friendQuest.alvo}
-                    </span>
-                  </div>
-                  <Barra
-                    valor={progresso}
-                    max={friendQuest.alvo}
-                    altura="h-1"
-                    className="mt-1"
-                  />
-                </div>
-              </div>
-            )
-          })}
-        </div>
-        <p className="mt-2.5 text-[11px] text-muted-foreground">
-          Prêmio: {friendQuest.recompensa.gems} gemas +{' '}
-          {friendQuest.recompensa.minutosDeImpulso} min de impulso, dividido
-          entre os dois.
-        </p>
-      </Cartao>
+          <Barra
+            valor={amigo.total}
+            max={amigo.alvo}
+            className="mt-2.5"
+            altura="h-1.5"
+          />
+        </Cartao>
+      </Link>
 
       {/* Semana */}
       <Cartao>
@@ -220,7 +199,6 @@ export default function Perfil() {
         </div>
       </Cartao>
 
-      {/* Abas */}
       <div className="flex flex-col gap-3">
         <div
           role="tablist"
@@ -229,7 +207,6 @@ export default function Perfil() {
           {(
             [
               ['conquistas', 'Conquistas'],
-              ['missoes', 'Missões'],
               ['historico', 'Histórico'],
             ] as const
           ).map(([id, rotulo]) => (
@@ -294,164 +271,62 @@ export default function Perfil() {
               )
             })}
           </ul>
-        ) : null}
-
-        {aba === 'missoes' ? (
-          <div className="flex flex-col gap-4">
-            <div>
-              <p className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
-                <Target className="h-3.5 w-3.5" /> Diárias
-              </p>
-              <ul className="flex flex-col gap-2">
-                {dailyQuests.map((q) => (
-                  <MissaoLinha
-                    key={q.id}
-                    quest={q}
-                    progresso={state.diarias.progresso}
-                    resgatadas={state.diarias.resgatadas}
-                    diaria
-                  />
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
-                <Trophy className="h-3.5 w-3.5" /> Semanais
-              </p>
-              <ul className="flex flex-col gap-2">
-                {weeklyQuests.map((q) => (
-                  <MissaoLinha
-                    key={q.id}
-                    quest={q}
-                    progresso={state.semanais.progresso}
-                    resgatadas={state.semanais.resgatadas}
-                  />
-                ))}
-              </ul>
-            </div>
-            <p className="text-[12px] leading-relaxed text-muted-foreground">
-              Cada missão cumprida vale 1 ponto no desafio do mês. A missão
-              semanal com amigo vale 5.
-            </p>
-          </div>
-        ) : null}
-
-        {aba === 'historico' ? (
-          state.historico.length === 0 ? (
-            <p className="surface p-4 text-[13px] text-muted-foreground">
-              Nada registrado ainda. Conclua a primeira lição para o histórico
-              começar.
-            </p>
-          ) : (
-            <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-lg border border-border">
-              {state.historico.slice(0, 25).map((h, i) => (
-                <li
-                  key={`${h.dia}-${i}`}
-                  className="flex items-center gap-3 bg-card px-3.5 py-2.5"
+        ) : state.historico.length === 0 ? (
+          <p className="surface p-4 text-[13px] text-muted-foreground">
+            Nada registrado ainda. Conclua a primeira lição para o histórico
+            começar.
+          </p>
+        ) : (
+          <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-lg border border-border">
+            {state.historico.slice(0, 30).map((h, i) => (
+              <li
+                key={`${h.dia}-${i}`}
+                className="flex items-center gap-3 bg-card px-3.5 py-2.5"
+              >
+                <span
+                  className={cn(
+                    'grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px]',
+                    h.perfeita
+                      ? 'bg-success-soft text-success'
+                      : 'bg-muted text-muted-foreground',
+                  )}
                 >
-                  <span
-                    className={cn(
-                      'grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px]',
-                      h.perfeita
-                        ? 'bg-success-soft text-success'
-                        : 'bg-muted text-muted-foreground',
-                    )}
-                  >
-                    {h.perfeita ? (
-                      <Star className="h-3.5 w-3.5" />
-                    ) : (
-                      <Zap className="h-3.5 w-3.5" />
-                    )}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px] font-medium">
-                      {h.titulo}
-                    </p>
-                    <p className="text-[11px] text-muted-foreground">
-                      {rotuloTipo(h.tipo)} · {h.acertos} certos · {h.erros}{' '}
-                      erros
-                    </p>
-                  </div>
-                  <span className="num shrink-0 text-[12px] font-semibold text-brand-strong">
-                    +{h.xp} XP
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )
-        ) : null}
+                  {h.perfeita ? '★' : '·'}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[13px] font-medium">{h.titulo}</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {rotuloTipo(h.tipo)} · {h.acertos} certos · {h.erros} erros
+                    · {h.dia}
+                  </p>
+                </div>
+                <span className="num shrink-0 text-[12px] font-semibold text-brand-strong">
+                  +{h.xp}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      <Cartao className="border-dashed">
-        <p className="text-[13px] font-semibold">Seu plano hoje</p>
-        <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
-          {limite.energiaIlimitada
-            ? 'Energia ilimitada, sem anúncio, erros sem limite e prática completa liberada.'
-            : 'Energia limitada a 5 pontos, anúncio simulado entre lições, 5 erros por lição e 1 tentativa por desafio.'}
-        </p>
-      </Cartao>
-    </div>
-  )
-}
-
-function MissaoLinha({
-  quest,
-  progresso,
-  resgatadas,
-  diaria,
-}: {
-  quest: {
-    id: string
-    kind: string
-    titulo: string
-    alvo: number
-    recompensa: { gems: number; xp?: number }
-  }
-  progresso: Record<string, number>
-  resgatadas: string[]
-  diaria?: boolean
-}) {
-  const { dispatch } = useAppStore()
-  const feito = Math.min(quest.alvo, progresso[quest.kind] ?? 0)
-  const completa = feito >= quest.alvo
-  const resgatada = resgatadas.includes(quest.id)
-  return (
-    <li className="surface flex items-center gap-3 p-3">
-      <div className="min-w-0 flex-1">
-        <p className="text-[13px] font-medium">{quest.titulo}</p>
-        <div className="mt-1.5 flex items-center gap-2">
-          <Barra
-            valor={feito}
-            max={quest.alvo}
-            altura="h-1.5"
-            etiqueta={quest.titulo}
-          />
-          <span className="num shrink-0 text-[11px] text-muted-foreground">
-            {feito}/{quest.alvo}
-          </span>
-        </div>
-      </div>
-      {resgatada ? (
-        <Etiqueta tom="sucesso">recebido</Etiqueta>
-      ) : completa ? (
+      <div className="flex flex-col gap-2">
+        <Link to="/missoes">
+          <Botao larguraTotal variante="quieto" className="justify-between">
+            <span className="inline-flex items-center gap-2">
+              <Trophy className="h-4 w-4" /> Missões e baús
+            </span>
+            <span className="text-[11px] text-muted-foreground">abrir</span>
+          </Botao>
+        </Link>
         <Botao
-          tamanho="sm"
-          variante="dourado"
-          onClick={() =>
-            dispatch({
-              type: 'RESGATAR_MISSAO',
-              payload: { id: quest.id, diaria: !!diaria },
-            })
-          }
+          larguraTotal
+          variante="quieto"
+          onClick={() => navigate('/ajustes')}
         >
-          {quest.recompensa.gems} gemas
+          <Settings className="mr-1.5 h-4 w-4" /> Ajustes e backup
         </Botao>
-      ) : (
-        <span className="shrink-0 text-[11px] text-muted-foreground">
-          {quest.recompensa.gems} gemas
-        </span>
-      )}
-    </li>
+      </div>
+    </div>
   )
 }
 
@@ -469,3 +344,5 @@ function rotuloTipo(tipo: string): string {
     }[tipo] ?? tipo
   )
 }
+
+export { ArrowLeft }

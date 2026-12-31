@@ -13,7 +13,11 @@ import {
   Zap,
 } from 'lucide-react'
 import { BrandLockup, BrandBadge } from '@/components/brand/Brand'
-import useAppStore, { energiaInfo, xpDoDia } from '@/stores/useAppStore'
+import useAppStore, {
+  energiaInfo,
+  xpDoDia,
+  erroNaFila,
+} from '@/stores/useAppStore'
 import { alternarTema, lerTema, type Tema } from '@/lib/theme'
 import * as React from 'react'
 import { ENERGY_MAX } from '@/data/mechanics'
@@ -61,8 +65,8 @@ export function Sidebar() {
   const { pathname } = useLocation()
   const [tema, setTema] = React.useState<Tema>(() => lerTema())
   const energia = energiaInfo(state)
-  const metaHoje = state.metaDiaria
   const xp = xpDoDia(state)
+  const erros = erroNaFila(state)
   const ativo = (caminho: string) =>
     caminho === '/' ? pathname === '/' : pathname.startsWith(caminho)
 
@@ -101,6 +105,11 @@ export function Sidebar() {
                     aria-hidden="true"
                   />
                   {item.rotulo}
+                  {item.caminho === '/praticar' && erros > 0 ? (
+                    <span className="ml-auto grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[9px] font-bold text-destructive-foreground">
+                      {erros}
+                    </span>
+                  ) : null}
                   {on ? (
                     <span
                       className="ml-auto h-1.5 w-1.5 rounded-full bg-sidebar-primary"
@@ -113,25 +122,34 @@ export function Sidebar() {
           })}
         </ul>
 
-        <div className="mt-6 rounded-lg border border-white/10 bg-white/5 p-3">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-foreground/55">
-              Meta de hoje
-            </span>
-            <span className="num text-[11px] text-sidebar-foreground/70">
-              {Math.min(xp, metaHoje)}/{metaHoje}
-            </span>
-          </div>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/15">
+        <Link
+          to="/missoes"
+          className={cn(
+            'mt-3 flex items-center justify-between rounded-lg border border-white/10 bg-white/5 p-3 transition-colors hover:bg-white/10',
+            ativo('/missoes') && 'ring-1 ring-sidebar-primary/60',
+          )}
+        >
+          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-foreground/55">
+            Meta de hoje
+          </span>
+          <span className="num text-[11px] text-sidebar-foreground/80">
+            {Math.min(xp, state.metaDiaria)}/{state.metaDiaria}
+          </span>
+        </Link>
+
+        <div className="mt-3 rounded-lg border border-white/10 bg-white/5 p-3">
+          <div className="h-1.5 overflow-hidden rounded-full bg-white/15">
             <div
               className="h-full rounded-full bg-sidebar-primary transition-[width] duration-500"
-              style={{ width: `${Math.min(100, (xp / metaHoje) * 100)}%` }}
+              style={{
+                width: `${Math.min(100, (xp / state.metaDiaria) * 100)}%`,
+              }}
             />
           </div>
           <p className="mt-2 text-[11px] leading-snug text-sidebar-foreground/50">
-            {xp >= metaHoje
+            {xp >= state.metaDiaria
               ? 'Meta cumprida. O que vier agora é ganho.'
-              : `Faltam ${metaHoje - xp} XP para fechar o dia.`}
+              : `Faltam ${state.metaDiaria - xp} XP para fechar o dia.`}
           </p>
         </div>
       </nav>
@@ -186,6 +204,8 @@ export function Sidebar() {
 
 export function BottomNav() {
   const { pathname } = useLocation()
+  const { state } = useAppStore()
+  const erros = erroNaFila(state)
   const ativo = (caminho: string) =>
     caminho === '/' ? pathname === '/' : pathname.startsWith(caminho)
   return (
@@ -202,7 +222,7 @@ export function BottomNav() {
                 to={item.caminho}
                 aria-current={on ? 'page' : undefined}
                 className={cn(
-                  'flex h-16 flex-col items-center justify-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors',
+                  'relative flex h-16 flex-col items-center justify-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors',
                   on ? 'text-foreground' : 'text-muted-foreground',
                 )}
               >
@@ -214,6 +234,11 @@ export function BottomNav() {
                   aria-hidden="true"
                 />
                 {item.rotulo}
+                {item.caminho === '/praticar' && erros > 0 ? (
+                  <span className="absolute right-3 top-2 grid h-3.5 min-w-3.5 place-items-center rounded-full bg-destructive px-1 text-[8px] font-bold text-destructive-foreground">
+                    {erros}
+                  </span>
+                ) : null}
               </Link>
             </li>
           )

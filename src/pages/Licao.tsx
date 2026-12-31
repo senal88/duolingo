@@ -4,11 +4,8 @@ import { X, Flame, Zap } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
 import { Barra, Dialogo, Etiqueta, Numero } from '@/components/ui/Primitivos'
 import { Exercicio, Retorno } from '@/components/aula/Exercicio'
-import useAppStore, {
-  energiaInfo,
-  limiteErros,
-  xpDoDia,
-} from '@/stores/useAppStore'
+import { Anuncio, useAnuncio } from '@/components/aula/Anuncio'
+import useAppStore, { energiaInfo, limiteErros } from '@/stores/useAppStore'
 import {
   lessonById,
   unitOfLesson,
@@ -30,6 +27,7 @@ export default function Licao() {
   const modo = (params.get('modo') as Modo) ?? 'licao'
   const navigate = useNavigate()
   const { state, dispatch } = useAppStore()
+  const anuncio = useAnuncio()
 
   const lesson: Lesson | undefined = React.useMemo(() => {
     const base = lessonById(id ?? '')
@@ -98,12 +96,7 @@ export default function Licao() {
     if (ultimo) {
       dispatch({
         type: 'COMPLETAR_LICAO',
-        payload: {
-          lesson,
-          acertos: acertos + (foiCorreto ? 0 : 0),
-          erros,
-          tipo: modo,
-        },
+        payload: { lesson, acertos, erros, tipo: modo },
       })
       tocarSom('conclusao')
       setFim(true)
@@ -133,6 +126,7 @@ export default function Licao() {
       (modo === 'desafio' ? XP_LEGENDARY_BONUS : 0)
     const impulso = state.impulsoAte !== null && state.impulsoAte > Date.now()
     const xpFinal = impulso ? base * 2 : base
+
     return (
       <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-8 px-6 py-10">
         <div className="animate-pop text-center">
@@ -187,6 +181,14 @@ export default function Licao() {
             Repetir a lição
           </Botao>
         </div>
+
+        {anuncio.deveMostrar ? (
+          <Anuncio
+            aberto
+            onFechar={anuncio.fechar}
+            onAssinar={anuncio.assinar}
+          />
+        ) : null}
       </div>
     )
   }

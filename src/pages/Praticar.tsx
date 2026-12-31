@@ -9,16 +9,12 @@ import {
   ArrowRight,
   Radio,
   Video,
+  Users,
 } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
 import { Cartao, Etiqueta, Numero } from '@/components/ui/Primitivos'
-import useAppStore from '@/stores/useAppStore'
-import {
-  lessonsWithMistakes,
-  roleplays,
-  wordPacks,
-  units,
-} from '@/data/curriculum'
+import useAppStore, { erroNaFila, missaoAmigoInfo } from '@/stores/useAppStore'
+import { lessonsWithMistakes, units } from '@/data/curriculum'
 import { plans } from '@/data/mechanics'
 import { cn } from '@/lib/utils'
 
@@ -26,13 +22,14 @@ export default function Praticar() {
   const { state } = useAppStore()
   const navigate = useNavigate()
 
-  const erros = Object.values(state.revisaoPendente).reduce((s, n) => s + n, 0)
+  const erros = erroNaFila(state)
   const licoesComErro = lessonsWithMistakes(Object.keys(state.revisaoPendente))
   const desafios = units.flatMap((u) => u.lessons.filter((l) => l.legendary))
   const desafiosFeitos = desafios.filter((l) =>
     state.desafiosConcluidos.includes(l.id),
   ).length
   const ilimitado = plans[state.plano].revisaoDesafioIlimitada
+  const amigo = missaoAmigoInfo(state)
 
   const cartoes = [
     {
@@ -43,7 +40,7 @@ export default function Praticar() {
         erros > 0
           ? `${erros} ${erros === 1 ? 'exercício esperando' : 'exercícios esperando'} revisão`
           : 'Nenhum erro pendente. Bom sinal.',
-      acao: erros > 0 ? 'Revisar agora' : 'Sem pendências',
+      acao: erros > 0 ? 'Revisar' : 'Sem pendências',
       destino: licoesComErro[0]
         ? `/licao/${licoesComErro[0].id}?modo=revisao`
         : null,
@@ -51,31 +48,43 @@ export default function Praticar() {
       pronto: erros > 0,
     },
     {
-      id: 'palavras',
-      icone: Layers,
-      titulo: 'Palavras',
-      descricao: `${state.palavrasDominadas.length} palavras dominadas no glossário`,
-      acao: 'Praticar palavras',
-      destino: '/praticar/palavras',
+      id: 'desafio',
+      icone: Sparkles,
+      titulo: 'Desafio',
+      descricao: ilimitado
+        ? `${desafiosFeitos} de ${desafios.length} concluídos · tentativas ilimitadas`
+        : `${desafiosFeitos} de ${desafios.length} concluídos · 1 por dia no grátis`,
+      acao: 'Tentar',
+      destino: desafios[0] ? `/licao/${desafios[0].id}?modo=desafio` : null,
       tom: 'marca',
-      pronto: true,
+      pronto: !!desafios[0],
     },
     {
       id: 'falar',
       icone: Mic,
       titulo: 'Falar',
-      descricao: `${roleplays.length} situações reais de conversa para treinar`,
-      acao: 'Abrir conversa',
+      descricao: 'Situações reais de conversa, com retorno a cada turno',
+      acao: 'Abrir',
       destino: '/praticar/conversa',
       tom: 'info',
+      pronto: true,
+    },
+    {
+      id: 'chamada',
+      icone: Video,
+      titulo: 'Chamada com a Lily',
+      descricao: 'Conversa curta, fala a fala, com retorno no fim',
+      acao: 'Chamar',
+      destino: '/praticar/chamada',
+      tom: 'marca',
       pronto: true,
     },
     {
       id: 'ouvir',
       icone: Volume2,
       titulo: 'Ouvir',
-      descricao: 'Treino de escuta com o navegador lendo as frases em inglês',
-      acao: 'Treinar escuta',
+      descricao: 'Reconhecer a frase pelo som, com voz em inglês',
+      acao: 'Treinar',
       destino: '/praticar/ouvir',
       tom: 'neutro',
       pronto: true,
@@ -84,34 +93,31 @@ export default function Praticar() {
       id: 'radio',
       icone: Radio,
       titulo: 'Rádio',
-      descricao:
-        'Frases soltas em sequência, sem interação — para ouvir enquanto faz outra coisa',
-      acao: 'Ligar rádio',
+      descricao: 'Faixas em sequência, sem responder nada',
+      acao: 'Ligar',
       destino: '/praticar/radio',
       tom: 'neutro',
       pronto: true,
     },
     {
-      id: 'video',
-      icone: Video,
-      titulo: 'Chamada com a Lily',
-      descricao: 'Chamada curta de conversa, com falas curtas e retorno no fim',
-      acao: 'Chamar',
-      destino: '/praticar/chamada',
+      id: 'palavras',
+      icone: Layers,
+      titulo: 'Palavras',
+      descricao: `${state.palavrasDominadas.length} palavras dominadas no glossário`,
+      acao: 'Praticar',
+      destino: '/praticar/palavras',
       tom: 'marca',
       pronto: true,
     },
     {
-      id: 'desafio',
-      icone: Sparkles,
-      titulo: 'Revisão de desafio',
-      descricao: ilimitado
-        ? `${desafiosFeitos} de ${desafios.length} concluídos · tentativas ilimitadas`
-        : `${desafiosFeitos} de ${desafios.length} concluídos · 1 tentativa por dia no grátis`,
-      acao: 'Tentar desafio',
-      destino: desafios[0] ? `/licao/${desafios[0].id}?modo=desafio` : null,
-      tom: 'marca',
-      pronto: !!desafios[0],
+      id: 'amigo',
+      icone: Users,
+      titulo: 'Com amigo',
+      descricao: `${amigo.total} de ${amigo.alvo} XP somados nesta semana`,
+      acao: 'Ver',
+      destino: '/praticar/amigo',
+      tom: 'info',
+      pronto: true,
     },
   ]
 
@@ -214,12 +220,12 @@ export default function Praticar() {
       </Cartao>
 
       <p className="text-center text-[12px] text-muted-foreground">
-        Quer ler?{' '}
+        Quer ver o que dá XP hoje?{' '}
         <Link
-          to="/"
+          to="/missoes"
           className="font-medium text-brand-strong underline-offset-2 hover:underline"
         >
-          As histórias ficam no fim da trilha
+          Abrir missões
         </Link>
         .
       </p>

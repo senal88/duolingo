@@ -12,9 +12,12 @@ import PraticarConversa from './pages/PraticarConversa'
 import PraticarOuvir from './pages/PraticarOuvir'
 import PraticarRadio from './pages/PraticarRadio'
 import PraticarChamada from './pages/PraticarChamada'
+import PraticarAmigo from './pages/PraticarAmigo'
+import Missoes from './pages/Missoes'
 import Liga from './pages/Liga'
 import Loja from './pages/Loja'
 import Perfil from './pages/Perfil'
+import Ajustes from './pages/Ajustes'
 import Historia from './pages/Historia'
 import NaoEncontrado from './pages/NaoEncontrado'
 
@@ -35,9 +38,12 @@ const App = () => (
             <Route path="/praticar/ouvir" element={<PraticarOuvir />} />
             <Route path="/praticar/radio" element={<PraticarRadio />} />
             <Route path="/praticar/chamada" element={<PraticarChamada />} />
+            <Route path="/praticar/amigo" element={<PraticarAmigo />} />
+            <Route path="/missoes" element={<Missoes />} />
             <Route path="/liga" element={<Liga />} />
             <Route path="/loja" element={<Loja />} />
             <Route path="/perfil" element={<Perfil />} />
+            <Route path="/ajustes" element={<Ajustes />} />
           </Route>
           <Route path="/licao/:id" element={<Licao />} />
           <Route path="/historia/:id" element={<Historia />} />

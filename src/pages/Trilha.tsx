@@ -8,17 +8,18 @@ import {
   ChevronRight,
   BookOpen,
   Quote,
+  Gift,
 } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
-import {
-  Barra,
-  Cartao,
-  Dialogo,
-  Etiqueta,
-  Numero,
-} from '@/components/ui/Primitivos'
-import useAppStore, { proximaLicao, xpDoDia } from '@/stores/useAppStore'
+import { Barra, Cartao, Dialogo, Etiqueta } from '@/components/ui/Primitivos'
+import { AvisoPlano } from '@/components/aula/Anuncio'
+import useAppStore, {
+  proximaLicao,
+  xpDoDia,
+  missoesDiariasFeitas,
+} from '@/stores/useAppStore'
 import { stories, tracks, units, type Lesson } from '@/data/curriculum'
+import { dailyQuests } from '@/data/mechanics'
 import { cn } from '@/lib/utils'
 import { tocarSom } from '@/lib/som'
 
@@ -39,19 +40,19 @@ export default function Trilha() {
   const proximo = React.useMemo(() => proximaLicao(state), [state])
   const xpHoje = xpDoDia(state)
   const metaBatida = xpHoje >= state.metaDiaria
+  const feitasHoje = missoesDiariasFeitas(state)
+  const pendentes = dailyQuests.filter(
+    (q) => !state.diarias.resgatadas.includes(q.id),
+  ).length
 
-  const statusDe = (lesson: Lesson, unidadeIdx: number): Estado => {
+  const statusDe = (lesson: Lesson): Estado => {
     if (state.licoesConcluidas.includes(lesson.id)) return 'concluida'
-    if (!proximo) return 'bloqueada'
-    if (proximo.lesson.id === lesson.id) return 'atual'
-    // a primeira lição de cada unidade fica acessível quando a anterior fechou
-    if (unidadeIdx === 0 && lesson.id === units[0].lessons[0].id) return 'atual'
+    if (proximo && proximo.lesson.id === lesson.id) return 'atual'
     return 'bloqueada'
   }
 
   return (
-    <div className="flex flex-col gap-8 pb-6">
-      {/* Cabeçalho de meta */}
+    <div className="flex flex-col gap-7 pb-6">
       <section className="flex flex-col gap-3">
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -75,9 +76,16 @@ export default function Trilha() {
           <span>
             {xpHoje} de {state.metaDiaria} XP hoje
           </span>
-          <span>{state.licoesConcluidas.length} lições concluídas</span>
+          <Link
+            to="/missoes"
+            className="font-medium text-brand-strong hover:underline"
+          >
+            missões {feitasHoje}/{dailyQuests.length}
+          </Link>
         </div>
       </section>
+
+      <AvisoPlano />
 
       {/* Continuar */}
       {proximo ? (
@@ -113,6 +121,27 @@ export default function Trilha() {
           </p>
         </Cartao>
       )}
+
+      {/* Missão do dia */}
+      <Link
+        to="/missoes"
+        className="surface flex items-center gap-3 p-3.5 transition-colors hover:bg-muted/40"
+      >
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-brand-soft text-brand-strong">
+          <Gift className="h-4 w-4" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[13px] font-semibold">
+            {pendentes > 0
+              ? `${pendentes} missão(ões) para abrir hoje`
+              : 'Missões do dia concluídas'}
+          </p>
+          <p className="truncate text-[12px] text-muted-foreground">
+            Baus da diária, missão com amigo e desafio do mês
+          </p>
+        </div>
+        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+      </Link>
 
       {/* Unidades */}
       {tracks.map((trilha) => {
@@ -164,12 +193,9 @@ export default function Trilha() {
                     />
                   </button>
 
-                  {/* Nós da lição */}
                   <ol className="relative ml-3 flex flex-col gap-2 border-l border-dashed border-border pl-6">
-                    {unidade.lessons.map((lesson, i) => {
-                      const st = statusDe(lesson, unidadeIdx)
-                      const perfeita =
-                        state.licoesPerfeitas > 0 && st === 'concluida'
+                    {unidade.lessons.map((lesson) => {
+                      const st = statusDe(lesson)
                       return (
                         <li key={lesson.id} className="relative">
                           <span
@@ -214,9 +240,6 @@ export default function Trilha() {
                                 {lesson.legendary ? (
                                   <Etiqueta tom="marca">Desafio</Etiqueta>
                                 ) : null}
-                                {perfeita && st === 'concluida' ? (
-                                  <Etiqueta tom="sucesso">perfeita</Etiqueta>
-                                ) : null}
                               </div>
                               <p className="truncate text-[12px] text-muted-foreground">
                                 {lesson.resumo}
@@ -260,7 +283,8 @@ export default function Trilha() {
           <h2 className="text-[15px] font-semibold">Histórias</h2>
         </div>
         <p className="text-[13px] text-muted-foreground">
-          Casos curtos para ler no intervalo. Cada um termina com uma pergunta.
+          Casos curtos em inglês para ler no intervalo. Cada um termina com uma
+          pergunta.
         </p>
         <div className="grid gap-2.5 sm:grid-cols-2">
           {stories.map((s) => (
@@ -285,7 +309,6 @@ export default function Trilha() {
         </div>
       </section>
 
-      {/* Guia da unidade */}
       <Dialogo
         aberto={guia !== null}
         onFechar={() => setGuia(null)}

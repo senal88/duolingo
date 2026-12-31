@@ -3,6 +3,12 @@
 type Som = 'ok' | 'erro' | 'conclusao' | 'toque'
 
 let ctx: AudioContext | null = null
+let habilitado = true
+
+/** A preferência fica no estado do app; o módulo só obedece. */
+export const definirSomHabilitado = (valor: boolean) => {
+  habilitado = valor
+}
 
 const contexto = (): AudioContext | null => {
   try {
@@ -35,7 +41,7 @@ const nota = (freq: number, inicio: number, dur: number, ganho = 0.06) => {
 }
 
 export function tocarSom(som: Som) {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !habilitado) return
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
   switch (som) {
     case 'ok':
