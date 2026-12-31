@@ -161,32 +161,59 @@ const falarPeloNavegador = (
   }
 }
 
-/** Reproduz um trecho curto da gravação original em PT-BR do Avatar Lab. */
-export const tocarAmostraOriginalLuiz = (onErro?: () => void): void => {
-  pararFala()
-  if (typeof window === 'undefined' || typeof Audio === 'undefined') {
-    onErro?.()
-    return
-  }
-  try {
-    const audio = new Audio(VOZ_LUIZ_AMOSTRA_ORIGINAL_URL)
+/** O mesmo MP3 existe no app e no armazenamento do Avatar Lab.
+    Uma falha pode disparar onerror e rejeitar play() para a mesma tentativa. */
+const tocarClipeLuiz = (
+  url: string,
+  taxa: number,
+  aoFalhar: () => void,
+): void => {
+  const arquivo = url.slice(url.lastIndexOf('/') + 1)
+  const local = '/audio/luiz/' + arquivo
+  const fontes = url === local ? [local] : [local, url]
+
+  const tentar = (indice: number): void => {
+    if (indice >= fontes.length || typeof Audio === 'undefined') {
+      aoFalhar()
+      return
+    }
+    let audio: HTMLAudioElement
+    try {
+      audio = new Audio(fontes[indice])
+    } catch {
+      tentar(indice + 1)
+      return
+    }
     audioAtivo = audio
     const falhou = () => {
-      if (audioAtivo === audio) audioAtivo = null
-      onErro?.()
+      // Ignora erro duplicado, reprodução cancelada ou trocada por outra.
+      if (audioAtivo !== audio) return
+      audioAtivo = null
+      audio.onerror = null
+      audio.onended = null
+      audio.pause()
+      tentar(indice + 1)
     }
     audio.onended = () => {
       if (audioAtivo === audio) audioAtivo = null
     }
     audio.onerror = falhou
-    void audio.play().catch(falhou)
-  } catch {
-    onErro?.()
+    try {
+      audio.playbackRate = taxa
+      void audio.play().catch(falhou)
+    } catch {
+      falhou()
+    }
   }
+  tentar(0)
 }
 
-/** Fala um texto com a voz configurada (padrão: voz gravada do Luiz no Avatar
-    Lab; fallback automático para a melhor voz em inglês do navegador). */
+/** Reproduz a amostra original PT-BR sem substituí-la por síntese. */
+export const tocarAmostraOriginalLuiz = (onErro?: () => void): void => {
+  pararFala()
+  tocarClipeLuiz(VOZ_LUIZ_AMOSTRA_ORIGINAL_URL, 1, () => onErro?.())
+}
+
 export const falarComVoz = (
   texto: string,
   uriEscolhida?: string | null,
@@ -195,37 +222,22 @@ export const falarComVoz = (
   if (!texto || typeof window === 'undefined') return
   const alvo = uriEscolhida === undefined ? vozPreferida : uriEscolhida
   const taxa = opcoes?.rate ?? 0.94
-
   pararFala()
 
-  if (ehVozAvatarLuiz(alvo)) {
-    const urlClipe = resolverAudioLuiz(texto)
-    if (urlClipe && typeof Audio !== 'undefined') {
-      try {
-        const audio = new Audio(urlClipe)
-        audio.preload = 'auto'
-        // Mantém velocidade natural para a voz gravada (próximo de 1.0x)
-        audio.playbackRate = Math.min(1.15, Math.max(0.85, taxa + 0.04))
-        audioAtivo = audio
-        const cairParaNavegador = () => {
-          if (audioAtivo === audio) audioAtivo = null
-          opcoes?.onErro?.()
-          falarPeloNavegador(texto, VOZ_NAVEGADOR_AUTO_URI, taxa)
-        }
-        audio.onended = () => {
-          if (audioAtivo === audio) audioAtivo = null
-        }
-        audio.onerror = cairParaNavegador
-        void audio.play().catch(cairParaNavegador)
-        return
-      } catch {
-        /* cai para o sintetizador do navegador abaixo */
-      }
-    }
-    // Frase fora do catálogo gravado (ex.: texto colado no Ultra Max)
-    falarPeloNavegador(texto, VOZ_NAVEGADOR_AUTO_URI, taxa)
+  if (!ehVozAvatarLuiz(alvo)) {
+    falarPeloNavegador(texto, alvo, taxa)
     return
   }
 
-  falarPeloNavegador(texto, alvo, taxa)
+  const url = resolverAudioLuiz(texto)
+  const usarNavegador = () =>
+    falarPeloNavegador(texto, VOZ_NAVEGADOR_AUTO_URI, taxa)
+  if (!url || typeof url !== 'string') {
+    usarNavegador()
+    return
+  }
+  tocarClipeLuiz(url, Math.min(1.15, Math.max(0.85, taxa + 0.04)), () => {
+    opcoes?.onErro?.()
+    usarNavegador()
+  })
 }
