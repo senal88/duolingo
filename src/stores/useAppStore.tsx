@@ -162,7 +162,16 @@ type Action =
   | { type: 'RESGATAR_MISSAO'; payload: { id: string; diaria: boolean } }
   | { type: 'RESGATAR_AMIGO' }
   | { type: 'CONCLUIR_HISTORIA'; payload: { id: string; acertos: number } }
-  | { type: 'PRATICAR_PALAVRAS'; payload: { id: string; acertos: number } }
+  | {
+      type: 'PRATICAR_PALAVRAS'
+      payload: {
+        id: string
+        acertos: number
+        erros: number
+        /** Termos que o usuário ACERTOU de verdade (entram em palavrasDominadas). */
+        acertados: string[]
+      }
+    }
   | { type: 'REPARAR_OFENSIVA' }
   | { type: 'RECARGA_ENERGIA' }
   | { type: 'DEFINIR_META'; payload: number }
@@ -186,7 +195,7 @@ type Action =
         precisao: { tipo: string; correto: boolean }[]
       }
     }
-  | { type: 'ACEITAR_NIVELAMENTO'; payload: { licoesDominadas: string[] } }
+  | { type: 'ACEITAR_NIVELAMENTO' }
   | { type: 'RECUSAR_NIVELAMENTO' }
   | {
       type: 'REGISTRAR_PRECISAO'
@@ -825,18 +834,19 @@ const reduzir = (estado: AppState, action: Action): AppState => {
     }
 
     case 'PRATICAR_PALAVRAS': {
+      /* A tela envia os termos que o usuário ACERTOU de verdade (recibo);
+         a store não deduz domínio pela posição (nada de slice(0, acertos)). */
       const dominadas = new Set(estado.palavrasDominadas)
       const pack = wordPacks.find((w) => w.id === action.payload.id)
-      const acertos = action.payload.acertos
-      if (pack)
-        pack.pares.slice(0, acertos).forEach((p) => dominadas.add(p.termo))
+      const { acertos, erros, acertados } = action.payload
+      for (const termo of acertados) dominadas.add(termo)
       const xpGanho = acertos * 2
       const proximo = {
         ...estado,
         palavrasDominadas: [...dominadas],
         xp: estado.xp + xpGanho,
         ...progredirMissoes(estado, {
-          exercicios: acertos,
+          exercicios: acertos + erros,
           xp: xpGanho,
           acertos,
         }),
@@ -849,7 +859,7 @@ const reduzir = (estado: AppState, action: Action): AppState => {
           titulo: pack?.titulo ?? 'Palavras',
           xp: xpGanho,
           acertos,
-          erros: 0,
+          erros,
           perfeita: false,
         }),
       }
@@ -905,9 +915,11 @@ const reduzir = (estado: AppState, action: Action): AppState => {
       return { ...estado, paleta: action.payload }
 
     case 'CRIAR_TRILHA_CUSTOM':
+      /* Sem descarte silencioso da 21ª: a gestão (remover com confirmação)
+         é feita na tela; aqui a trilha nova sempre entra. */
       return {
         ...estado,
-        trilhasCustom: [action.payload, ...estado.trilhasCustom].slice(0, 20),
+        trilhasCustom: [action.payload, ...estado.trilhasCustom],
       }
 
     case 'APAGAR_TRILHA_CUSTOM':
@@ -965,14 +977,10 @@ const reduzir = (estado: AppState, action: Action): AppState => {
       }
 
     case 'ACEITAR_NIVELAMENTO':
+      /* Aceitar o nível NÃO marca aulas como concluídas nem dá XP/domínio
+         por conteúdo pulado: só registra o ponto de partida aceito. */
       return {
         ...estado,
-        licoesConcluidas: [
-          ...new Set([
-            ...estado.licoesConcluidas,
-            ...action.payload.licoesDominadas,
-          ]),
-        ],
         nivelamento: { ...estado.nivelamento, aceito: true },
       }
 

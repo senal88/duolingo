@@ -5,8 +5,7 @@ import { Barra } from '@/components/ui/Primitivos'
 import { Exercicio, Retorno } from '@/components/aula/Exercicio'
 import { ResultadoNivel } from '@/components/nivel/ResultadoNivel'
 import useAppStore from '@/stores/useAppStore'
-import { units, type Exercise } from '@/data/curriculum'
-import { NIVEIS_CEFR } from '@/data/nivelamento'
+import { type Exercise } from '@/data/curriculum'
 import {
   ERROS_SEGUIDOS_FIM,
   MAX_QUESTOES,
@@ -94,13 +93,9 @@ export default function Nivelamento() {
 
   const aceitar = () => {
     if (!resultadoAtual) return
-    const abaixo = NIVEIS_CEFR.slice(0, resultadoAtual.banda).map(
-      (n) => n.unidadeId,
-    )
-    const licoesDominadas = units
-      .filter((u) => abaixo.includes(u.id))
-      .flatMap((u) => u.lessons.map((l) => l.id))
-    dispatch({ type: 'ACEITAR_NIVELAMENTO', payload: { licoesDominadas } })
+    /* Aceitar o nível só registra o ponto de partida: NÃO marca as aulas
+       de baixo como concluídas (nenhum XP/domínio por conteúdo pulado). */
+    dispatch({ type: 'ACEITAR_NIVELAMENTO' })
     navigate('/')
   }
 

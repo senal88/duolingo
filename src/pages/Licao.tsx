@@ -6,8 +6,8 @@ import { Barra, Dialogo, Etiqueta, Numero } from '@/components/ui/Primitivos'
 import { Exercicio, Retorno } from '@/components/aula/Exercicio'
 import { Anuncio, useAnuncio } from '@/components/aula/Anuncio'
 import useAppStore, { energiaInfo, limiteErros } from '@/stores/useAppStore'
-import { unitOfLesson, type Exercise, type Lesson } from '@/data/curriculum'
-import { resolverLicao } from '@/lib/licoes'
+import { type Exercise, type Lesson } from '@/data/curriculum'
+import { resolverLicao, unidadeDeLicao } from '@/lib/licoes'
 import type { TrilhaCustom } from '@/stores/useAppStore'
 import {
   ENERGY_MAX,
@@ -285,7 +285,8 @@ export default function Licao() {
       <main className="mx-auto w-full max-w-[680px] flex-1 px-3 pb-40 pt-6 sm:px-4">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Etiqueta tom="neutro">
-            {unitOfLesson(lesson.id)?.titulo ?? lesson.titulo}
+            {unidadeDeLicao(lesson.id, state.trilhasCustom)?.titulo ??
+              lesson.titulo}
           </Etiqueta>
           {modo === 'desafio' ? (
             <Etiqueta tom="marca">Desafio · +{XP_LEGENDARY_BONUS} XP</Etiqueta>

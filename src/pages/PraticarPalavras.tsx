@@ -8,6 +8,8 @@ import { wordPacks } from '@/data/curriculum'
 import { cn } from '@/lib/utils'
 import { tocarSom } from '@/lib/som'
 
+/* Fluxo em três estados por termo: ESCOLHER → CONFIRMAR → AVANÇAR.
+   Selecionar nunca troca o botão Confirmar por Próximo — só confirmar. */
 export default function PraticarPalavras() {
   const navigate = useNavigate()
   const { state, dispatch } = useAppStore()
@@ -16,7 +18,11 @@ export default function PraticarPalavras() {
 
   const [indice, setIndice] = React.useState(0)
   const [sel, setSel] = React.useState<string | null>(null)
+  const [confirmado, setConfirmado] = React.useState(false)
   const [acertos, setAcertos] = React.useState(0)
+  const [erros, setErros] = React.useState(0)
+  /** Termos acertados DE VERDADE (o que vai para palavrasDominadas). */
+  const [acertados, setAcertados] = React.useState<string[]>([])
   const [fim, setFim] = React.useState(false)
 
   const opcoes = React.useMemo(() => {
@@ -28,6 +34,16 @@ export default function PraticarPalavras() {
     }
     return ordem
   }, [pack])
+
+  const reiniciar = () => {
+    setIndice(0)
+    setSel(null)
+    setConfirmado(false)
+    setAcertos(0)
+    setErros(0)
+    setAcertados([])
+    setFim(false)
+  }
 
   if (!pack) {
     return (
@@ -55,10 +71,7 @@ export default function PraticarPalavras() {
                 key={p.id}
                 onClick={() => {
                   setPackId(p.id)
-                  setIndice(0)
-                  setSel(null)
-                  setAcertos(0)
-                  setFim(false)
+                  reiniciar()
                 }}
                 className="surface flex items-center justify-between gap-3 p-3.5 text-left transition-colors hover:bg-muted/50"
               >
@@ -98,16 +111,7 @@ export default function PraticarPalavras() {
           <Botao larguraTotal onClick={() => navigate('/praticar')}>
             Voltar à prática
           </Botao>
-          <Botao
-            variante="quieto"
-            larguraTotal
-            onClick={() => {
-              setIndice(0)
-              setSel(null)
-              setAcertos(0)
-              setFim(false)
-            }}
-          >
+          <Botao variante="quieto" larguraTotal onClick={reiniciar}>
             Praticar de novo
           </Botao>
         </div>
@@ -116,21 +120,30 @@ export default function PraticarPalavras() {
   }
 
   const par = pack.pares[indice]
-  const respondido = sel !== null
+  const respondido = confirmado
   const acertou = sel === par.definicao
 
   const confirmar = () => {
-    if (!sel) return
-    tocarSom(acertou ? 'ok' : 'erro')
-    if (acertou) setAcertos((a) => a + 1)
+    if (!sel || confirmado) return
+    const acertouAgora = sel === par.definicao
+    tocarSom(acertouAgora ? 'ok' : 'erro')
+    if (acertouAgora) {
+      setAcertos((a) => a + 1)
+      setAcertados((lista) =>
+        lista.includes(par.termo) ? lista : [...lista, par.termo],
+      )
+    } else {
+      setErros((e) => e + 1)
+    }
+    setConfirmado(true)
   }
 
   const proximo = () => {
+    if (!confirmado) return
     if (indice + 1 >= pack.pares.length) {
-      const total = acertos + (acertou ? 0 : 0)
       dispatch({
         type: 'PRATICAR_PALAVRAS',
-        payload: { id: pack.id, acertos },
+        payload: { id: pack.id, acertos, erros, acertados },
       })
       tocarSom('conclusao')
       setFim(true)
@@ -138,6 +151,7 @@ export default function PraticarPalavras() {
     }
     setIndice((i) => i + 1)
     setSel(null)
+    setConfirmado(false)
   }
 
   return (
@@ -210,7 +224,16 @@ export default function PraticarPalavras() {
           Confirmar
         </Botao>
       ) : (
-        <Botao larguraTotal tamanho="lg" onClick={proximo}>
+        <Botao
+          larguraTotal
+          tamanho="lg"
+          onClick={proximo}
+          aria-label={
+            indice + 1 >= pack.pares.length
+              ? 'Concluir glossário'
+              : 'Ir para o próximo termo'
+          }
+        >
           {indice + 1 >= pack.pares.length ? 'Concluir' : 'Próximo termo'}
         </Botao>
       )}
