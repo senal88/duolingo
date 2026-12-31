@@ -67,7 +67,14 @@ export function BrandBadge({ className }: { className?: string }) {
         className,
       )}
     >
-      <img src={BRAND.folha} alt="" aria-hidden="true" width={12} height={12} className="opacity-70" />
+      <img
+        src={BRAND.folha}
+        alt=""
+        aria-hidden="true"
+        width={12}
+        height={12}
+        className="opacity-70"
+      />
       <span>tessdigital.com.br</span>
     </a>
   )

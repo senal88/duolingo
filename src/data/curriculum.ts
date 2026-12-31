@@ -1277,9 +1277,17 @@ export const allExercises = (): Exercise[] =>
 
 export const lessonById = (id: string): Lesson | undefined =>
   units.flatMap((u) => u.lessons).find((l) => l.id === id)
-
 export const unitOfLesson = (lessonId: string): Unit | undefined =>
   units.find((u) => u.lessons.some((l) => l.id === lessonId))
 
 export const unitLessonsOrdered = (unitId: string): Lesson[] =>
   units.find((u) => u.id === unitId)?.lessons ?? []
+
+/** Lições que têm pelo menos um exercício na fila de revisão. */
+export const lessonsWithMistakes = (
+  ids: string[],
+): { id: string; titulo: string }[] =>
+  units
+    .flatMap((u) => u.lessons)
+    .filter((l) => l.exercises.some((e) => ids.includes(e.id)))
+    .map((l) => ({ id: l.id, titulo: l.titulo }))

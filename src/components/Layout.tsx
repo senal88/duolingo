@@ -1,41 +1,32 @@
 import { Outlet, useLocation } from 'react-router-dom'
-import { Sidebar } from './layout/Sidebar'
-import { BottomNav } from './layout/BottomNav'
-import { RightSidebar } from './layout/RightSidebar'
-import { useIsMobile } from '@/hooks/use-mobile'
-import { cn } from '@/lib/utils'
+import { Sidebar, BottomNav, TopBar } from './Chrome'
 
 export default function Layout() {
-  const isMobile = useIsMobile()
-  const location = useLocation()
+  const { pathname } = useLocation()
+  const areaDaAula =
+    pathname.startsWith('/licao') ||
+    pathname.startsWith('/revisao') ||
+    pathname.startsWith('/desafio') ||
+    pathname.startsWith('/historia') ||
+    pathname.startsWith('/conversa')
 
-  // Lesson page handles its own layout
-  if (location.pathname === '/lesson') {
-    return <Outlet />
+  if (areaDaAula) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Outlet />
+      </div>
+    )
   }
 
   return (
-    <div className="flex min-h-screen bg-white">
-      {/* Left Sidebar (Desktop) */}
+    <div className="min-h-screen bg-background">
       <Sidebar />
-
-      {/* Main Content Area */}
-      <main
-        className={cn(
-          'flex-1 flex justify-center pb-24 lg:pb-0 lg:pl-[256px] lg:pr-[360px] min-h-screen',
-          // If screen is smaller than lg but bigger than md, we don't have right sidebar, so pr is 0
-          'max-lg:pr-0',
-        )}
-      >
-        <div className="w-full max-w-[600px] px-4 py-6 md:py-8">
+      <main className="mx-auto w-full max-w-[720px] px-4 pb-28 pt-2 lg:pb-16 lg:pl-[280px] lg:pr-8 lg:pt-8">
+        <div className="lg:mx-auto lg:max-w-[680px]">
+          <TopBar />
           <Outlet />
         </div>
       </main>
-
-      {/* Right Sidebar (Desktop) */}
-      <RightSidebar />
-
-      {/* Bottom Nav (Mobile) */}
       <BottomNav />
     </div>
   )

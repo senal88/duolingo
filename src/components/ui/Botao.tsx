@@ -26,7 +26,10 @@ export interface BotaoProps extends React.ButtonHTMLAttributes<HTMLButtonElement
 
 /** Botão com peso tátil (o "afundar" do jogo), nas cores da marca. */
 export const Botao = React.forwardRef<HTMLButtonElement, BotaoProps>(
-  ({ className, variante = 'tinta', tamanho = 'md', larguraTotal, ...props }, ref) => (
+  (
+    { className, variante = 'tinta', tamanho = 'md', larguraTotal, ...props },
+    ref,
+  ) => (
     <button
       ref={ref}
       className={cn(

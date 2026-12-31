@@ -2,14 +2,19 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import Index from './pages/Index'
-import Lesson from './pages/Lesson'
-import Leaderboard from './pages/Leaderboard'
-import Shop from './pages/Shop'
-import Profile from './pages/Profile'
-import NotFound from './pages/NotFound'
 import Layout from './components/Layout'
 import { AppProvider } from './stores/useAppStore'
+import Trilha from './pages/Trilha'
+import Licao from './pages/Licao'
+import Praticar from './pages/Praticar'
+import PraticarPalavras from './pages/PraticarPalavras'
+import PraticarConversa from './pages/PraticarConversa'
+import PraticarOuvir from './pages/PraticarOuvir'
+import Liga from './pages/Liga'
+import Loja from './pages/Loja'
+import Perfil from './pages/Perfil'
+import Historia from './pages/Historia'
+import NaoEncontrado from './pages/NaoEncontrado'
 
 const App = () => (
   <BrowserRouter
@@ -21,13 +26,18 @@ const App = () => (
         <Sonner />
         <Routes>
           <Route element={<Layout />}>
-            <Route path="/" element={<Index />} />
-            <Route path="/leaderboard" element={<Leaderboard />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/" element={<Trilha />} />
+            <Route path="/praticar" element={<Praticar />} />
+            <Route path="/praticar/palavras" element={<PraticarPalavras />} />
+            <Route path="/praticar/conversa" element={<PraticarConversa />} />
+            <Route path="/praticar/ouvir" element={<PraticarOuvir />} />
+            <Route path="/liga" element={<Liga />} />
+            <Route path="/loja" element={<Loja />} />
+            <Route path="/perfil" element={<Perfil />} />
           </Route>
-          <Route path="/lesson" element={<Lesson />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="/licao/:id" element={<Licao />} />
+          <Route path="/historia/:id" element={<Historia />} />
+          <Route path="*" element={<NaoEncontrado />} />
         </Routes>
       </TooltipProvider>
     </AppProvider>
