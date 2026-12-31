@@ -119,6 +119,19 @@ export interface AppState {
   trilhasCustom: TrilhaCustom[]
   /** Design escolhido no cadastro/Ajustes: neutro (padrão), feminino ou masculino. */
   paleta: 'neutra' | 'feminina' | 'masculino' | undefined
+  /** Nivelamento CEFR: escolha no onboarding, resultado do teste, aceite e precisão por tipo. */
+  nivelamento: {
+    escolha: 'zero' | 'teste' | null
+    resultado: {
+      banda: number
+      cefr: string
+      acertos: number
+      total: number
+      data: string
+    } | null
+    aceito: boolean | null
+    precisao: Record<string, { acertos: number; total: number }>
+  }
   conquistadas: string[]
   praticasComAmigo: number
   bausAbertos: number
@@ -154,6 +167,26 @@ type Action =
   | { type: 'FECHAR_ANUNCIO' }
   | { type: 'DEFINIR_VOZ'; payload: string | null }
   | { type: 'DEFINIR_PALETA'; payload: 'neutra' | 'feminina' | 'masculino' }
+  | { type: 'DEFINIR_ESCOLHA_NIVEL'; payload: 'zero' | 'teste' }
+  | {
+      type: 'CONCLUIR_NIVELAMENTO'
+      payload: {
+        resultado: {
+          banda: number
+          cefr: string
+          acertos: number
+          total: number
+          data: string
+        }
+        precisao: { tipo: string; correto: boolean }[]
+      }
+    }
+  | { type: 'ACEITAR_NIVELAMENTO'; payload: { licoesDominadas: string[] } }
+  | { type: 'RECUSAR_NIVELAMENTO' }
+  | {
+      type: 'REGISTRAR_PRECISAO'
+      payload: { tipo: string; correto: boolean }[]
+    }
   | { type: 'CRIAR_TRILHA_CUSTOM'; payload: TrilhaCustom }
   | { type: 'APAGAR_TRILHA_CUSTOM'; payload: string }
   | { type: 'REGISTRAR_CONQUISTA'; payload: string }
@@ -244,7 +277,29 @@ const estadoInicial = (): AppState => {
     missoesConcluidasTotal: 0,
     zonasGanhas: 0,
     paleta: undefined,
+    nivelamento: {
+      escolha: null,
+      resultado: null,
+      aceito: null,
+      precisao: {},
+    },
   }
+}
+
+/* Soma acertos e total por tipo de exercício (base da precisão por habilidade). */
+const acumularPrecisao = (
+  atual: Record<string, { acertos: number; total: number }>,
+  respostas: { tipo: string; correto: boolean }[],
+): Record<string, { acertos: number; total: number }> => {
+  const proximo = { ...atual }
+  for (const r of respostas) {
+    const d = proximo[r.tipo] ?? { acertos: 0, total: 0 }
+    proximo[r.tipo] = {
+      acertos: d.acertos + (r.correto ? 1 : 0),
+      total: d.total + 1,
+    }
+  }
+  return proximo
 }
 
 const STORAGE_KEY = 'duolingo-smart-estado-v1'
@@ -854,6 +909,57 @@ const reduzir = (estado: AppState, action: Action): AppState => {
 
     case 'SUBIU_DE_ZONA':
       return { ...estado, zonasGanhas: estado.zonasGanhas + 1 }
+
+    case 'DEFINIR_ESCOLHA_NIVEL':
+      return {
+        ...estado,
+        nivelamento: { ...estado.nivelamento, escolha: action.payload },
+      }
+
+    case 'CONCLUIR_NIVELAMENTO':
+      return {
+        ...estado,
+        nivelamento: {
+          ...estado.nivelamento,
+          escolha: 'teste',
+          resultado: action.payload.resultado,
+          aceito: null,
+          precisao: acumularPrecisao(
+            estado.nivelamento.precisao,
+            action.payload.precisao,
+          ),
+        },
+      }
+
+    case 'ACEITAR_NIVELAMENTO':
+      return {
+        ...estado,
+        licoesConcluidas: [
+          ...new Set([
+            ...estado.licoesConcluidas,
+            ...action.payload.licoesDominadas,
+          ]),
+        ],
+        nivelamento: { ...estado.nivelamento, aceito: true },
+      }
+
+    case 'RECUSAR_NIVELAMENTO':
+      return {
+        ...estado,
+        nivelamento: { ...estado.nivelamento, aceito: false },
+      }
+
+    case 'REGISTRAR_PRECISAO':
+      return {
+        ...estado,
+        nivelamento: {
+          ...estado.nivelamento,
+          precisao: acumularPrecisao(
+            estado.nivelamento.precisao,
+            action.payload,
+          ),
+        },
+      }
 
     case 'IMPORTAR_ESTADO':
       return { ...estadoInicial(), ...action.payload, versao: VERSAO_ESTADO }

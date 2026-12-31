@@ -7,10 +7,7 @@
     "projectId": "7a9deaa6dd5548b585daa2da36f7a727",
     "stored": "15a2e163d450443dba2e54a4dcab4959.mp4",
     "sha256": "2de7e18d6b35c535d592f5c78270dadd34d2ee9d612abdbdec84dc70696a3a2f",
-    "referenceWindowSec": [
-      36.2,
-      45.8
-    ]
+    "referenceWindowSec": [36.2, 45.8]
   },
   "originalSample": "/audio/luiz/amostra-original-ptbr.mp3",
   "clips": {
