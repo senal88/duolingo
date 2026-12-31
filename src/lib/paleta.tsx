@@ -7,7 +7,7 @@ import * as React from 'react'
 import useAppStore from '@/stores/useAppStore'
 import { cn } from '@/lib/utils'
 
-export type Paleta = 'neutra' | 'feminina' | 'masculina'
+export type Paleta = 'neutra' | 'feminina' | 'masculino'
 
 export const PALETAS: {
   id: Paleta
@@ -44,7 +44,7 @@ const CLASSE: Record<Paleta, string> = {
 export const lerPaleta = (): Paleta => {
   try {
     const salvo = localStorage.getItem('duolingo-smart-paleta')
-    if (salvo === 'feminina' || salvo === 'masculina' || salvo === 'neutra')
+    if (salvo === 'feminina' || salvo === 'masculino' || salvo === 'neutra')
       return salvo
   } catch {
     /* sem armazenamento: fica na neutra */

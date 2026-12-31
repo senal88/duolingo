@@ -243,6 +243,7 @@ const estadoInicial = (): AppState => {
     bausAbertos: 0,
     missoesConcluidasTotal: 0,
     zonasGanhas: 0,
+    paleta: undefined,
   }
 }
 
