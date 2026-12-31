@@ -12,7 +12,9 @@ export const lerTema = (): Tema => {
   } catch {
     /* sem armazenamento: segue a preferência do sistema */
   }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light'
 }
 
 export const aplicarTema = (tema: Tema) => {

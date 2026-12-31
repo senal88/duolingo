@@ -17,12 +17,7 @@ import {
   type QuestDef,
   type QuestKind,
 } from '@/data/mechanics'
-import {
-  units,
-  wordPacks,
-  type Exercise,
-  type Lesson,
-} from '@/data/curriculum'
+import { units, wordPacks, type Exercise, type Lesson } from '@/data/curriculum'
 import { addDays, dayKey, daysBetween, monthKey, weekStart } from '@/lib/dates'
 
 export type Plan = 'free' | 'super'
@@ -37,7 +32,15 @@ export interface LeagueMember {
 
 export interface HistoryEntry {
   dia: string
-  tipo: 'licao' | 'revisao' | 'desafio' | 'historia' | 'papel' | 'palavras' | 'loja' | 'meta'
+  tipo:
+    | 'licao'
+    | 'revisao'
+    | 'desafio'
+    | 'historia'
+    | 'papel'
+    | 'palavras'
+    | 'loja'
+    | 'meta'
   titulo: string
   xp: number
   acertos: number
@@ -78,20 +81,34 @@ export interface AppState {
   liga: LeagueMember[]
   ligaSemana: string
   impulsoAte: number | null
-  amigos: { id: string; nome: string; inicial: string; ofensiva: number; dias: number }[]
+  amigos: {
+    id: string
+    nome: string
+    inicial: string
+    ofensiva: number
+    dias: number
+  }[]
   horasDeEstudo: number
 }
 
 type Action =
-  | { type: 'COMPLETAR_LICAO'; payload: { lesson: Lesson; acertos: number; erros: number; tipo: 'licao' | 'revisao' | 'desafio' }}
+  | {
+      type: 'COMPLETAR_LICAO'
+      payload: {
+        lesson: Lesson
+        acertos: number
+        erros: number
+        tipo: 'licao' | 'revisao' | 'desafio'
+      }
+    }
   | { type: 'PERDER_ENERGIA' }
   | { type: 'GANHAR_ENERGIA'; payload: number }
   | { type: 'GASTAR_GEMS'; payload: number }
   | { type: 'GANHAR_GEMS'; payload: number }
   | { type: 'COMPRAR'; payload: string }
   | { type: 'RESGATAR_MISSAO'; payload: { id: string; diaria: boolean } }
-  | { type: 'CONCLUIR_HISTORIA'; payload: { id: string }}
-  | { type: 'PRATICAR_PALAVRAS'; payload: { id: string; acertos: number }}
+  | { type: 'CONCLUIR_HISTORIA'; payload: { id: string } }
+  | { type: 'PRATICAR_PALAVRAS'; payload: { id: string; acertos: number } }
   | { type: 'REPARAR_OFENSIVA' }
   | { type: 'RECARGA_ENERGIA' }
   | { type: 'DEFINIR_META'; payload: number }
@@ -114,7 +131,7 @@ const NOMES_LIGA = [
 const criarLiga = (euXP: number): LeagueMember[] => {
   const base = Math.max(80, Math.round(euXP * 0.7))
   const pontos = [1.55, 1.32, 1.14, 1.02, 0.9, 0.78, 0.64, 0.5, 0.36].map((f) =>
-    Math.round(base * f + (f * 37) % 23),
+    Math.round(base * f + ((f * 37) % 23)),
   )
   return [
     ...NOMES_LIGA.map((nome, i) => ({
@@ -192,10 +209,14 @@ const somarProgresso = (
   kind: QuestKind,
   delta: number,
 ): QuestProgress => {
-  const base = atual.ref === ref ? atual : { ref, progresso: {}, resgatadas: [] }
+  const base =
+    atual.ref === ref ? atual : { ref, progresso: {}, resgatadas: [] }
   return {
     ...base,
-    progresso: { ...base.progresso, [kind]: (base.progresso[kind] ?? 0) + delta },
+    progresso: {
+      ...base.progresso,
+      [kind]: (base.progresso[kind] ?? 0) + delta,
+    },
   }
 }
 
@@ -208,7 +229,9 @@ const progredirMissoes = (
   let diarias = estado.diarias
   let semanais = estado.semanais
   const diariasComReset =
-    estado.diarias.ref === hoje ? estado.diarias : { ref: hoje, progresso: {}, resgatadas: [] }
+    estado.diarias.ref === hoje
+      ? estado.diarias
+      : { ref: hoje, progresso: {}, resgatadas: [] }
   const semanaisComReset =
     estado.semanais.ref === semana
       ? estado.semanais
@@ -228,11 +251,15 @@ const progredirMissoes = (
   return { diarias, semanais }
 }
 
-export const questProgresso = (quest: QuestDef, progresso: Record<string, number>) =>
-  Math.min(quest.alvo, progresso[quest.kind] ?? 0)
+export const questProgresso = (
+  quest: QuestDef,
+  progresso: Record<string, number>,
+) => Math.min(quest.alvo, progresso[quest.kind] ?? 0)
 
-export const questConcluida = (quest: QuestDef, progresso: Record<string, number>) =>
-  questProgresso(quest, progresso) >= quest.alvo
+export const questConcluida = (
+  quest: QuestDef,
+  progresso: Record<string, number>,
+) => questProgresso(quest, progresso) >= quest.alvo
 
 const metricaValor = (estado: AppState, metrica: string): number => {
   switch (metrica) {
@@ -283,7 +310,12 @@ const atualizarOfensiva = (estado: AppState): AppState => {
     }
   }
   if (estado.ultimoDiaDeEstudo === null) {
-    return { ...estado, ofensiva: 1, melhorOfensiva: Math.max(1, estado.melhorOfensiva), ultimoDiaDeEstudo: hoje }
+    return {
+      ...estado,
+      ofensiva: 1,
+      melhorOfensiva: Math.max(1, estado.melhorOfensiva),
+      ultimoDiaDeEstudo: hoje,
+    }
   }
   // Perdeu dias. Congelamento cobre um dia esquecido.
   const buraco = daysBetween(estado.ultimoDiaDeEstudo, hoje)
@@ -319,7 +351,9 @@ const recarregarEnergia = (estado: AppState): AppState => {
     ...estado,
     energia,
     energiaUltimaRecarga:
-      energia >= ENERGY_MAX ? Date.now() : estado.energiaUltimaRecarga + ganhos * ENERGY_REFILL_MIN * 60000,
+      energia >= ENERGY_MAX
+        ? Date.now()
+        : estado.energiaUltimaRecarga + ganhos * ENERGY_REFILL_MIN * 60000,
   }
 }
 
@@ -344,8 +378,11 @@ const reduzir = (estado: AppState, action: Action): AppState => {
       const base = lesson.xp
       const bonusPerfeita = perfeita ? XP_PER_LESSON_BONUS_PERFECT : 0
       const bonusDesafio = tipo === 'desafio' ? XP_LEGENDARY_BONUS : 0
-      const impulsoAtivo = estado.impulsoAte !== null && estado.impulsoAte > Date.now()
-      const xpGanho = Math.round((base + bonusPerfeita + bonusDesafio) * (impulsoAtivo ? 2 : 1))
+      const impulsoAtivo =
+        estado.impulsoAte !== null && estado.impulsoAte > Date.now()
+      const xpGanho = Math.round(
+        (base + bonusPerfeita + bonusDesafio) * (impulsoAtivo ? 2 : 1),
+      )
 
       let proximo: AppState = {
         ...estado,
@@ -354,14 +391,21 @@ const reduzir = (estado: AppState, action: Action): AppState => {
         licoesConcluidas: estado.licoesConcluidas.includes(lesson.id)
           ? estado.licoesConcluidas
           : [...estado.licoesConcluidas, lesson.id],
-        licoesPerfeitas: perfeita ? estado.licoesPerfeitas + 1 : estado.licoesPerfeitas,
+        licoesPerfeitas: perfeita
+          ? estado.licoesPerfeitas + 1
+          : estado.licoesPerfeitas,
         desafiosConcluidos:
           tipo === 'desafio' && !estado.desafiosConcluidos.includes(lesson.id)
             ? [...estado.desafiosConcluidos, lesson.id]
             : estado.desafiosConcluidos,
         revisaoPendente: { ...estado.revisaoPendente },
-        revisoesFeitas: tipo === 'revisao' ? estado.revisoesFeitas + acertos : estado.revisoesFeitas,
-        horasDeEstudo: estado.horasDeEstudo + Math.max(1, Math.round(lesson.exercises.length * 0.7)),
+        revisoesFeitas:
+          tipo === 'revisao'
+            ? estado.revisoesFeitas + acertos
+            : estado.revisoesFeitas,
+        horasDeEstudo:
+          estado.horasDeEstudo +
+          Math.max(1, Math.round(lesson.exercises.length * 0.7)),
       }
 
       // Erros entram na fila de revisão; acertos na revisão limpam a fila.
@@ -376,7 +420,10 @@ const reduzir = (estado: AppState, action: Action): AppState => {
         const faltou = Math.min(erros, lesson.exercises.length)
         for (let i = 0; i < faltou; i++) {
           const ex = lesson.exercises[i % lesson.exercises.length]
-          proximo.revisaoPendente[ex.id] = Math.min(3, (proximo.revisaoPendente[ex.id] ?? 0) + 1)
+          proximo.revisaoPendente[ex.id] = Math.min(
+            3,
+            (proximo.revisaoPendente[ex.id] ?? 0) + 1,
+          )
         }
       }
 
@@ -404,7 +451,11 @@ const reduzir = (estado: AppState, action: Action): AppState => {
         }),
       }
       if (proximo.ligaSemana !== weekStart()) {
-        proximo = { ...proximo, liga: criarLiga(proximo.xp), ligaSemana: weekStart() }
+        proximo = {
+          ...proximo,
+          liga: criarLiga(proximo.xp),
+          ligaSemana: weekStart(),
+        }
       } else {
         proximo = {
           ...proximo,
@@ -422,10 +473,15 @@ const reduzir = (estado: AppState, action: Action): AppState => {
     }
 
     case 'GANHAR_ENERGIA':
-      return { ...estado, energia: Math.min(ENERGY_MAX, estado.energia + action.payload) }
+      return {
+        ...estado,
+        energia: Math.min(ENERGY_MAX, estado.energia + action.payload),
+      }
 
     case 'GASTAR_GEMS':
-      return estado.gems < action.payload ? estado : { ...estado, gems: estado.gems - action.payload }
+      return estado.gems < action.payload
+        ? estado
+        : { ...estado, gems: estado.gems - action.payload }
 
     case 'GANHAR_GEMS':
       return { ...estado, gems: estado.gems + action.payload }
@@ -437,12 +493,19 @@ const reduzir = (estado: AppState, action: Action): AppState => {
       let proximo: AppState = { ...estado, gems: estado.gems - item.preco }
       switch (item.id) {
         case 'recarga':
-          proximo = { ...proximo, energia: ENERGY_MAX, energiaUltimaRecarga: Date.now() }
+          proximo = {
+            ...proximo,
+            energia: ENERGY_MAX,
+            energiaUltimaRecarga: Date.now(),
+          }
           break
         case 'congelamento':
           proximo = {
             ...proximo,
-            congelamentos: Math.min(STREAK_FREEZE_MAX, proximo.congelamentos + 1),
+            congelamentos: Math.min(
+              STREAK_FREEZE_MAX,
+              proximo.congelamentos + 1,
+            ),
           }
           break
         case 'reparo':
@@ -487,10 +550,18 @@ const reduzir = (estado: AppState, action: Action): AppState => {
         ...estado,
         gems: estado.gems + alvo.recompensa.gems,
         xp: estado.xp + (alvo.recompensa.xp ?? 0),
-        diarias: diaria ? { ...estado.diarias, resgatadas: [...estado.diarias.resgatadas, id] } : estado.diarias,
+        diarias: diaria
+          ? {
+              ...estado.diarias,
+              resgatadas: [...estado.diarias.resgatadas, id],
+            }
+          : estado.diarias,
         semanais: diaria
           ? estado.semanais
-          : { ...estado.semanais, resgatadas: [...estado.semanais.resgatadas, id] },
+          : {
+              ...estado.semanais,
+              resgatadas: [...estado.semanais.resgatadas, id],
+            },
       }
     }
 
@@ -547,7 +618,11 @@ const reduzir = (estado: AppState, action: Action): AppState => {
       }
 
     case 'RECARGA_ENERGIA':
-      return { ...estado, energia: ENERGY_MAX, energiaUltimaRecarga: Date.now() }
+      return {
+        ...estado,
+        energia: ENERGY_MAX,
+        energiaUltimaRecarga: Date.now(),
+      }
 
     case 'DEFINIR_META':
       return { ...estado, metaDiaria: action.payload }
@@ -570,9 +645,9 @@ const reduzir = (estado: AppState, action: Action): AppState => {
   }
 }
 
-const Ctx = React.createContext<{ state: AppState; dispatch: React.Dispatch<Action> } | undefined>(
-  undefined,
-)
+const Ctx = React.createContext<
+  { state: AppState; dispatch: React.Dispatch<Action> } | undefined
+>(undefined)
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = React.useReducer(reduzir, undefined, carregarEstado)
@@ -617,10 +692,13 @@ export const unidadePorLicao = (lessonId: string) => {
   return unidade
 }
 
-export const proximaLicao = (estado: AppState): { lesson: Lesson; unidade: typeof units[number] } | null => {
+export const proximaLicao = (
+  estado: AppState,
+): { lesson: Lesson; unidade: (typeof units)[number] } | null => {
   for (const unidade of units) {
     for (const lesson of unidade.lessons) {
-      if (!estado.licoesConcluidas.includes(lesson.id)) return { lesson, unidade }
+      if (!estado.licoesConcluidas.includes(lesson.id))
+        return { lesson, unidade }
     }
   }
   return null
@@ -639,7 +717,9 @@ export const resumoMensal = (estado: AppState) => {
   const doMes = estado.historico.filter((h) => h.dia.startsWith(mes))
   return {
     xp: doMes.reduce((s, h) => s + h.xp, 0),
-    licoes: doMes.filter((h) => h.tipo === 'licao' || h.tipo === 'revisao' || h.tipo === 'desafio').length,
+    licoes: doMes.filter(
+      (h) => h.tipo === 'licao' || h.tipo === 'revisao' || h.tipo === 'desafio',
+    ).length,
     dias: new Set(doMes.map((h) => h.dia)).size,
     perfeitas: doMes.filter((h) => h.perfeita).length,
   }

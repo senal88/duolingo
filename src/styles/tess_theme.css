@@ -53,7 +53,8 @@
   --radius: 0.5rem;
   --font-sans: 'Poppins', 'Inter', 'Segoe UI', system-ui, sans-serif;
   --font-wordmark: 'Playfair Display', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .dark {

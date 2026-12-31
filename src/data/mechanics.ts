@@ -71,7 +71,15 @@ export interface AchievementDef {
   descricao: string
   /** valores de cada nível; o último é o teto */
   niveis: number[]
-  metrica: 'xp' | 'streak' | 'perfeitas' | 'legendary' | 'palavras' | 'licoes' | 'revisao' | 'amigos'
+  metrica:
+    | 'xp'
+    | 'streak'
+    | 'perfeitas'
+    | 'legendary'
+    | 'palavras'
+    | 'licoes'
+    | 'revisao'
+    | 'amigos'
   glyph: string
 }
 
