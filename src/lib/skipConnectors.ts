@@ -25,18 +25,26 @@ const unexpected = (what: string): never => {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null
 
-const STATUSES: readonly ConnectorStatus[] = ['connected', 'not_connected', 'expired']
+const STATUSES: readonly ConnectorStatus[] = [
+  'connected',
+  'not_connected',
+  'expired',
+]
 
 const toConnectorState = (value: unknown): ConnectorState => {
-  if (!isRecord(value) || typeof value.toolkit !== 'string') return unexpected('connector')
+  if (!isRecord(value) || typeof value.toolkit !== 'string')
+    return unexpected('connector')
   const status = STATUSES.find((s) => s === value.status)
-  return status ? { toolkit: value.toolkit, status } : unexpected('connector status')
+  return status
+    ? { toolkit: value.toolkit, status }
+    : unexpected('connector status')
 }
 
 /** Every toolkit enabled for this app, with this user's status. */
 export const listConnectors = async (): Promise<ConnectorState[]> => {
   const res: unknown = await pb.send('/api/skip/connectors', { method: 'GET' })
-  if (!isRecord(res) || !Array.isArray(res.connectors)) return unexpected('connector list')
+  if (!isRecord(res) || !Array.isArray(res.connectors))
+    return unexpected('connector list')
   return res.connectors.map(toConnectorState)
 }
 
@@ -93,9 +101,15 @@ export const connect = async (
   const framed = inFrame()
   const res: unknown = await pb.send(
     `/api/skip/connectors/${encodeURIComponent(toolkit)}/connect`,
-    { method: 'POST', body: { returnUrl: framed ? withReturnMarker(returnUrl) : returnUrl } },
+    {
+      method: 'POST',
+      body: { returnUrl: framed ? withReturnMarker(returnUrl) : returnUrl },
+    },
   )
-  const url = isRecord(res) && typeof res.url === 'string' ? res.url : unexpected('consent URL')
+  const url =
+    isRecord(res) && typeof res.url === 'string'
+      ? res.url
+      : unexpected('consent URL')
   // Only ever navigate to an http(s) consent page.
   if (!/^https?:/i.test(url)) return unexpected('consent URL')
   if (!framed) return window.location.assign(url)
@@ -108,7 +122,9 @@ export const connect = async (
 }
 
 export const disconnect = async (toolkit: string): Promise<void> => {
-  await pb.send(`/api/skip/connectors/${encodeURIComponent(toolkit)}`, { method: 'DELETE' })
+  await pb.send(`/api/skip/connectors/${encodeURIComponent(toolkit)}`, {
+    method: 'DELETE',
+  })
 }
 
 /**
@@ -125,9 +141,11 @@ export const execute = async (
     method: 'POST',
     body: { tool, args },
   })
-  if (!isRecord(res) || typeof res.successful !== 'boolean') return unexpected('execute result')
+  if (!isRecord(res) || typeof res.successful !== 'boolean')
+    return unexpected('execute result')
   const rawError = res.error ?? null
-  if (rawError !== null && typeof rawError !== 'string') return unexpected('execute error')
+  if (rawError !== null && typeof rawError !== 'string')
+    return unexpected('execute error')
   // Narrowed by typeof: generated apps compile without strictNullChecks, where
   // the check above does not narrow unknown to string | null.
   const error = typeof rawError === 'string' ? rawError : null

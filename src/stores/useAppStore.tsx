@@ -20,6 +20,8 @@ import {
   type QuestKind,
 } from '@/data/mechanics'
 import { units, wordPacks, type Exercise, type Lesson } from '@/data/curriculum'
+import { definirVozPreferida } from '@/lib/voz'
+import { CONQUISTAS, conquistadasDe } from '@/data/conquistas'
 import { addDays, dayKey, daysBetween, monthKey, weekStart } from '@/lib/dates'
 
 export type Plan = 'free' | 'super'
@@ -66,6 +68,14 @@ export interface Amigo {
   dias: number
 }
 
+/** Trilha customizada "Ultra Max", gerada de um texto colado ou de um tema. */
+export interface TrilhaCustom {
+  id: string
+  titulo: string
+  descricao: string
+  licoes: Lesson[]
+}
+
 export interface AppState {
   versao: number
   perfil: { nome: string; desde: string; avatar: string }
@@ -105,6 +115,13 @@ export interface AppState {
   licoesDesdeAnuncio: number
   amigos: Amigo[]
   horasDeEstudo: number
+  vozUri: string | null
+  trilhasCustom: TrilhaCustom[]
+  conquistadas: string[]
+  praticasComAmigo: number
+  bausAbertos: number
+  missoesConcluidasTotal: number
+  zonasGanhas: number
 }
 
 type Action =
@@ -133,6 +150,13 @@ type Action =
   | { type: 'ALTERAR_SOM'; payload: boolean }
   | { type: 'ALTERAR_PLANO'; payload: Plan }
   | { type: 'FECHAR_ANUNCIO' }
+  | { type: 'DEFINIR_VOZ'; payload: string | null }
+  | { type: 'CRIAR_TRILHA_CUSTOM'; payload: TrilhaCustom }
+  | { type: 'APAGAR_TRILHA_CUSTOM'; payload: string }
+  | { type: 'REGISTRAR_CONQUISTA'; payload: string }
+  | { type: 'CONTAR_PRATICA_AMIGO' }
+  | { type: 'ABRIR_BAU' }
+  | { type: 'SUBIU_DE_ZONA' }
   | { type: 'IMPORTAR_ESTADO'; payload: AppState }
   | { type: 'TICK' }
   | { type: 'RESET' }
@@ -209,6 +233,13 @@ const estadoInicial = (): AppState => {
       { id: 'f-3', nome: 'Beatriz L.', inicial: 'B', ofensiva: 8, dias: 3 },
     ],
     horasDeEstudo: 0,
+    vozUri: null,
+    trilhasCustom: [],
+    conquistadas: [],
+    praticasComAmigo: 0,
+    bausAbertos: 0,
+    missoesConcluidasTotal: 0,
+    zonasGanhas: 0,
   }
 }
 
@@ -638,6 +669,7 @@ const reduzir = (estado: AppState, action: Action): AppState => {
       return {
         ...estado,
         gems: estado.gems + alvo.recompensa.gems,
+        missoesConcluidasTotal: estado.missoesConcluidasTotal + 1,
         xp: estado.xp + (alvo.recompensa.xp ?? 0),
         pontosMes: Math.min(
           monthlyChallenge.alvo,
@@ -774,6 +806,48 @@ const reduzir = (estado: AppState, action: Action): AppState => {
     case 'FECHAR_ANUNCIO':
       return { ...estado, licoesDesdeAnuncio: 0 }
 
+    case 'DEFINIR_VOZ':
+      return { ...estado, vozUri: action.payload }
+
+    case 'CRIAR_TRILHA_CUSTOM':
+      return {
+        ...estado,
+        trilhasCustom: [action.payload, ...estado.trilhasCustom].slice(0, 20),
+      }
+
+    case 'APAGAR_TRILHA_CUSTOM':
+      return {
+        ...estado,
+        trilhasCustom: estado.trilhasCustom.filter(
+          (t) => t.id !== action.payload,
+        ),
+      }
+
+    case 'REGISTRAR_CONQUISTA': {
+      const id = action.payload
+      if (estado.conquistadas.includes(id)) return estado
+      const def = CONQUISTAS.find((c) => c.id === id)
+      return {
+        ...estado,
+        conquistadas: [...estado.conquistadas, id],
+        xp: estado.xp + (def?.recompensa.xp ?? 0),
+        gems: estado.gems + (def?.recompensa.diamantes ?? 0),
+      }
+    }
+
+    case 'CONTAR_PRATICA_AMIGO':
+      return { ...estado, praticasComAmigo: estado.praticasComAmigo + 1 }
+
+    case 'ABRIR_BAU':
+      return {
+        ...estado,
+        bausAbertos: estado.bausAbertos + 1,
+        gems: estado.gems + 15,
+      }
+
+    case 'SUBIU_DE_ZONA':
+      return { ...estado, zonasGanhas: estado.zonasGanhas + 1 }
+
     case 'IMPORTAR_ESTADO':
       return { ...estadoInicial(), ...action.payload, versao: VERSAO_ESTADO }
 
@@ -803,6 +877,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     salvarEstado(state)
   }, [state])
+
+  /* Desbloqueio automático de conquistas: compara as condições com as já
+     registradas e credencia XP/gemas via REGISTRAR_CONQUISTA. */
+  React.useEffect(() => {
+    const ganhas = conquistadasDe(state)
+    for (const id of ganhas) {
+      if (!state.conquistadas.includes(id)) {
+        dispatch({ type: 'REGISTRAR_CONQUISTA', payload: id })
+      }
+    }
+  }, [state])
+
+  /* A voz escolhida em Ajustes vale para todo o app (voz.ts guarda o valor). */
+  React.useEffect(() => {
+    definirVozPreferida(state.vozUri)
+  }, [state.vozUri])
 
   const valor = React.useMemo(() => ({ state, dispatch }), [state])
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>
