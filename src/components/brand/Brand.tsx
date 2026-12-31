@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { BRAND } from '@/brand'
 import { cn } from '@/lib/utils'
 
-/** Marca do app: folha oficial + wordmark TESS. Canto superior esquerdo, link para a home. */
+/** Marca do produto: wordmark tipográfico. A cor e a tipografia seguem o padrão TESS. */
 export function BrandLockup({
   size = 'md',
   asLink = true,
@@ -13,30 +13,28 @@ export function BrandLockup({
   className?: string
 }) {
   const dims = {
-    sm: { folha: 18, texto: 'text-[13px]', gap: 'gap-1.5' },
-    md: { folha: 24, texto: 'text-[15px]', gap: 'gap-2' },
-    lg: { folha: 34, texto: 'text-[22px]', gap: 'gap-2.5' },
+    sm: { texto: 'text-[13px]', glyph: 'text-[15px]' },
+    md: { texto: 'text-[15px]', glyph: 'text-[18px]' },
+    lg: { texto: 'text-[22px]', glyph: 'text-[26px]' },
   }[size]
 
   const conteudo = (
-    <span className={cn('inline-flex items-center', dims.gap, className)}>
-      <img
-        src={BRAND.folha}
-        alt=""
+    <span className={cn('inline-flex items-baseline gap-1.5', className)}>
+      <span
+        className={cn('leading-none text-brand', dims.glyph)}
         aria-hidden="true"
-        width={dims.folha}
-        height={dims.folha}
-        className="object-contain"
-      />
+        style={{ fontFamily: 'Georgia, serif' }}
+      >
+        ◈
+      </span>
       <span
         className={cn(
-          'font-semibold uppercase leading-none tracking-[0.28em] text-foreground',
+          'font-semibold leading-none tracking-[-0.01em] text-foreground',
           dims.texto,
         )}
       >
-        TESS
+        {BRAND.nome}
       </span>
-      <span className="sr-only">{BRAND.assinatura}</span>
     </span>
   )
 
@@ -45,7 +43,7 @@ export function BrandLockup({
     <Link
       to="/"
       data-brand="header"
-      aria-label="TESS — início"
+      aria-label={`${BRAND.nome} — início`}
       className="inline-flex items-center rounded-md outline-none transition-opacity hover:opacity-80"
     >
       {conteudo}
@@ -53,29 +51,20 @@ export function BrandLockup({
   )
 }
 
-/** Selo do rodapé: link para o site oficial da marca. */
+/** Rodapé do produto. */
 export function BrandBadge({ className }: { className?: string }) {
   return (
-    <a
+    <span
       data-brand="badge"
-      href={BRAND.site}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="TESS — site oficial"
       className={cn(
-        'inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground',
+        'inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground',
         className,
       )}
     >
-      <img
-        src={BRAND.folha}
-        alt=""
-        aria-hidden="true"
-        width={12}
-        height={12}
-        className="opacity-70"
-      />
-      <span>tessdigital.com.br</span>
-    </a>
+      <span className="text-brand" aria-hidden="true">
+        ◈
+      </span>
+      <span>{BRAND.nome}</span>
+    </span>
   )
 }

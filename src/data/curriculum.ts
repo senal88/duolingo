@@ -1,6 +1,6 @@
-/* Currículo da plataforma: trilhas → unidades → lições → exercícios.
-   Conteúdo autoral da TESS para formação interna (contábil, fiscal e atendimento).
-   Cada exercício tem explicação própria — a explicação é o produto, não o acerto. */
+/* Currículo: curso de inglês para falantes de português.
+   Estrutura do Duolingo — trilha → unidade → lição → exercício — com a explicação
+   como parte do exercício: o retorno é o produto, não o acerto. */
 
 export type Exercise =
   | {
@@ -127,882 +127,860 @@ export interface Roleplay {
 
 export const tracks: Track[] = [
   {
-    id: 't-fundamentos',
-    titulo: 'Fundamentos contábeis',
+    id: 't-basico',
+    titulo: 'Inglês básico',
     descricao:
-      'A base que sustenta todo o resto: contas, lançamentos e demonstrações.',
+      'O primeiro contato: apresentar-se, pedir e entender o essencial.',
     glyph: '◆',
   },
   {
-    id: 't-reforma',
-    titulo: 'Reforma tributária',
-    descricao: 'CBS, IBS, split payment e o que muda na rotina do escritório.',
+    id: 't-dia',
+    titulo: 'Dia a dia',
+    descricao: 'Compras, restaurante, transporte e pequenas conversas.',
     glyph: '◈',
   },
   {
-    id: 't-atendimento',
-    titulo: 'Atendimento consultivo',
-    descricao:
-      'Escutar, diagnosticar e propor — sem prometer o que não cabe no escopo.',
+    id: 't-trabalho',
+    titulo: 'No trabalho',
+    descricao: 'Reuniões, e-mails e conversa profissional sem travar.',
     glyph: '◇',
   },
 ]
 
 export const units: Unit[] = [
   {
-    id: 'u-ativo-passivo',
-    trilhaId: 't-fundamentos',
-    titulo: 'Ativo, passivo e patrimônio',
-    descricao: 'Onde cada coisa mora no balanço e por que a soma fecha.',
+    id: 'u-apresentar',
+    trilhaId: 't-basico',
+    titulo: 'Se apresentar',
+    descricao: 'Nome, origem e o primeiro "hello" sem hesitar.',
     accent: 'brand',
     lessons: [
       {
-        id: 'l-ap-1',
-        titulo: 'Onde cada coisa mora',
-        resumo: 'Bens e direitos de um lado, obrigações do outro.',
+        id: 'l-oa-1',
+        titulo: 'Hello e nomes',
+        resumo: 'As primeiras três frases de qualquer conversa.',
         xp: 20,
         exercises: [
           {
-            id: 'e-ap-1',
+            id: 'e-oa-1',
             type: 'choice',
-            prompt:
-              'Máquinas, dinheiro em caixa e contas a receber ficam em qual grupo?',
+            prompt: 'Como se diz "Meu nome é Ana"?',
             options: [
-              { id: 'a', label: 'Ativo' },
-              { id: 'b', label: 'Passivo' },
-              { id: 'c', label: 'Patrimônio líquido' },
+              { id: 'a', label: 'My name is Ana' },
+              { id: 'b', label: 'I name Ana' },
+              { id: 'c', label: 'Me name Ana' },
             ],
             correct: 'a',
             explain:
-              'Ativo reúne os bens e direitos da empresa. Passivo reúne as obrigações com terceiros e o patrimônio líquido é o que sobra para os sócios.',
+              'Em inglês o possessivo vem sempre antes do substantivo: "my name". "I name" não existe, e "me" é objeto, não possessivo.',
           },
           {
-            id: 'e-ap-2',
-            type: 'fill',
-            prompt: 'Complete a identidade do balanço.',
-            sentence: 'Ativo = Passivo + {{}}',
-            bank: ['Patrimônio líquido', 'Receita bruta', 'Caixa'],
-            correct: 'Patrimônio líquido',
+            id: 'e-oa-2',
+            type: 'build',
+            prompt: 'Monte a frase em inglês.',
+            source: 'Nice to meet you',
+            bank: ['Nice', 'to', 'meet', 'you', 'much', 'very'],
+            correct: ['Nice', 'to', 'meet', 'you'],
             explain:
-              'A identidade contábil é Ativo = Passivo + Patrimônio líquido. Se ela não fecha, o lançamento está errado em algum lugar.',
+              '"Nice to meet you" é a expressão fixa de primeira apresentação. Depois da primeira vez, vira "good to see you".',
           },
           {
-            id: 'e-ap-3',
+            id: 'e-oa-3',
+            type: 'fill',
+            prompt: 'Complete a pergunta.',
+            sentence: 'What is {{}} name?',
+            bank: ['your', 'you', 'yours'],
+            correct: 'your',
+            explain:
+              '"Your" é possessivo e vem antes do substantivo. "You" é sujeito: "you are". "Yours" fica sozinho, sem substantivo depois.',
+          },
+        ],
+      },
+      {
+        id: 'l-oa-2',
+        titulo: 'De onde você é',
+        resumo: 'País, cidade e a preposição certa.',
+        xp: 20,
+        exercises: [
+          {
+            id: 'e-oa-4',
+            type: 'choice',
+            prompt: 'Qual frase está correta?',
+            options: [
+              { id: 'a', label: 'I am from Brazil' },
+              { id: 'b', label: 'I am of Brazil' },
+              { id: 'c', label: 'I from Brazil am' },
+            ],
+            correct: 'a',
+            explain:
+              'Origem usa "from": I am from Brazil / She comes from Portugal. A ordem também importa: sujeito, verbo, complemento.',
+          },
+          {
+            id: 'e-oa-5',
             type: 'order',
-            prompt: 'Ordene o caminho de um lançamento, do fato ao fechamento.',
+            prompt: 'Ordene a frase.',
             items: [
-              { id: '1', label: 'Identificar o fato econômico' },
-              { id: '2', label: 'Escolher as contas envolvidas' },
-              { id: '3', label: 'Registrar débito e crédito' },
-              { id: '4', label: 'Conferir o razão' },
+              { id: '1', label: 'Where' },
+              { id: '2', label: 'are' },
+              { id: '3', label: 'you' },
+              { id: '4', label: 'from' },
             ],
             correct: ['1', '2', '3', '4'],
             explain:
-              'Primeiro se entende o fato, depois se classifica, só então se lança — e por último se confere. Lançar antes de entender é a origem do retrabalho.',
+              'Pergunta em inglês começa com a palavra interrogativa, depois o verbo e o sujeito. "Where you are from?" é erro comum de quem traduz do português.',
+          },
+          {
+            id: 'e-oa-6',
+            type: 'speak',
+            prompt: 'Leia em voz alta.',
+            target: 'Hi, my name is Ana and I am from Brazil.',
+            checklist: [
+              'Disse "my name is" sem pausa',
+              'Pronunciou o "th" de Brazil com som de "z" suave',
+              'Terminou a frase com entonação descendente',
+            ],
+            explain:
+              'Frase de apresentação completa: saudação, nome e origem. Treinar em voz alta agora evita o bloqueio na primeira conversa real.',
           },
         ],
       },
       {
-        id: 'l-ap-2',
-        titulo: 'Partidas dobradas',
-        resumo: 'Todo débito tem um crédito do mesmo tamanho.',
-        xp: 20,
-        exercises: [
-          {
-            id: 'e-ap-4',
-            type: 'choice',
-            prompt: 'Um lançamento contábil tem, no mínimo:',
-            options: [
-              { id: 'a', label: 'Um débito e um crédito de igual valor' },
-              { id: 'b', label: 'Dois débitos' },
-              { id: 'c', label: 'Um débito apenas, quando for despesa' },
-            ],
-            correct: 'a',
-            explain:
-              'Pelo método das partidas dobradas, cada débito corresponde a um crédito de mesmo valor. Sem isso o balanço não fecha.',
-          },
-          {
-            id: 'e-ap-5',
-            type: 'build',
-            prompt: 'Monte a regra em uma frase.',
-            source: 'Todo débito tem um crédito de igual valor.',
-            bank: [
-              'Todo',
-              'débito',
-              'tem',
-              'um',
-              'crédito',
-              'de',
-              'igual',
-              'valor',
-              'sempre',
-              'nunca',
-            ],
-            correct: [
-              'Todo',
-              'débito',
-              'tem',
-              'um',
-              'crédito',
-              'de',
-              'igual',
-              'valor',
-            ],
-            explain:
-              'A frase é a própria definição do método. Ela também explica por que a soma dos débitos é sempre igual à soma dos créditos.',
-          },
-          {
-            id: 'e-ap-6',
-            type: 'fill',
-            prompt: 'Complete a conferência.',
-            sentence: 'A soma dos débitos é {{}} à soma dos créditos.',
-            bank: ['igual', 'maior', 'menor'],
-            correct: 'igual',
-            explain:
-              'É exatamente essa igualdade que permite conferir um período inteiro com um único teste: o balancete fecha ou não fecha.',
-          },
-        ],
-      },
-      {
-        id: 'l-ap-3',
-        titulo: 'Demonstração do resultado',
-        resumo: 'Da receita ao lucro, na ordem certa.',
+        id: 'l-oa-3',
+        titulo: 'Números e idade',
+        resumo: 'Contar até vinte e dizer a idade.',
         xp: 25,
         exercises: [
           {
-            id: 'e-ap-7',
-            type: 'order',
-            prompt: 'Ordene as linhas da DRE.',
-            items: [
-              { id: '1', label: 'Receita bruta' },
-              { id: '2', label: 'Deduções e impostos sobre venda' },
-              { id: '3', label: 'Receita líquida' },
-              { id: '4', label: 'Custos dos produtos e serviços' },
-              { id: '5', label: 'Lucro bruto' },
-            ],
-            correct: ['1', '2', '3', '4', '5'],
-            explain:
-              'A DRE é uma cascata: cada linha parte da anterior. Trocar a ordem muda o resultado e esconde o problema.',
-          },
-          {
-            id: 'e-ap-8',
-            type: 'fill',
-            prompt: 'Complete o cálculo.',
-            sentence: 'Lucro bruto = Receita líquida − {{}}',
-            bank: ['custos', 'despesas financeiras', 'dividendos'],
-            correct: 'custos',
-            explain:
-              'Custo é o que se gasta para entregar o serviço ou produto. Despesa é o que sustenta a estrutura. Misturar os dois distorce a margem.',
-          },
-          {
-            id: 'e-ap-9',
-            type: 'choice',
-            prompt: 'Receita menos custos e despesas resulta em:',
+            id: 'e-oa-7',
+            type: 'listen',
+            prompt: 'Ouça e escolha o número.',
+            audio: 'My sister is eighteen years old.',
             options: [
-              { id: 'a', label: 'Lucro ou prejuízo do período' },
-              { id: 'b', label: 'Caixa disponível' },
-              { id: 'c', label: 'Patrimônio líquido' },
+              { id: 'a', label: '18' },
+              { id: 'b', label: '80' },
+              { id: 'c', label: '8' },
             ],
             correct: 'a',
             explain:
-              'Resultado do período é competência, não caixa. Uma empresa pode ter lucro e estar sem dinheiro — e é justamente aí que o cliente precisa de conversa.',
+              'Atenção à terminação: "eighteen" tem o acento no fim (-TEEN) e "eighty" no começo (EIGH-ty). É o par que mais confunde na escuta.',
+          },
+          {
+            id: 'e-oa-8',
+            type: 'fill',
+            prompt: 'Complete a idade.',
+            sentence: 'I {{}} twenty-five years old.',
+            bank: ['am', 'have', 'is'],
+            correct: 'am',
+            explain:
+              'Idade em inglês usa o verbo "to be": I am 25. Diferente do português, que usa "ter" — por isso "I have 25 years" é o erro clássico.',
+          },
+          {
+            id: 'e-oa-9',
+            type: 'choice',
+            prompt: 'Como se diz "Ela tem trinta anos"?',
+            options: [
+              { id: 'a', label: 'She is thirty years old' },
+              { id: 'b', label: 'She has thirty years' },
+              { id: 'c', label: 'She have thirty years' },
+            ],
+            correct: 'a',
+            explain:
+              'Idade sempre com "to be": she is thirty. "She has thirty years" é tradução literal do português e soa errado para um nativo.',
           },
         ],
       },
     ],
   },
   {
-    id: 'u-fechamento',
-    trilhaId: 't-fundamentos',
-    titulo: 'Fechamento do mês',
-    descricao:
-      'Competência, conciliação e o que se provisiona antes de fechar.',
+    id: 'u-rotina',
+    trilhaId: 't-basico',
+    titulo: 'Rotina e presente',
+    descricao: 'O dia a dia no presente e as horas.',
     accent: 'ink',
     lessons: [
       {
-        id: 'l-fe-1',
-        titulo: 'Regime de competência',
-        resumo: 'O fato gerador manda mais que o extrato.',
+        id: 'l-or-1',
+        titulo: 'Presente simples',
+        resumo: 'A terceira pessoa e o "s" que muda tudo.',
         xp: 20,
         exercises: [
           {
-            id: 'e-fe-1',
+            id: 'e-or-1',
             type: 'choice',
-            prompt: 'No regime de competência, a receita é reconhecida:',
+            prompt: 'Qual frase está correta?',
             options: [
-              {
-                id: 'a',
-                label:
-                  'Quando o fato gerador ocorre, independente do recebimento',
-              },
-              { id: 'b', label: 'Quando o cliente paga' },
-              { id: 'c', label: 'Quando o contrato é assinado' },
+              { id: 'a', label: 'She works every day' },
+              { id: 'b', label: 'She work every day' },
+              { id: 'c', label: 'She working every day' },
             ],
             correct: 'a',
             explain:
-              'Competência olha o fato gerador. Caixa olha o pagamento. Confundir os dois é a causa mais comum de número divergente entre cliente e escritório.',
+              'Na terceira pessoa do singular (he, she, it) o verbo ganha "s": she works. É a marca do presente simples.',
           },
           {
-            id: 'e-fe-2',
-            type: 'fill',
-            prompt: 'Complete a distinção.',
-            sentence:
-              'Regime de caixa reconhece pela {{}}, competência pelo fato gerador.',
-            bank: [
-              'movimentação financeira',
-              'assinatura do contrato',
-              'nota fiscal emitida',
-            ],
-            correct: 'movimentação financeira',
-            explain:
-              'São duas réguas diferentes. A contabilidade oficial usa competência; o fluxo de caixa usa a movimentação financeira.',
-          },
-        ],
-      },
-      {
-        id: 'l-fe-2',
-        titulo: 'Conciliação',
-        resumo: 'Razão e extrato precisam contar a mesma história.',
-        xp: 20,
-        exercises: [
-          {
-            id: 'e-fe-3',
-            type: 'choice',
-            prompt: 'A conciliação bancária serve para:',
-            options: [
-              {
-                id: 'a',
-                label:
-                  'Explicar a diferença entre o razão contábil e o extrato',
-              },
-              { id: 'b', label: 'Somar o saldo das contas' },
-              { id: 'c', label: 'Calcular imposto' },
-            ],
-            correct: 'a',
-            explain:
-              'Conciliar é explicar cada diferença, não zerar por ajuste. Item não identificado é pendência, não é despesa.',
-          },
-          {
-            id: 'e-fe-4',
-            type: 'order',
-            prompt: 'Ordene uma conciliação.',
-            items: [
-              { id: '1', label: 'Comparar saldo do razão com o extrato' },
-              { id: '2', label: 'Listar as diferenças' },
-              { id: '3', label: 'Identificar a origem de cada uma' },
-              { id: '4', label: 'Lançar o ajuste ou registrar a pendência' },
-            ],
-            correct: ['1', '2', '3', '4'],
-            explain:
-              'O passo 3 é o que dá trabalho e o que dá valor. Pular direto para o ajuste transforma erro em despesa.',
-          },
-        ],
-      },
-      {
-        id: 'l-fe-3',
-        titulo: 'Provisões e contingências',
-        resumo: 'Obrigação provável entra; possível só se divulga.',
-        xp: 25,
-        exercises: [
-          {
-            id: 'e-fe-5',
-            type: 'choice',
-            prompt:
-              'Uma causa trabalhista com perda provável e valor estimável deve ser:',
-            options: [
-              { id: 'a', label: 'Provisionada no passivo' },
-              { id: 'b', label: 'Ignorada até o trânsito em julgado' },
-              { id: 'c', label: 'Registrada como ativo' },
-            ],
-            correct: 'a',
-            explain:
-              'Perda provável e mensurável vira provisão. Perda possível apenas se divulga em nota. Improvável não se registra.',
-          },
-          {
-            id: 'e-fe-6',
-            type: 'fill',
-            prompt: 'Complete a regra.',
-            sentence: 'Perda possível: divulga em {{}}, não provisiona.',
-            bank: ['nota explicativa', 'conta de resultado', 'ativo'],
-            correct: 'nota explicativa',
-            explain:
-              'A nota explicativa é a memória do julgamento. Sem ela, a decisão fica só na cabeça de quem fechou o mês.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'u-cbs-ibs',
-    trilhaId: 't-reforma',
-    titulo: 'CBS e IBS',
-    descricao: 'Quem substitui quem e o que muda na emissão.',
-    accent: 'brand',
-    lessons: [
-      {
-        id: 'l-rf-1',
-        titulo: 'Quem substitui quem',
-        resumo: 'Dois tributos no lugar de cinco.',
-        xp: 20,
-        exercises: [
-          {
-            id: 'e-rf-1',
-            type: 'choice',
-            prompt: 'A CBS substitui quais tributos?',
-            options: [
-              { id: 'a', label: 'PIS e COFINS' },
-              { id: 'b', label: 'ICMS e ISS' },
-              { id: 'c', label: 'IRPJ e CSLL' },
-            ],
-            correct: 'a',
-            explain:
-              'CBS é federal e ocupa o lugar de PIS e COFINS. IBS é subnacional e ocupa o lugar de ICMS e ISS.',
-          },
-          {
-            id: 'e-rf-2',
-            type: 'image',
-            prompt: 'Qual par corresponde ao IBS?',
-            options: [
-              { id: 'a', label: 'ICMS e ISS', glyph: '◈' },
-              { id: 'b', label: 'PIS e COFINS', glyph: '◇' },
-              { id: 'c', label: 'IPI e IOF', glyph: '◆' },
-            ],
-            correct: 'a',
-            explain:
-              'IBS substitui ICMS (estadual) e ISS (municipal). Ele é compartilhado entre estados e municípios.',
-          },
-          {
-            id: 'e-rf-3',
-            type: 'build',
-            prompt: 'Monte a frase que resume a reforma.',
-            source: 'CBS substitui PIS e COFINS; IBS substitui ICMS e ISS.',
-            bank: [
-              'CBS',
-              'substitui',
-              'PIS',
-              'e',
-              'COFINS',
-              'IBS',
-              'ICMS',
-              'ISS',
-              'IPI',
-            ],
-            correct: ['CBS', 'substitui', 'PIS', 'e', 'COFINS'],
-            explain:
-              'Guardar essa correspondência resolve a maioria das dúvidas de tela e de nota: cada tributo antigo tem um destino novo.',
-          },
-        ],
-      },
-      {
-        id: 'l-rf-2',
-        titulo: 'Destino, não origem',
-        resumo: 'O imposto passa a ser do lugar de quem consome.',
-        xp: 20,
-        exercises: [
-          {
-            id: 'e-rf-4',
-            type: 'choice',
-            prompt: 'No IBS, a cobrança passa a ocorrer no:',
-            options: [
-              { id: 'a', label: 'Destino, onde o bem ou serviço é consumido' },
-              { id: 'b', label: 'Origem, onde a empresa está' },
-              { id: 'c', label: 'Onde o contrato é assinado' },
-            ],
-            correct: 'a',
-            explain:
-              'A migração para o destino elimina a guerra fiscal e muda a lógica de crédito entre estados. É a mudança de fundo da reforma.',
-          },
-          {
-            id: 'e-rf-5',
-            type: 'fill',
-            prompt: 'Complete o princípio.',
-            sentence:
-              'IBS e CBS são não cumulativos: o crédito acompanha {{}}.',
-            bank: [
-              'a operação anterior',
-              'o faturamento da matriz',
-              'o número de funcionários',
-            ],
-            correct: 'a operação anterior',
-            explain:
-              'Crédito amplo sobre a etapa anterior é o que evita imposto em cascata — e o que exige organização de documento e XML.',
-          },
-        ],
-      },
-      {
-        id: 'l-rf-3',
-        titulo: 'Imposto Seletivo',
-        resumo: 'Um terceiro tributo, sobre o que faz mal.',
-        xp: 25,
-        exercises: [
-          {
-            id: 'e-rf-6',
-            type: 'choice',
-            prompt: 'O Imposto Seletivo incide sobre:',
-            options: [
-              {
-                id: 'a',
-                label:
-                  'Bens e serviços prejudiciais à saúde ou ao meio ambiente',
-              },
-              { id: 'b', label: 'Toda venda de serviço' },
-              { id: 'c', label: 'Folha de pagamento' },
-            ],
-            correct: 'a',
-            explain:
-              'O IS é extrafiscal: quer desestimular o consumo, não arrecadar por arrecadar. Ele convive com CBS e IBS na mesma nota.',
-          },
-          {
-            id: 'e-rf-7',
-            type: 'build',
-            prompt: 'Monte a definição.',
-            source:
-              'O Imposto Seletivo incide sobre bens prejudiciais à saúde.',
-            bank: [
-              'O',
-              'Imposto',
-              'Seletivo',
-              'incide',
-              'sobre',
-              'bens',
-              'prejudiciais',
-              'à',
-              'saúde',
-              'todos',
-            ],
-            correct: [
-              'O',
-              'Imposto',
-              'Seletivo',
-              'incide',
-              'sobre',
-              'bens',
-              'prejudiciais',
-              'à',
-              'saúde',
-            ],
-            explain:
-              'Uma empresa pode ter CBS, IBS e IS na mesma operação. Quem monta nota precisa saber onde cada grupo entra.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'u-operacao-reforma',
-    trilhaId: 't-reforma',
-    titulo: 'Split payment e rotina',
-    descricao:
-      'O tributo separado no pagamento e o impacto no caixa do cliente.',
-    accent: 'ink',
-    lessons: [
-      {
-        id: 'l-rf-4',
-        titulo: 'Split payment',
-        resumo: 'O imposto sai junto com o pagamento.',
-        xp: 20,
-        exercises: [
-          {
-            id: 'e-rf-8',
-            type: 'choice',
-            prompt: 'No split payment, o tributo é:',
-            options: [
-              {
-                id: 'a',
-                label:
-                  'Separado no momento do pagamento e recolhido automaticamente',
-              },
-              { id: 'b', label: 'Pago só no fim do ano' },
-              { id: 'c', label: 'Isento quando o cliente é empresa' },
-            ],
-            correct: 'a',
-            explain:
-              'A segregação acontece na liquidação financeira. Para o cliente, muda o caixa: ele não recebe o valor cheio e depois paga.',
-          },
-          {
-            id: 'e-rf-9',
-            type: 'fill',
-            prompt: 'Complete o efeito no caixa.',
-            sentence: 'Com split payment, o valor líquido recebido {{}}.',
-            bank: ['diminui', 'aumenta', 'não muda'],
-            correct: 'diminui',
-            explain:
-              'O caixa livre no dia do recebimento diminui — o que exige planejamento de capital de giro, não só de emissão de nota.',
-          },
-        ],
-      },
-      {
-        id: 'l-rf-5',
-        titulo: 'Crédito e documento',
-        resumo: 'Sem documento correto, não há crédito.',
-        xp: 20,
-        exercises: [
-          {
-            id: 'e-rf-10',
-            type: 'choice',
-            prompt: 'Para tomar crédito de CBS e IBS, o essencial é:',
-            options: [
-              {
-                id: 'a',
-                label: 'Documento fiscal válido com o destaque correto',
-              },
-              { id: 'b', label: 'Ter contrato assinado' },
-              { id: 'c', label: 'Pagar em dia' },
-            ],
-            correct: 'a',
-            explain:
-              'Crédito nasce do documento e do destaque. Nota sem o grupo correto vira crédito perdido — e prejuízo direto no cliente.',
-          },
-          {
-            id: 'e-rf-11',
-            type: 'order',
-            prompt: 'Ordene a rotina de validação de uma nota.',
-            items: [
-              { id: '1', label: 'Conferir dados do emitente e destinatário' },
-              { id: '2', label: 'Validar NCM ou código de serviço' },
-              { id: '3', label: 'Conferir classificação tributária' },
-              { id: '4', label: 'Validar o grupo de IBS e CBS' },
-            ],
-            correct: ['1', '2', '3', '4'],
-            explain:
-              'A ordem importa: erro de cadastro contamina a classificação. Validar o grupo antes de conferir o cadastro só esconde o problema.',
-          },
-        ],
-      },
-      {
-        id: 'l-rf-6',
-        titulo: 'Revisão de reforma',
-        resumo: 'Teste rápido antes de encostar em nota real.',
-        xp: 30,
-        legendary: true,
-        exercises: [
-          {
-            id: 'e-rf-12',
-            type: 'choice',
-            prompt: 'Quais tributos convivem na mesma nota após a reforma?',
-            options: [
-              { id: 'a', label: 'CBS, IBS e, quando aplicável, IS' },
-              { id: 'b', label: 'Somente CBS' },
-              { id: 'c', label: 'Somente IBS' },
-            ],
-            correct: 'a',
-            explain:
-              'CBS e IBS sempre, e o IS quando o bem estiver na lista. A nota passa a ter mais de um grupo de tributo.',
-          },
-          {
-            id: 'e-rf-13',
+            id: 'e-or-2',
             type: 'fill',
             prompt: 'Complete.',
-            sentence: 'O IBS é compartilhado entre {{}}.',
-            bank: ['estados e municípios', 'estados apenas', 'a União'],
-            correct: 'estados e municípios',
+            sentence: 'He {{}} coffee every morning.',
+            bank: ['drinks', 'drink', 'drinking'],
+            correct: 'drinks',
             explain:
-              'O IBS é subnacional e dividido entre estados e municípios, com gestão compartilhada — por isso a sigla fala em bem e serviço.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'u-escuta',
-    trilhaId: 't-atendimento',
-    titulo: 'Escuta e diagnóstico',
-    descricao: 'Entender antes de oferecer.',
-    accent: 'brand',
-    lessons: [
-      {
-        id: 'l-at-1',
-        titulo: 'Pergunta aberta',
-        resumo: 'A pergunta que faz o cliente falar.',
-        xp: 20,
-        exercises: [
-          {
-            id: 'e-at-1',
-            type: 'choice',
-            prompt:
-              'Qual pergunta abre espaço para o cliente explicar o problema?',
-            options: [
-              {
-                id: 'a',
-                label: 'O que mudou no seu dia a dia desde o mês passado?',
-              },
-              { id: 'b', label: 'Você está com problema no fechamento?' },
-              { id: 'c', label: 'Você já pagou o imposto?' },
-            ],
-            correct: 'a',
-            explain:
-              'Pergunta aberta não sugere a resposta. As outras duas fecham em sim ou não e cortam a informação que importa.',
+              'Terceira pessoa: he drinks. Nos outros sujeitos fica "drink": I drink, they drink.',
           },
           {
-            id: 'e-at-2',
+            id: 'e-or-3',
             type: 'build',
-            prompt: 'Monte a pergunta de diagnóstico.',
-            source: 'O que mudou no seu processo neste mês?',
-            bank: [
-              'O',
-              'que',
-              'mudou',
-              'no',
-              'seu',
-              'processo',
-              'neste',
-              'mês',
-              'nada',
-              'você',
-            ],
-            correct: [
-              'O',
-              'que',
-              'mudou',
-              'no',
-              'seu',
-              'processo',
-              'neste',
-              'mês',
-            ],
+            prompt: 'Monte a frase.',
+            source: 'I wake up at seven o clock',
+            bank: ['I', 'wake', 'up', 'at', 'seven', 'o', 'clock', 'in'],
+            correct: ['I', 'wake', 'up', 'at', 'seven', 'o', 'clock'],
             explain:
-              'Mudança de processo costuma explicar erro de número. Perguntar sobre ela antes de abrir o balanço economiza horas.',
+              'Waking up é phrasal verb: a preposição "up" fica junto do verbo. E horas usam "at": at seven.',
           },
         ],
       },
       {
-        id: 'l-at-2',
-        titulo: 'Diagnóstico antes da proposta',
-        resumo: 'A ordem que evita proposta errada.',
+        id: 'l-or-2',
+        titulo: 'Perguntas e negativas',
+        resumo: 'Do, does e o auxiliar que carrega a pergunta.',
         xp: 20,
         exercises: [
           {
-            id: 'e-at-3',
-            type: 'order',
-            prompt: 'Ordene a conversa consultiva.',
-            items: [
-              { id: '1', label: 'Escutar o relato do cliente' },
-              { id: '2', label: 'Confirmar o entendimento' },
-              { id: '3', label: 'Diagnosticar a causa' },
-              { id: '4', label: 'Propor o que resolve' },
-              { id: '5', label: 'Combinar próximo passo' },
-            ],
-            correct: ['1', '2', '3', '4', '5'],
-            explain:
-              'Confirmar o entendimento antes de diagnosticar evita resolver o problema errado. Proposta vem depois do diagnóstico, nunca antes.',
-          },
-          {
-            id: 'e-at-4',
+            id: 'e-or-4',
             type: 'choice',
-            prompt: 'Cliente pede "um relatório". O primeiro passo é:',
+            prompt: 'Como se pergunta "Você gosta de café?"',
             options: [
-              {
-                id: 'a',
-                label: 'Perguntar que decisão ele vai tomar com o relatório',
-              },
-              { id: 'b', label: 'Enviar o modelo padrão' },
-              { id: 'c', label: 'Prometer para amanhã' },
+              { id: 'a', label: 'Do you like coffee?' },
+              { id: 'b', label: 'You like coffee?' },
+              { id: 'c', label: 'Are you like coffee?' },
             ],
             correct: 'a',
             explain:
-              'Relatório sem decisão é custo. Saber a decisão define recorte, período e nível de detalhe — e evita retrabalho.',
+              'Pergunta no presente simples precisa do auxiliar "do". Sem ele, a frase soa como afirmação com ponto de interrogação.',
           },
-        ],
-      },
-      {
-        id: 'l-at-3',
-        titulo: 'Linguagem e registro',
-        resumo: 'Falar simples e registrar o combinado.',
-        xp: 25,
-        exercises: [
           {
-            id: 'e-at-5',
+            id: 'e-or-5',
             type: 'fill',
-            prompt: 'Complete a frase de alinhamento.',
-            sentence: 'Só para confirmar: o que você precisa é {{}}, certo?',
-            bank: [
-              'do relatório de margem por cliente',
-              'de tudo',
-              'do sistema novo',
-            ],
-            correct: 'do relatório de margem por cliente',
+            prompt: 'Complete a negativa.',
+            sentence: 'She {{}} not live here.',
+            bank: ['does', 'do', 'is'],
+            correct: 'does',
             explain:
-              'Confirmar com a palavra do cliente, não com o jargão interno, é o que fecha o entendimento.',
+              'Terceira pessoa usa "does not" (doesn\'t). E o verbo volta à forma base: "does not live", nunca "does not lives".',
           },
           {
-            id: 'e-at-6',
-            type: 'speak',
-            prompt: 'Leia em voz alta a confirmação de entendimento.',
-            target:
-              'Só para confirmar: você precisa da margem por cliente até sexta.',
-            checklist: [
-              'Disse o prazo em voz alta',
-              'Repetiu a palavra que o cliente usou',
-              'Terminou pedindo confirmação',
-            ],
-            explain:
-              'Verbalizar prazo e confirmar no fim são os dois hábitos que mais reduzem retrabalho em atendimento consultivo.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'u-proposta',
-    trilhaId: 't-atendimento',
-    titulo: 'Proposta e follow-up',
-    descricao: 'Escopo claro, prazo real e acompanhamento.',
-    accent: 'ink',
-    lessons: [
-      {
-        id: 'l-at-4',
-        titulo: 'Escopo',
-        resumo: 'O que está dentro e o que fica de fora.',
-        xp: 20,
-        exercises: [
-          {
-            id: 'e-at-7',
-            type: 'choice',
-            prompt: 'Uma proposta boa deixa explícito:',
-            options: [
-              {
-                id: 'a',
-                label: 'Escopo, prazo, preço e o que não está incluído',
-              },
-              { id: 'b', label: 'Apenas o preço' },
-              { id: 'c', label: 'Apenas o prazo' },
-            ],
-            correct: 'a',
-            explain:
-              'O "não incluído" é a parte que protege a relação. Sem ele, toda dúvida futura vira cobrança e desgaste.',
-          },
-          {
-            id: 'e-at-8',
-            type: 'build',
-            prompt: 'Monte a frase de escopo.',
-            source:
-              'Este escopo não inclui a revisão de exercícios anteriores.',
-            bank: [
-              'Este',
-              'escopo',
-              'não',
-              'inclui',
-              'a',
-              'revisão',
-              'de',
-              'exercícios',
-              'anteriores',
-              'sempre',
-            ],
-            correct: [
-              'Este',
-              'escopo',
-              'não',
-              'inclui',
-              'a',
-              'revisão',
-              'de',
-              'exercícios',
-              'anteriores',
-            ],
-            explain:
-              'Dizer o que fica fora é mais útil que listar o que entra: é ali que nasce a expectativa errada.',
-          },
-        ],
-      },
-      {
-        id: 'l-at-5',
-        titulo: 'Follow-up',
-        resumo: 'Acompanhar sem perseguir.',
-        xp: 20,
-        exercises: [
-          {
-            id: 'e-at-9',
-            type: 'choice',
-            prompt: 'Um follow-up útil traz:',
-            options: [
-              {
-                id: 'a',
-                label: 'Uma informação nova e um próximo passo com data',
-              },
-              { id: 'b', label: 'Só "algum retorno?"' },
-              { id: 'c', label: 'Um desconto' },
-            ],
-            correct: 'a',
-            explain:
-              'Follow-up é serviço, não cobrança. Trazer algo novo muda a conversa de posição e combina o próximo passo.',
-          },
-          {
-            id: 'e-at-10',
+            id: 'e-or-6',
             type: 'order',
-            prompt: 'Ordene o registro no CRM depois da conversa.',
+            prompt: 'Ordene a pergunta.',
             items: [
-              { id: '1', label: 'Registrar o que o cliente pediu' },
-              { id: '2', label: 'Anotar o que ficou combinado' },
-              { id: '3', label: 'Definir o próximo passo com data' },
-              { id: '4', label: 'Vincular ao processo ou oportunidade' },
+              { id: '1', label: 'What time' },
+              { id: '2', label: 'do' },
+              { id: '3', label: 'you' },
+              { id: '4', label: 'start work?' },
             ],
             correct: ['1', '2', '3', '4'],
             explain:
-              'Registro sem próximo passo não vira ação. O CRM só funciona quando a data combinada está nele.',
+              'A expressão interrogativa abre a frase, o auxiliar vem depois, o sujeito e o verbo no fim. "What time do you start work?"',
           },
         ],
       },
       {
-        id: 'l-at-6',
-        titulo: 'Revisão de atendimento',
-        resumo: 'O desafio final da trilha.',
+        id: 'l-or-3',
+        titulo: 'Revisão de desafio',
+        resumo: 'Teste sem dica antes de seguir para a próxima unidade.',
         xp: 30,
         legendary: true,
         exercises: [
           {
-            id: 'e-at-11',
+            id: 'e-or-7',
             type: 'choice',
-            prompt:
-              'O cliente reclama de um número errado. O que vem primeiro?',
+            prompt: 'Escolha a frase correta.',
             options: [
-              {
-                id: 'a',
-                label: 'Reconhecer, conferir a origem e dizer quando retorna',
-              },
-              { id: 'b', label: 'Explicar que o erro foi do cliente' },
-              { id: 'c', label: 'Trocar o número sem conferir' },
+              { id: 'a', label: 'Does she speak English?' },
+              { id: 'b', label: 'Does she speaks English?' },
+              { id: 'c', label: 'Do she speak English?' },
             ],
             correct: 'a',
             explain:
-              'Reconhecer sem julgar, conferir com data e métodos, e dar prazo. Corrigir sem entender garante que o erro volte.',
+              'O auxiliar "does" já carrega a terceira pessoa, então o verbo fica na base: does she speak.',
           },
           {
-            id: 'e-at-12',
+            id: 'e-or-8',
             type: 'build',
-            prompt: 'Monte a resposta ao cliente.',
-            source:
-              'Vou conferir a origem do número e retorno hoje até as cinco.',
-            bank: [
-              'Vou',
-              'conferir',
-              'a',
-              'origem',
-              'do',
-              'número',
-              'e',
-              'retorno',
-              'hoje',
-              'até',
-              'as',
-              'cinco',
+            prompt: 'Monte a negativa.',
+            source: 'They do not work on Sunday',
+            bank: ['They', 'do', 'not', 'work', 'on', 'Sunday', 'works'],
+            correct: ['They', 'do', 'not', 'work', 'on', 'Sunday'],
+            explain:
+              'Com o auxiliar, o verbo principal nunca recebe "s". "Do not works" é o erro que a revisão de desafio pega.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'u-compras',
+    trilhaId: 't-dia',
+    titulo: 'Compras e preços',
+    descricao: 'Pedir, perguntar preço e pagar.',
+    accent: 'brand',
+    lessons: [
+      {
+        id: 'l-dc-1',
+        titulo: 'Na loja',
+        resumo: 'Quanto custa e como pagar.',
+        xp: 20,
+        exercises: [
+          {
+            id: 'e-dc-1',
+            type: 'choice',
+            prompt: 'Como se pergunta "Quanto custa isto?"',
+            options: [
+              { id: 'a', label: 'How much is this?' },
+              { id: 'b', label: 'How many is this?' },
+              { id: 'c', label: 'How price is this?' },
             ],
-            correct: [
-              'Vou',
-              'conferir',
+            correct: 'a',
+            explain:
+              'Preço usa "how much". "How many" é para quantidade contável: how many apples.',
+          },
+          {
+            id: 'e-dc-2',
+            type: 'image',
+            prompt: 'Qual objeto se chama "receipt"?',
+            options: [
+              { id: 'a', label: 'Comprovante', glyph: '▤' },
+              { id: 'b', label: 'Sacola', glyph: '▢' },
+              { id: 'c', label: 'Troco', glyph: '◎' },
+            ],
+            correct: 'a',
+            explain:
+              'Receipt é o comprovante. Change é o troco e bag é a sacola — três palavras que aparecem juntas no caixa.',
+          },
+          {
+            id: 'e-dc-3',
+            type: 'fill',
+            prompt: 'Complete.',
+            sentence: 'Can I pay {{}} card?',
+            bank: ['by', 'with', 'in'],
+            correct: 'by',
+            explain:
+              'Forma de pagamento usa "by": by card, by cash, by transfer. "With" aparece em "pay with a card", quando há artigo.',
+          },
+        ],
+      },
+      {
+        id: 'l-dc-2',
+        titulo: 'Restaurante',
+        resumo: 'Pedir, perguntar e agradecer.',
+        xp: 20,
+        exercises: [
+          {
+            id: 'e-dc-4',
+            type: 'build',
+            prompt: 'Monte o pedido.',
+            source: 'I would like a coffee please',
+            bank: [
+              'I',
+              'would',
+              'like',
               'a',
-              'origem',
-              'do',
-              'número',
-              'e',
-              'retorno',
-              'hoje',
-              'até',
-              'as',
-              'cinco',
+              'coffee',
+              'please',
+              'want',
+              'will',
+            ],
+            correct: ['I', 'would', 'like', 'a', 'coffee', 'please'],
+            explain:
+              '"I would like" é o pedido educado; "I want" é direto e soa exigente em restaurante.',
+          },
+          {
+            id: 'e-dc-5',
+            type: 'listen',
+            prompt: 'Ouça e escolha o que o garçom pediu.',
+            audio: 'Would you like anything else?',
+            options: [
+              { id: 'a', label: 'Se quer mais alguma coisa' },
+              { id: 'b', label: 'Se quer pagar agora' },
+              { id: 'c', label: 'Se quer mudar de mesa' },
+            ],
+            correct: 'a',
+            explain:
+              '"Anything else" é o "mais alguma coisa". É o que o garçom fala antes de fechar o pedido e a resposta natural é "no, thank you".',
+          },
+          {
+            id: 'e-dc-6',
+            type: 'speak',
+            prompt: 'Leia em voz alta.',
+            target: 'Could I have the bill, please?',
+            checklist: [
+              'Pronunciou "could" sem o "l" forte',
+              'Fez a entonação subir no pedido',
+              'Disse "please" no fim',
             ],
             explain:
-              'A frase tem compromisso verificável: o que faz, e até quando volta. É o oposto de "vou verificar e te aviso".',
+              'Pedir a conta: "could I have the bill" (Reino Unido) ou "check" (Estados Unidos). O "please" não é opcional em serviço.',
+          },
+        ],
+      },
+      {
+        id: 'l-dc-3',
+        titulo: 'Direções',
+        resumo: 'Perguntar o caminho e entender a resposta.',
+        xp: 25,
+        exercises: [
+          {
+            id: 'e-dc-7',
+            type: 'choice',
+            prompt: 'Como se pergunta "Onde fica a estação?"',
+            options: [
+              { id: 'a', label: 'Where is the station?' },
+              { id: 'b', label: 'Where the station is?' },
+              { id: 'c', label: 'Where are the station?' },
+            ],
+            correct: 'a',
+            explain:
+              'Na pergunta, o verbo vem antes do sujeito: where is the station. A ordem da afirmativa só aparece dentro de outra frase.',
+          },
+          {
+            id: 'e-dc-8',
+            type: 'order',
+            prompt: 'Ordene a instrução.',
+            items: [
+              { id: '1', label: 'Go' },
+              { id: '2', label: 'straight' },
+              { id: '3', label: 'and' },
+              { id: '4', label: 'turn left' },
+            ],
+            correct: ['1', '2', '3', '4'],
+            explain:
+              'Instrução de direção usa o imperativo: go straight, turn left, take the second street.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'u-viagem',
+    trilhaId: 't-dia',
+    titulo: 'Viagem',
+    descricao: 'Aeroporto, hotel e o que fazer quando algo dá errado.',
+    accent: 'ink',
+    lessons: [
+      {
+        id: 'l-dv-1',
+        titulo: 'No aeroporto',
+        resumo: 'Check-in, portão e bagagem.',
+        xp: 20,
+        exercises: [
+          {
+            id: 'e-dv-1',
+            type: 'choice',
+            prompt: 'O que significa "boarding pass"?',
+            options: [
+              { id: 'a', label: 'Cartão de embarque' },
+              { id: 'b', label: 'Passaporte' },
+              { id: 'c', label: 'Etiqueta de bagagem' },
+            ],
+            correct: 'a',
+            explain:
+              'Boarding pass é o cartão de embarque. Não confunda com "boarding gate", que é o portão.',
+          },
+          {
+            id: 'e-dv-2',
+            type: 'fill',
+            prompt: 'Complete.',
+            sentence: 'My flight {{}} at nine in the morning.',
+            bank: ['leaves', 'leave', 'leaving'],
+            correct: 'leaves',
+            explain:
+              '"Flight" é singular, então o verbo recebe "s": the flight leaves. É a mesma regra da terceira pessoa.',
+          },
+          {
+            id: 'e-dv-3',
+            type: 'listen',
+            prompt: 'Ouça e escolha.',
+            audio: 'Your flight has been delayed by two hours.',
+            options: [
+              { id: 'a', label: 'O voo atrasou duas horas' },
+              { id: 'b', label: 'O voo foi cancelado' },
+              { id: 'c', label: 'O voo embarcou mais cedo' },
+            ],
+            correct: 'a',
+            explain:
+              '"Delayed" é atrasado; "cancelled" é cancelado. São os dois avisos que mais aparecem no painel do aeroporto.',
+          },
+        ],
+      },
+      {
+        id: 'l-dv-2',
+        titulo: 'No hotel',
+        resumo: 'Reserva, check-in e problema no quarto.',
+        xp: 20,
+        exercises: [
+          {
+            id: 'e-dv-4',
+            type: 'build',
+            prompt: 'Monte a frase.',
+            source: 'I have a reservation for two nights',
+            bank: [
+              'I',
+              'have',
+              'a',
+              'reservation',
+              'for',
+              'two',
+              'nights',
+              'night',
+            ],
+            correct: ['I', 'have', 'a', 'reservation', 'for', 'two', 'nights'],
+            explain:
+              'Depois de número maior que um, o substantivo vai no plural: two nights. "Two night" é o erro mais comum no balcão.',
+          },
+          {
+            id: 'e-dv-5',
+            type: 'choice',
+            prompt: 'Como pedir para trocar de quarto?',
+            options: [
+              { id: 'a', label: 'Could I change rooms, please?' },
+              { id: 'b', label: 'I want other room now' },
+              { id: 'c', label: 'Change room me' },
+            ],
+            correct: 'a',
+            explain:
+              '"Could I" é o pedido educado. E "change rooms" fica no plural porque você troca de um quarto para outro.',
+          },
+        ],
+      },
+      {
+        id: 'l-dv-3',
+        titulo: 'Revisão de desafio: viagem',
+        resumo: 'Feche a unidade sem dica.',
+        xp: 30,
+        legendary: true,
+        exercises: [
+          {
+            id: 'e-dv-6',
+            type: 'choice',
+            prompt: 'Escolha a frase correta.',
+            options: [
+              { id: 'a', label: 'Where can I find my luggage?' },
+              { id: 'b', label: 'Where I can find my luggage?' },
+              { id: 'c', label: 'Where can I to find my luggage?' },
+            ],
+            correct: 'a',
+            explain:
+              'Com o modal "can", o verbo seguinte fica na base, sem "to": can I find. E o modal vem antes do sujeito na pergunta.',
+          },
+          {
+            id: 'e-dv-7',
+            type: 'fill',
+            prompt: 'Complete.',
+            sentence: 'The hotel is {{}} the corner.',
+            bank: ['on', 'in', 'at'],
+            correct: 'on',
+            explain:
+              'Esquina usa "on the corner". "At the corner" também aparece, mas para indicar o ponto exato; "in" não se usa aqui.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'u-reuniao',
+    trilhaId: 't-trabalho',
+    titulo: 'Reuniões',
+    descricao: 'Abrir, participar e fechar uma reunião em inglês.',
+    accent: 'brand',
+    lessons: [
+      {
+        id: 'l-tr-1',
+        titulo: 'Abrir a reunião',
+        resumo: 'Começar sem travar na primeira frase.',
+        xp: 20,
+        exercises: [
+          {
+            id: 'e-tr-1',
+            type: 'choice',
+            prompt: 'Como abrir uma reunião?',
+            options: [
+              { id: 'a', label: "Let's get started" },
+              { id: 'b', label: "Let's to start" },
+              { id: 'c', label: 'We get start' },
+            ],
+            correct: 'a',
+            explain:
+              '"Let\'s" já inclui o "to": let\'s get started. Colocar "to" depois de let\'s é erro de forma.',
+          },
+          {
+            id: 'e-tr-2',
+            type: 'build',
+            prompt: 'Monte a frase.',
+            source: 'Can everyone see my screen',
+            bank: ['Can', 'everyone', 'see', 'my', 'screen', 'look', 'watch'],
+            correct: ['Can', 'everyone', 'see', 'my', 'screen'],
+            explain:
+              'Tela se "see" em reunião, não "watch". Watch é para algo em movimento contínuo, como um vídeo.',
+          },
+          {
+            id: 'e-tr-3',
+            type: 'fill',
+            prompt: 'Complete.',
+            sentence: "Let's move {{}} to the next item.",
+            bank: ['on', 'in', 'to'],
+            correct: 'on',
+            explain:
+              '"Move on" é seguir para o próximo assunto. "Move to" também existe, mas pede o objeto direto: move to the next item.',
+          },
+        ],
+      },
+      {
+        id: 'l-tr-2',
+        titulo: 'Dar opinião',
+        resumo: 'Concordar, discordar e pedir tempo para pensar.',
+        xp: 20,
+        exercises: [
+          {
+            id: 'e-tr-4',
+            type: 'choice',
+            prompt: 'Como discordar com educação?',
+            options: [
+              {
+                id: 'a',
+                label: "I see your point, but I'd suggest another approach",
+              },
+              { id: 'b', label: 'You are wrong' },
+              { id: 'c', label: 'No, that is bad' },
+            ],
+            correct: 'a',
+            explain:
+              'Discordar em inglês profissional: reconhecer primeiro ("I see your point") e só depois propor. O "but" faz a transição.',
+          },
+          {
+            id: 'e-tr-5',
+            type: 'speak',
+            prompt: 'Leia em voz alta.',
+            target: "That's a fair point. Could we look at the numbers first?",
+            checklist: [
+              'Disse "that\'s" contraído',
+              'Usou entonação de pergunta no fim',
+              'Não travou no "th" de that',
+            ],
+            explain:
+              'Ganhar tempo sem parecer que não entendeu: reconhecer o ponto e propor olhar o dado. Funciona em qualquer cultura.',
+          },
+          {
+            id: 'e-tr-6',
+            type: 'order',
+            prompt: 'Ordene a resposta educada.',
+            items: [
+              { id: '1', label: "I'm not sure" },
+              { id: '2', label: 'I follow' },
+              { id: '3', label: 'could you repeat' },
+              { id: '4', label: 'that last part?' },
+            ],
+            correct: ['1', '2', '3', '4'],
+            explain:
+              '"I\'m not sure I follow" é a forma educada de dizer que não entendeu — melhor que "I don\'t understand".',
+          },
+        ],
+      },
+      {
+        id: 'l-tr-3',
+        titulo: 'Revisão de desafio: trabalho',
+        resumo: 'Feche a trilha sem dica.',
+        xp: 30,
+        legendary: true,
+        exercises: [
+          {
+            id: 'e-tr-7',
+            type: 'choice',
+            prompt: 'Escolha a melhor forma de encerrar.',
+            options: [
+              {
+                id: 'a',
+                label: "Let's recap the action items before we close",
+              },
+              { id: 'b', label: 'We finish now' },
+              { id: 'c', label: 'Meeting is over' },
+            ],
+            correct: 'a',
+            explain:
+              '"Recap the action items" é revisar o que cada um vai fazer. É o que transforma reunião em trabalho feito.',
+          },
+          {
+            id: 'e-tr-8',
+            type: 'build',
+            prompt: 'Monte a frase.',
+            source: 'I will send the summary by Friday',
+            bank: [
+              'I',
+              'will',
+              'send',
+              'the',
+              'summary',
+              'by',
+              'Friday',
+              'until',
+            ],
+            correct: ['I', 'will', 'send', 'the', 'summary', 'by', 'Friday'],
+            explain:
+              '"By" significa até (prazo final incluído). "Until" é até, mas para ação contínua: until Friday eu trabalho; by Friday eu entrego.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'u-email',
+    trilhaId: 't-trabalho',
+    titulo: 'E-mail e escrita',
+    descricao: 'Pedir, agradecer e cobrar por escrito.',
+    accent: 'ink',
+    lessons: [
+      {
+        id: 'l-te-1',
+        titulo: 'Pedido por e-mail',
+        resumo: 'Abertura, pedido e fechamento.',
+        xp: 20,
+        exercises: [
+          {
+            id: 'e-te-1',
+            type: 'choice',
+            prompt: 'Qual abertura é mais natural em e-mail profissional?',
+            options: [
+              { id: 'a', label: 'I hope this finds you well' },
+              { id: 'b', label: 'Dear sir, I write you' },
+              { id: 'c', label: 'Hello, I am writing for say' },
+            ],
+            correct: 'a',
+            explain:
+              '"I hope this finds you well" é a abertura padrão. Muito formal soa distante; muito informal soa descuidado.',
+          },
+          {
+            id: 'e-te-2',
+            type: 'fill',
+            prompt: 'Complete o pedido.',
+            sentence: 'Could you {{}} me the report by Monday?',
+            bank: ['send', 'sending', 'to send'],
+            correct: 'send',
+            explain:
+              'Depois de "could you", o verbo fica na base: could you send. O "to" só aparece em "could you help me to send", e mesmo assim é opcional.',
+          },
+          {
+            id: 'e-te-3',
+            type: 'build',
+            prompt: 'Monte o fechamento.',
+            source: 'Please let me know if you have any questions',
+            bank: [
+              'Please',
+              'let',
+              'me',
+              'know',
+              'if',
+              'you',
+              'have',
+              'any',
+              'questions',
+              'some',
+            ],
+            correct: [
+              'Please',
+              'let',
+              'me',
+              'know',
+              'if',
+              'you',
+              'have',
+              'any',
+              'questions',
+            ],
+            explain:
+              'Em pergunta e negativa, "any" substitui "some": if you have any questions.',
+          },
+        ],
+      },
+      {
+        id: 'l-te-2',
+        titulo: 'Cobrar sem incomodar',
+        resumo: 'O follow-up que mantém a relação.',
+        xp: 20,
+        exercises: [
+          {
+            id: 'e-te-4',
+            type: 'choice',
+            prompt: 'Como cobrar uma resposta com educação?',
+            options: [
+              { id: 'a', label: 'Just following up on my previous message' },
+              { id: 'b', label: 'Why you not answer?' },
+              { id: 'c', label: 'Answer me please now' },
+            ],
+            correct: 'a',
+            explain:
+              '"Just following up" sinaliza que você não está cobrando com urgência — e funciona mesmo quando está.',
+          },
+          {
+            id: 'e-te-5',
+            type: 'order',
+            prompt: 'Ordene o e-mail curto.',
+            items: [
+              { id: '1', label: 'Thanks for your message' },
+              { id: '2', label: 'I checked the numbers' },
+              { id: '3', label: 'here is what I found' },
+              { id: '4', label: 'let me know what you think' },
+            ],
+            correct: ['1', '2', '3', '4'],
+            explain:
+              'E-mail curto tem a mesma ordem da conversa: agradecer, informar, entregar e abrir espaço para resposta.',
+          },
+          {
+            id: 'e-te-6',
+            type: 'speak',
+            prompt: 'Leia em voz alta.',
+            target:
+              'Thanks for sending this over. I will review it and get back to you tomorrow.',
+            checklist: [
+              'Disse "get back to you" sem pausa',
+              'Pronunciou "review" com acento na segunda sílaba',
+              'Terminou com entonação descendente',
+            ],
+            explain:
+              '"Get back to you" é o "te retorno" do inglês profissional. Mais natural que "I will answer you".',
+          },
+        ],
+      },
+      {
+        id: 'l-te-3',
+        titulo: 'Revisão final',
+        resumo: 'A última lição de desafio da trilha.',
+        xp: 40,
+        legendary: true,
+        exercises: [
+          {
+            id: 'e-te-7',
+            type: 'choice',
+            prompt: 'Escolha a frase mais profissional.',
+            options: [
+              {
+                id: 'a',
+                label: 'I would appreciate your feedback by Thursday',
+              },
+              { id: 'b', label: 'Give me feedback Thursday' },
+              { id: 'c', label: 'I need your feedback' },
+            ],
+            correct: 'a',
+            explain:
+              '"I would appreciate" é o pedido com prazo e sem pressão. As outras duas são ordens disfarçadas.',
+          },
+          {
+            id: 'e-te-8',
+            type: 'fill',
+            prompt: 'Complete.',
+            sentence: 'Looking {{}} to hearing from you.',
+            bank: ['forward', 'for', 'after'],
+            correct: 'forward',
+            explain:
+              '"Look forward to" é a expressão fixa. E depois de "to" aqui vem gerúndio: to hearing.',
           },
         ],
       },
@@ -1013,71 +991,67 @@ export const units: Unit[] = [
 export const stories: Story[] = [
   {
     id: 's-1',
-    titulo: 'A nota que não fechava',
-    trilhaId: 't-fundamentos',
+    titulo: 'The coffee shop',
+    trilhaId: 't-dia',
     minutos: 3,
     paragrafos: [
-      'Eram sete e meia da noite quando a analista abriu o balancete e viu que a soma dos débitos não batia com a dos créditos.',
-      'Ela não ajustou nada. Pegou o razão do mês, separou os lançamentos manuais e encontrou um pagamento lançado duas vezes na mesma conta.',
-      'Às oito, o ajuste estava feito e a explicação no registro dizia onde estava o erro, quem lançou e como foi corrigido.',
-      'No dia seguinte, o cliente recebeu o número certo e, junto, a frase que importa: o que mudou e por quê.',
+      'Ana walks into a small coffee shop near her hotel. The line is short and the room smells like bread.',
+      '"Good morning! What can I get for you?" the barista asks.',
+      'She wants a coffee, but she does not remember the word for milk. She points at the bottle and smiles.',
+      '"With milk, please," she says. The barista nods. "A latte, then." Ana laughs and repeats the word.',
     ],
     pergunta: {
-      prompt: 'Qual foi a decisão que evitou o problema?',
-      options: [
-        'Conferir a origem antes de ajustar o valor',
-        'Arredondar a diferença',
-        'Enviar o balanço no dia seguinte sem explicação',
-      ],
+      prompt: 'What did Ana order?',
+      options: ['A latte, which is coffee with milk', 'A tea', 'Only water'],
       correct: 0,
       explain:
-        'Conferir a origem antes de mexer no número é o que impede o mesmo erro de reaparecer no mês seguinte.',
+        'She asked for coffee with milk, and the barista gave it the name "latte". Naming the drink is how you stop pointing at things.',
     },
   },
   {
     id: 's-2',
-    titulo: 'O split payment no caixa',
-    trilhaId: 't-reforma',
+    titulo: 'The delayed flight',
+    trilhaId: 't-dia',
     minutos: 3,
     paragrafos: [
-      'O cliente ligou assustado: tinha vendido bem no mês e, ainda assim, o caixa estava curto.',
-      'Junto com o relatório de vendas, a equipe mostrou a segregação do tributo na liquidação financeira.',
-      'O valor não tinha desaparecido. Ele havia saído antes, no momento do pagamento, em vez de no vencimento da guia.',
-      'Com o fluxo projetado na nova regra, o cliente conseguiu renegociar um prazo com fornecedor e voltou a respirar.',
+      'The board changes while Marco is buying water: his flight is delayed by two hours.',
+      'He goes to the desk and says, "Excuse me, my flight to Lisbon has been delayed. Do I need to do anything?"',
+      'The agent checks his booking. "No, your connection is still fine. The gate changed to B12."',
+      'Marco writes B12 on his boarding pass. Two hours is enough time to eat something.',
     ],
     pergunta: {
-      prompt: 'O que explicava o caixa curto?',
+      prompt: 'What did Marco need to know?',
       options: [
-        'A segregação do tributo no momento do pagamento',
-        'Vendas abaixo do esperado',
-        'Um erro de emissão de nota',
+        'Whether the delay affected his connection, and where the new gate was',
+        'Whether he could get a refund',
+        'Whether the flight was cancelled',
       ],
       correct: 0,
       explain:
-        'Vender bem e ter caixa curto é possível quando o tributo é segregado antes. O problema era de leitura de fluxo, não de venda.',
+        'The useful question is never just "why is it late" — it is "what do I do now". The agent answered both parts.',
     },
   },
   {
     id: 's-3',
-    titulo: 'A pergunta que mudou a proposta',
-    trilhaId: 't-atendimento',
+    titulo: 'The meeting that started late',
+    trilhaId: 't-trabalho',
     minutos: 2,
     paragrafos: [
-      'O cliente pediu "um relatório completo". A analista quase enviou o modelo padrão de dez páginas.',
-      'Antes, perguntou: qual decisão você vai tomar com esse relatório?',
-      'A resposta era simples: decidir se continua atendendo um cliente que dava prejuízo.',
-      'O relatório virou uma página com margem por cliente e o custo direto de cada um. E uma recomendação.',
+      'Eight people join the call. Two of them cannot see the screen.',
+      '"Can everyone see my screen?" Julia asks. Silence. Then, "I can hear you, but I see nothing."',
+      'She stops sharing, shares again, and waits. "Better?" Three people say yes, one says no.',
+      'Julia writes the link in the chat and waits thirty seconds. Only then does she start.',
     ],
     pergunta: {
-      prompt: 'O que reduziu o relatório de dez páginas para uma?',
+      prompt: 'What did Julia do differently?',
       options: [
-        'Saber qual decisão o cliente ia tomar',
-        'Falta de tempo',
-        'Pedido do gestor',
+        'She waited until everyone confirmed before starting',
+        'She cancelled the meeting',
+        'She sent the slides by e-mail',
       ],
       correct: 0,
       explain:
-        'A decisão define o recorte. Sem ela, o relatório cresce para cobrir todas as hipóteses e não serve a nenhuma.',
+        'Confirming before starting costs thirty seconds. Starting anyway costs the whole meeting for whoever cannot see.',
     },
   },
 ]
@@ -1085,51 +1059,41 @@ export const stories: Story[] = [
 export const wordPacks: WordPack[] = [
   {
     id: 'w-1',
-    titulo: 'Termos contábeis',
-    trilhaId: 't-fundamentos',
+    titulo: 'Palavras do dia a dia',
+    trilhaId: 't-basico',
     pares: [
-      { termo: 'Ativo', definicao: 'Bens e direitos da empresa' },
-      { termo: 'Passivo', definicao: 'Obrigações com terceiros' },
-      { termo: 'Patrimônio líquido', definicao: 'O que sobra para os sócios' },
-      { termo: 'DRE', definicao: 'Demonstração do resultado do exercício' },
-      { termo: 'Provisão', definicao: 'Obrigação provável e mensurável' },
-      {
-        termo: 'Conciliação',
-        definicao: 'Explicar a diferença entre razão e extrato',
-      },
+      { termo: 'Breakfast', definicao: 'A primeira refeição do dia' },
+      { termo: 'Neighbour', definicao: 'Quem mora ao lado' },
+      { termo: 'Receipt', definicao: 'Comprovante de compra' },
+      { termo: 'Change', definicao: 'O troco de um pagamento' },
+      { termo: 'Weekend', definicao: 'Sábado e domingo' },
+      { termo: 'Rent', definicao: 'O valor mensal do aluguel' },
     ],
   },
   {
     id: 'w-2',
-    titulo: 'Termos da reforma',
-    trilhaId: 't-reforma',
+    titulo: 'Na rua e na viagem',
+    trilhaId: 't-dia',
     pares: [
-      { termo: 'CBS', definicao: 'Tributo federal sobre bens e serviços' },
-      { termo: 'IBS', definicao: 'Tributo de estados e municípios' },
-      { termo: 'Split payment', definicao: 'Tributo segregado na liquidação' },
-      {
-        termo: 'Imposto Seletivo',
-        definicao: 'Incide sobre o que faz mal à saúde ou ao ambiente',
-      },
-      {
-        termo: 'Não cumulatividade',
-        definicao: 'Crédito sobre a etapa anterior',
-      },
-      { termo: 'Destino', definicao: 'Lugar onde o bem é consumido' },
+      { termo: 'Boarding pass', definicao: 'Cartão de embarque' },
+      { termo: 'Luggage', definicao: 'A bagagem que você despacha ou carrega' },
+      { termo: 'Delayed', definicao: 'Atrasado' },
+      { termo: 'Reservation', definicao: 'Reserva feita com antecedência' },
+      { termo: 'Corner', definicao: 'Esquina' },
+      { termo: 'Round trip', definicao: 'Ida e volta' },
     ],
   },
   {
     id: 'w-3',
-    titulo: 'Termos de atendimento',
-    trilhaId: 't-atendimento',
+    titulo: 'No trabalho',
+    trilhaId: 't-trabalho',
     pares: [
-      { termo: 'Escopo', definicao: 'O que está e o que não está incluído' },
-      {
-        termo: 'Diagnóstico',
-        definicao: 'Causa do problema, antes da proposta',
-      },
-      { termo: 'Follow-up', definicao: 'Acompanhamento com informação nova' },
-      { termo: 'Próximo passo', definicao: 'Ação combinada com data' },
+      { termo: 'Deadline', definicao: 'Prazo final de entrega' },
+      { termo: 'Follow up', definicao: 'Retomar um assunto pendente' },
+      { termo: 'Feedback', definicao: 'Retorno sobre um trabalho feito' },
+      { termo: 'Meeting', definicao: 'Reunião' },
+      { termo: 'Draft', definicao: 'Versão inicial de um documento' },
+      { termo: 'Schedule', definicao: 'Agenda ou cronograma' },
     ],
   },
 ]
@@ -1137,81 +1101,76 @@ export const wordPacks: WordPack[] = [
 export const roleplays: Roleplay[] = [
   {
     id: 'rp-1',
-    titulo: 'Cliente com caixa curto',
+    titulo: 'Pedindo um café',
     contexto:
-      'Call de acompanhamento mensal. O cliente vendeu bem e não entende por que falta dinheiro.',
-    personagem: 'Ricardo · dono de uma distribuidora',
+      'Você entra numa cafeteria em Londres e o atendente pergunta o que você quer.',
+    personagem: 'Sam · barista',
     objetivo:
-      'Descobrir a causa antes de propor qualquer coisa e combinar um próximo passo com data.',
+      'Pedir um café com leite, confirmar o tamanho e pagar sem travar.',
     turnos: [
       {
-        fala: 'Vendi mais este mês e o caixa está pior. O que vocês fizeram de errado?',
+        fala: 'Hi there! What can I get for you today?',
         opcoes: [
           {
-            texto:
-              'Antes de responder: o que mudou no recebimento ou no pagamento neste mês?',
+            texto: 'Hi! Could I have a latte, please?',
             nota: 'otimo',
             feedback:
-              'Pergunta aberta primeiro. Você separou o problema do julgamento.',
+              '"Could I have" é o pedido educado e "latte" já diz café com leite.',
           },
           {
-            texto: 'Não foi erro nosso, o senhor deve ter pagado algo a mais.',
+            texto: 'Give me coffee with milk.',
             nota: 'fraco',
             feedback:
-              'Defesa antes de diagnóstico fecha a conversa e não traz informação.',
+              'Funciona, mas soa como ordem. Em serviço, "could I have" é o padrão.',
           },
           {
-            texto: 'Vou olhar o extrato e te retorno.',
+            texto: 'Coffee.',
             nota: 'ok',
             feedback:
-              'Promete ação, mas sem prazo e sem hipótese. Melhor: o que vai olhar e até quando.',
+              'Direto demais: o atendente vai ter que perguntar tudo de novo.',
           },
         ],
       },
       {
-        fala: 'Mudei dois clientes grandes para boleto, antes era cartão em 30 dias.',
+        fala: 'Sure. Small, medium or large?',
         opcoes: [
           {
-            texto:
-              'Isso muda o momento do dinheiro. Vou projetar o fluxo na regra nova e te mostro amanhã às 10h.',
+            texto: 'Medium, thanks. How much is it?',
             nota: 'otimo',
             feedback:
-              'Fez a ligação entre a mudança e o caixa, e combinou prazo verificável.',
+              'Respondeu e já perguntou o preço — dois turnos resolvidos em um.',
           },
           {
-            texto: 'Então está explicado, é isso mesmo.',
+            texto: 'Big one.',
             nota: 'ok',
             feedback:
-              'Explicou, mas não quantificou nem combinou próximo passo.',
+              'O atendente entende, mas o cardápio usa small, medium, large.',
           },
           {
-            texto: 'O senhor precisa vender mais.',
+            texto: 'Yes.',
             nota: 'fraco',
-            feedback: 'Diagnóstico errado: o problema é prazo, não volume.',
+            feedback:
+              'A pergunta pede uma das três opções. "Yes" não escolhe tamanho.',
           },
         ],
       },
       {
-        fala: 'E o imposto? Ouvi dizer que agora sai direto do pagamento.',
+        fala: 'That is four pounds fifty. Paying by card?',
         opcoes: [
           {
-            texto:
-              'Sim, na segregação do pagamento. Vou te mostrar no fluxo o efeito no caixa livre de cada mês.',
+            texto: 'Yes, by card please.',
             nota: 'otimo',
-            feedback:
-              'Respondeu o fato e amarrou no que o cliente sente: caixa livre.',
+            feedback: '"By card" é a forma de pagamento correta em inglês.',
           },
           {
-            texto: 'Isso é complicado, depois a gente vê.',
-            nota: 'fraco',
-            feedback:
-              'Adiar o assunto deixa o cliente com a informação errada e sem plano.',
+            texto: 'Yes, with card.',
+            nota: 'ok',
+            feedback: 'Entendem, mas o natural é "by card" ou "with a card".',
           },
           {
-            texto: 'Sai sim, no vencimento da guia.',
+            texto: 'Card money.',
             nota: 'fraco',
-            feedback:
-              'Erro de fato: na segregação o tributo sai na liquidação, não no vencimento.',
+            feedback: 'Não é expressão usada. "By card" resolve.',
           },
         ],
       },
@@ -1219,52 +1178,151 @@ export const roleplays: Roleplay[] = [
   },
   {
     id: 'rp-2',
-    titulo: 'Pedido de relatório',
-    contexto: 'O cliente pede um relatório por mensagem, sem dizer para quê.',
-    personagem: 'Marina · sócia de uma clínica',
+    titulo: 'No check-in do hotel',
+    contexto:
+      'É meia-noite e você chega ao hotel com uma reserva feita online.',
+    personagem: 'Rita · recepcionista',
     objetivo:
-      'Transformar o pedido em uma decisão concreta e um escopo de uma página.',
+      'Confirmar a reserva, pedir um quarto quieto e resolver um problema com o cartão.',
     turnos: [
       {
-        fala: 'Me manda um relatório completo da clínica, por favor.',
+        fala: 'Good evening. Do you have a reservation with us?',
         opcoes: [
           {
-            texto: 'Claro. Qual decisão você vai tomar com ele?',
+            texto: 'Yes, I have a reservation for two nights under Silva.',
             nota: 'otimo',
-            feedback: 'Uma pergunta e o escopo se define sozinho.',
-          },
-          {
-            texto: 'Mando o modelo padrão de dez páginas.',
-            nota: 'ok',
             feedback:
-              'Entrega, mas provavelmente fora do recorte que ela precisa.',
+              'Nome e número de noites em uma frase: é o que a recepção precisa.',
           },
           {
-            texto: 'Qual o prazo?',
+            texto: 'Yes, I booked.',
             nota: 'ok',
-            feedback: 'Prazo importa, mas não define conteúdo.',
+            feedback: 'Vago. O sobrenome e as noites evitam a busca demorada.',
+          },
+          {
+            texto: 'Maybe.',
+            nota: 'fraco',
+            feedback: 'A recepção não consegue avançar sem a informação.',
           },
         ],
       },
       {
-        fala: 'Quero saber se continuo atendendo convênio. Acho que dá prejuízo.',
+        fala: 'I found it. Room 302, on the street side. Is that okay?',
+        opcoes: [
+          {
+            texto: 'Could I have a quieter room, if possible?',
+            nota: 'otimo',
+            feedback:
+              '"Could I... if possible" pede sem exigir, e o "quieter" explica o motivo.',
+          },
+          {
+            texto: 'No, I want another room.',
+            nota: 'ok',
+            feedback:
+              'Consegue a troca, mas sem explicar o motivo o pedido parece implicância.',
+          },
+          {
+            texto: 'Street side is fine.',
+            nota: 'ok',
+            feedback:
+              'Aceitar resolve agora e cria o problema às três da manhã.',
+          },
+        ],
+      },
+      {
+        fala: 'One moment... the card on file was declined. Do you have another one?',
+        opcoes: [
+          {
+            texto: 'Yes, let me try this one. Sorry about that.',
+            nota: 'otimo',
+            feedback:
+              'Resolveu e reconheceu sem drama. É o tom que mantém a relação.',
+          },
+          {
+            texto: 'That is impossible, my card works.',
+            nota: 'fraco',
+            feedback: 'Discutir com a recepção não desbloqueia o pagamento.',
+          },
+          {
+            texto: 'I do not understand.',
+            nota: 'ok',
+            feedback:
+              'Verdadeiro, mas não avança. "Could you say that again?" é melhor.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'rp-3',
+    titulo: 'Abrindo uma reunião',
+    contexto:
+      'Você conduz uma call com colegas em três países e duas pessoas não conseguem ver sua tela.',
+    personagem: 'Equipe · quatro colegas',
+    objetivo: 'Abrir, confirmar que todos veem e seguir para o primeiro item.',
+    turnos: [
+      {
+        fala: 'We are all here. Should we start?',
+        opcoes: [
+          {
+            texto: 'Yes. Can everyone see my screen before we begin?',
+            nota: 'otimo',
+            feedback:
+              'Confirmar a tela antes de começar evita repetir tudo depois.',
+          },
+          {
+            texto: 'Yes, let us start.',
+            nota: 'ok',
+            feedback: 'Começa, e quem não vê a tela fica dez minutos perdido.',
+          },
+          {
+            texto: 'Wait.',
+            nota: 'fraco',
+            feedback:
+              'Sem dizer o que está esperando, ninguém sabe o que fazer.',
+          },
+        ],
+      },
+      {
+        fala: 'I can hear you, but the screen is blank for me.',
         opcoes: [
           {
             texto:
-              'Então o recorte é margem por convênio, com custo direto. Entrego em uma página até quinta.',
+              'Thanks for flagging it. Let me share again — is it better now?',
+            nota: 'otimo',
+            feedback: 'Reconheceu, agiu e perguntou de novo. Fechou o ciclo.',
+          },
+          {
+            texto: 'It works for me.',
+            nota: 'fraco',
+            feedback: 'Verdadeiro e inútil: o problema é do outro lado.',
+          },
+          {
+            texto: 'Try to refresh.',
+            nota: 'ok',
+            feedback:
+              'Pode resolver, mas joga o trabalho para quem já está com problema.',
+          },
+        ],
+      },
+      {
+        fala: 'Now I can see it. What is the first item?',
+        opcoes: [
+          {
+            texto: 'First, the timeline. Then we will look at the budget.',
             nota: 'otimo',
             feedback:
-              'Recorte, formato e prazo em uma frase. É proposta, não promessa.',
+              'Anunciar a ordem mantém a reunião curta e evita voltar a assuntos.',
           },
           {
-            texto: 'Faço um balanço completo então.',
+            texto: 'Let us see.',
             nota: 'fraco',
-            feedback: 'Balanço não responde a pergunta dela.',
+            feedback: 'Sem pauta, a conversa se dispersa.',
           },
           {
-            texto: 'Acho que dá prejuízo mesmo, melhor sair.',
-            nota: 'fraco',
-            feedback: 'Conclusão sem dado. É o oposto de diagnóstico.',
+            texto: 'Budget.',
+            nota: 'ok',
+            feedback: 'Começa, mas sem dizer o que vem depois.',
           },
         ],
       },
@@ -1277,6 +1335,7 @@ export const allExercises = (): Exercise[] =>
 
 export const lessonById = (id: string): Lesson | undefined =>
   units.flatMap((u) => u.lessons).find((l) => l.id === id)
+
 export const unitOfLesson = (lessonId: string): Unit | undefined =>
   units.find((u) => u.lessons.some((l) => l.id === lessonId))
 

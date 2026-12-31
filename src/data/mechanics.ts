@@ -1,5 +1,5 @@
-/* Catálogo de mecânicas: missões diárias, missões semanais, conquistas, metas,
-   itens da loja e limites de plano. Os números ficam aqui, num só lugar. */
+/* Catálogo de mecânicas do Duolingo Smart: missões, conquistas, loja, ligas,
+   desafio mensal, missão com amigo e limites de plano. Os números ficam todos aqui. */
 
 export type QuestKind =
   | 'xp'
@@ -16,9 +16,10 @@ export interface QuestDef {
   titulo: string
   alvo: number
   unidade: string
-  recompensa: { gems: number; xp?: number }
+  recompensa: { gems: number; xp?: number; bau?: 'bronze' | 'prata' | 'ouro' }
 }
 
+/** Três missões por dia, renovadas à meia-noite. Cada uma dá 1 ponto no desafio mensal. */
 export const dailyQuests: QuestDef[] = [
   {
     id: 'q-xp',
@@ -26,7 +27,7 @@ export const dailyQuests: QuestDef[] = [
     titulo: 'Ganhe 30 XP',
     alvo: 30,
     unidade: 'XP',
-    recompensa: { gems: 10 },
+    recompensa: { gems: 10, bau: 'bronze' },
   },
   {
     id: 'q-licoes',
@@ -34,7 +35,7 @@ export const dailyQuests: QuestDef[] = [
     titulo: 'Conclua 2 lições',
     alvo: 2,
     unidade: 'lições',
-    recompensa: { gems: 10 },
+    recompensa: { gems: 10, bau: 'bronze' },
   },
   {
     id: 'q-perfeitas',
@@ -42,10 +43,11 @@ export const dailyQuests: QuestDef[] = [
     titulo: 'Faça 1 lição sem errar',
     alvo: 1,
     unidade: 'lição',
-    recompensa: { gems: 15, xp: 10 },
+    recompensa: { gems: 15, xp: 10, bau: 'prata' },
   },
 ]
 
+/** Missões da semana. A de amigo é pareada e roda por 5 dias. */
 export const weeklyQuests: QuestDef[] = [
   {
     id: 'w-exercicios',
@@ -53,7 +55,7 @@ export const weeklyQuests: QuestDef[] = [
     titulo: 'Responda 40 exercícios na semana',
     alvo: 40,
     unidade: 'exercícios',
-    recompensa: { gems: 60, xp: 50 },
+    recompensa: { gems: 60, xp: 50, bau: 'ouro' },
   },
   {
     id: 'w-revisao',
@@ -64,6 +66,24 @@ export const weeklyQuests: QuestDef[] = [
     recompensa: { gems: 40, xp: 30 },
   },
 ]
+
+/** Missão com amigo: pareada na terça, 5 dias para concluir em conjunto. */
+export const friendQuest = {
+  id: 'fq-semana',
+  titulo: 'Missão com amigo',
+  descricao: 'Vocês dois somam XP na mesma missão. O prêmio é dividido.',
+  alvo: 150,
+  recompensa: { gems: 100, xp: 30, minutosDeImpulso: 30 },
+  dias: 5,
+}
+
+/** Desafio mensal: 30 pontos de missão no mês rendem o selo no perfil. */
+export const monthlyChallenge = {
+  titulo: 'Desafio do mês',
+  alvo: 30,
+  recompensa: { gems: 200, xp: 100 },
+  selo: 'Selo do mês',
+}
 
 export interface AchievementDef {
   id: string
@@ -119,7 +139,7 @@ export const achievements: AchievementDef[] = [
   {
     id: 'a-vocabulario',
     titulo: 'Vocabulário',
-    descricao: 'Domine termos do glossário',
+    descricao: 'Domine palavras do glossário',
     niveis: [5, 15, 30, 60],
     metrica: 'palavras',
     glyph: '◦',
@@ -143,7 +163,7 @@ export const achievements: AchievementDef[] = [
   {
     id: 'a-equipe',
     titulo: 'Em equipe',
-    descricao: 'Mantenha ofensivas com colegas',
+    descricao: 'Mantenha ofensivas com amigos',
     niveis: [1, 3, 5],
     metrica: 'amigos',
     glyph: '▦',
@@ -155,27 +175,25 @@ export interface ShopItem {
   titulo: string
   descricao: string
   preco: number
-  moeda: 'gems' | 'plano'
   glyph: string
-  /** só para assinantes */
-  superOnly?: boolean
+  /** só faz sentido no plano grátis */
+  noSuper?: boolean
 }
 
 export const shopItems: ShopItem[] = [
   {
     id: 'recarga',
     titulo: 'Recarga de energia',
-    descricao: 'Volta a energia ao máximo agora.',
+    descricao:
+      'Volta a energia ao máximo agora. No Super, energia já é ilimitada.',
     preco: 350,
-    moeda: 'gems',
     glyph: '⚡',
   },
   {
     id: 'congelamento',
     titulo: 'Congelamento de ofensiva',
-    descricao: 'Protege a ofensiva por um dia esquecido.',
+    descricao: 'Protege a ofensiva por um dia esquecido. Até 2 por vez.',
     preco: 200,
-    moeda: 'gems',
     glyph: '❄',
   },
   {
@@ -183,35 +201,39 @@ export const shopItems: ShopItem[] = [
     titulo: 'Reparo de ofensiva',
     descricao: 'Devolve a ofensiva perdida. Um por mês.',
     preco: 500,
-    moeda: 'gems',
     glyph: '↺',
   },
   {
     id: 'impulso',
-    titulo: 'Impulso de XP (15 min)',
-    descricao: 'Dobra o XP ganho nas próximas lições.',
+    titulo: 'Impulso de XP',
+    descricao: 'Dobra o XP ganho por 15 minutos.',
     preco: 400,
-    moeda: 'gems',
     glyph: '↑',
+  },
+  {
+    id: 'coruja',
+    titulo: 'Coruja noturna',
+    descricao: 'Dobra o XP por 15 min depois das 22h.',
+    preco: 250,
+    glyph: '☾',
   },
   {
     id: 'meta',
     titulo: 'Meta diária ampliada',
-    descricao: 'Libera a meta de 50 XP por dia.',
+    descricao: 'Sobe a meta diária de 20 para 50 XP.',
     preco: 300,
-    moeda: 'gems',
     glyph: '◎',
   },
 ]
 
-/** Limites por plano. Fonte: página de planos do Duolingo e carta ao acionista de 03/11/2026. */
+/** Limites por plano. Fonte: página de planos do Duolingo (31/12/2026). */
 export interface PlanLimits {
   energiaIlimitada: boolean
   errosPorLicao: number | null
   revisaoDesafioIlimitada: boolean
   reparoDeOfensiva: 'mensal' | 'nenhum'
   anuncios: boolean
-  papelDeFundo: boolean
+  praticaCompleta: boolean
 }
 
 export const plans: Record<'free' | 'super', PlanLimits> = {
@@ -221,7 +243,7 @@ export const plans: Record<'free' | 'super', PlanLimits> = {
     revisaoDesafioIlimitada: false,
     reparoDeOfensiva: 'nenhum',
     anuncios: true,
-    papelDeFundo: false,
+    praticaCompleta: false,
   },
   super: {
     energiaIlimitada: true,
@@ -229,7 +251,7 @@ export const plans: Record<'free' | 'super', PlanLimits> = {
     revisaoDesafioIlimitada: true,
     reparoDeOfensiva: 'mensal',
     anuncios: false,
-    papelDeFundo: true,
+    praticaCompleta: true,
   },
 }
 
@@ -238,3 +260,13 @@ export const ENERGY_REFILL_MIN = 20 // minutos por ponto de energia
 export const XP_PER_LESSON_BONUS_PERFECT = 5
 export const XP_LEGENDARY_BONUS = 20
 export const STREAK_FREEZE_MAX = 2
+export const LIGAS = [
+  'Bronze',
+  'Prata',
+  'Ouro',
+  'Safira',
+  'Rubi',
+  'Esmeralda',
+  'Ametista',
+  'Diamante',
+]

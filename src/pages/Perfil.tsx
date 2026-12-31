@@ -1,27 +1,41 @@
 import * as React from 'react'
-import { Flame, Zap, Star, Trophy, Target, CalendarDays } from 'lucide-react'
+import {
+  Flame,
+  Zap,
+  Star,
+  Trophy,
+  Target,
+  CalendarDays,
+  Users,
+  Award,
+} from 'lucide-react'
 import { Barra, Cartao, Etiqueta, Numero } from '@/components/ui/Primitivos'
 import { Botao } from '@/components/ui/Botao'
 import useAppStore, { nivelConquista, resumoMensal } from '@/stores/useAppStore'
 import {
   achievements,
   dailyQuests,
+  friendQuest,
+  monthlyChallenge,
   plans,
   weeklyQuests,
 } from '@/data/mechanics'
-import { lastNDays, weekdayShort, relativeLabel } from '@/lib/dates'
+import { lastNDays, weekdayShort } from '@/lib/dates'
 import { cn } from '@/lib/utils'
 
 export default function Perfil() {
-  const { state } = useAppStore()
+  const { state, dispatch } = useAppStore()
   const [aba, setAba] = React.useState<'conquistas' | 'missoes' | 'historico'>(
     'conquistas',
   )
   const resumo = resumoMensal(state)
   const semana = lastNDays(7)
   const limite = plans[state.plano]
-
   const diasEstudados = new Set(state.historico.map((h) => h.dia))
+
+  const pontosMes =
+    state.diarias.resgatadas.length + state.semanais.resgatadas.length * 5
+  const mesesCompletos = state.desafiosConcluidos.length
 
   return (
     <div className="flex flex-col gap-6 pb-6">
@@ -32,14 +46,19 @@ export default function Perfil() {
         <div className="min-w-0">
           <h1 className="text-xl font-semibold">{state.perfil.nome}</h1>
           <p className="text-[13px] text-muted-foreground">
-            Plano {state.plano === 'super' ? 'Super' : 'grátis'} ·{' '}
+            Plano {state.plano === 'super' ? 'completo' : 'grátis'} ·{' '}
             {state.licoesConcluidas.length} lições concluídas
           </p>
-          <div className="mt-1 flex gap-1.5">
+          <div className="mt-1 flex flex-wrap gap-1.5">
             <Etiqueta tom="marca">
               <Flame className="h-3 w-3" /> {state.ofensiva} dias
             </Etiqueta>
             <Etiqueta tom="neutro">recorde {state.melhorOfensiva}</Etiqueta>
+            {mesesCompletos > 0 ? (
+              <Etiqueta tom="sucesso">
+                <Award className="h-3 w-3" /> {mesesCompletos} selo(s)
+              </Etiqueta>
+            ) : null}
           </div>
         </div>
       </header>
@@ -49,11 +68,7 @@ export default function Perfil() {
           <Numero valor={state.xp} rotulo="XP total" tom="brand" />
         </Cartao>
         <Cartao className="p-3">
-          <Numero
-            valor={state.licoesPerfeitas}
-            rotulo="lições perfeitas"
-            tom="sage"
-          />
+          <Numero valor={state.licoesPerfeitas} rotulo="perfeitas" tom="sage" />
         </Cartao>
         <Cartao className="p-3">
           <Numero valor={state.desafiosConcluidos.length} rotulo="desafios" />
@@ -62,6 +77,82 @@ export default function Perfil() {
           <Numero valor={state.palavrasDominadas.length} rotulo="palavras" />
         </Cartao>
       </div>
+
+      {/* Desafio do mês */}
+      <Cartao className="border-brand/30 bg-brand-soft/40">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="flex items-center gap-1.5 text-[13px] font-semibold text-brand-strong">
+              <Award className="h-3.5 w-3.5" /> {monthlyChallenge.titulo}
+            </p>
+            <p className="mt-1 text-[12px] leading-snug text-foreground/80">
+              {monthlyChallenge.alvo} pontos de missão no mês rendem o selo no
+              perfil.
+            </p>
+          </div>
+          <span className="num shrink-0 text-[13px] font-semibold">
+            {Math.min(pontosMes, monthlyChallenge.alvo)}/{monthlyChallenge.alvo}
+          </span>
+        </div>
+        <Barra
+          valor={pontosMes}
+          max={monthlyChallenge.alvo}
+          className="mt-2.5"
+          altura="h-1.5"
+          etiqueta="Progresso do desafio mensal"
+        />
+      </Cartao>
+
+      {/* Missão com amigo */}
+      <Cartao>
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="flex items-center gap-1.5 text-[13px] font-semibold">
+              <Users className="h-3.5 w-3.5 text-info" /> {friendQuest.titulo}
+            </p>
+            <p className="mt-1 text-[12px] leading-snug text-muted-foreground">
+              {friendQuest.descricao}
+            </p>
+          </div>
+          <Etiqueta tom="info">{friendQuest.dias} dias</Etiqueta>
+        </div>
+        <div className="mt-3 flex flex-col gap-2">
+          {state.amigos.slice(0, 2).map((a, i) => {
+            const progresso = Math.min(
+              friendQuest.alvo,
+              Math.round(
+                (state.xp / (friendQuest.alvo * 2)) * friendQuest.alvo,
+              ) + (i === 0 ? 6 : 0),
+            )
+            return (
+              <div key={a.id} className="flex items-center gap-2.5">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground">
+                  {a.inicial}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="truncate">{a.nome}</span>
+                    <span className="num shrink-0 text-muted-foreground">
+                      {progresso}/{friendQuest.alvo}
+                    </span>
+                  </div>
+                  <Barra
+                    valor={progresso}
+                    max={friendQuest.alvo}
+                    altura="h-1"
+                    className="mt-1"
+                  />
+                </div>
+              </div>
+            )
+          })}
+        </div>
+        <p className="mt-2.5 text-[11px] text-muted-foreground">
+          Prêmio: {friendQuest.recompensa.gems} gemas +{' '}
+          {friendQuest.recompensa.minutosDeImpulso} min de impulso, dividido
+          entre os dois.
+        </p>
+      </Cartao>
 
       {/* Semana */}
       <Cartao>
@@ -104,40 +195,28 @@ export default function Perfil() {
         </ul>
         {state.congelamentos > 0 ? (
           <p className="mt-3 text-[12px] text-muted-foreground">
-            {state.congelamentos} congelamento(s) de ofensiva disponível(is)
-            para um dia esquecido.
+            {state.congelamentos} congelamento(s) de ofensiva para um dia
+            esquecido.
           </p>
         ) : null}
       </Cartao>
 
-      {/* Resumo do mês */}
       <Cartao className="bg-muted/40">
         <p className="text-[13px] font-semibold">Este mês</p>
         <div className="mt-2 grid grid-cols-4 gap-2 text-center">
-          <div>
-            <p className="num text-lg font-semibold">{resumo.xp}</p>
-            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
-              XP
-            </p>
-          </div>
-          <div>
-            <p className="num text-lg font-semibold">{resumo.licoes}</p>
-            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
-              lições
-            </p>
-          </div>
-          <div>
-            <p className="num text-lg font-semibold">{resumo.dias}</p>
-            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
-              dias
-            </p>
-          </div>
-          <div>
-            <p className="num text-lg font-semibold">{resumo.perfeitas}</p>
-            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
-              perfeitas
-            </p>
-          </div>
+          {[
+            ['XP', resumo.xp],
+            ['lições', resumo.licoes],
+            ['dias', resumo.dias],
+            ['perfeitas', resumo.perfeitas],
+          ].map(([rotulo, valor]) => (
+            <div key={String(rotulo)}>
+              <p className="num text-lg font-semibold">{valor}</p>
+              <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                {rotulo}
+              </p>
+            </div>
+          ))}
         </div>
       </Cartao>
 
@@ -175,7 +254,7 @@ export default function Perfil() {
           <ul className="flex flex-col gap-2">
             {achievements.map((a) => {
               const { nivel, max, valor } = nivelConquista(state, a.id)
-              const atual = a.niveis[Math.min(nivel, a.niveis.length - 1)]
+              const alvo = a.niveis[Math.min(nivel, a.niveis.length - 1)]
               return (
                 <li
                   key={a.id}
@@ -203,8 +282,8 @@ export default function Perfil() {
                       {a.descricao}
                     </p>
                     <Barra
-                      valor={nivel >= max ? atual : valor}
-                      max={nivel >= max ? atual : atual}
+                      valor={Math.min(valor, alvo)}
+                      max={alvo}
                       altura="h-1.5"
                       className="mt-2"
                       tom={nivel > 0 ? 'brand' : 'ink'}
@@ -251,8 +330,8 @@ export default function Perfil() {
               </ul>
             </div>
             <p className="text-[12px] leading-relaxed text-muted-foreground">
-              Missões movem o hábito, não o conteúdo. Cumprir as três diárias
-              rende o baú com gemas; as semanais rendem mais.
+              Cada missão cumprida vale 1 ponto no desafio do mês. A missão
+              semanal com amigo vale 5.
             </p>
           </div>
         ) : null}
@@ -307,8 +386,8 @@ export default function Perfil() {
         <p className="text-[13px] font-semibold">Seu plano hoje</p>
         <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
           {limite.energiaIlimitada
-            ? 'Energia ilimitada, sem anúncio e revisão de desafio sem limite.'
-            : 'Energia limitada a 5 pontos, anúncio simulado entre lições e 5 erros por lição.'}
+            ? 'Energia ilimitada, sem anúncio, erros sem limite e prática completa liberada.'
+            : 'Energia limitada a 5 pontos, anúncio simulado entre lições, 5 erros por lição e 1 tentativa por desafio.'}
         </p>
       </Cartao>
     </div>
@@ -323,9 +402,9 @@ function MissaoLinha({
 }: {
   quest: {
     id: string
+    kind: string
     titulo: string
     alvo: number
-    unidade: string
     recompensa: { gems: number; xp?: number }
   }
   progresso: Record<string, number>
@@ -333,7 +412,7 @@ function MissaoLinha({
   diaria?: boolean
 }) {
   const { dispatch } = useAppStore()
-  const feito = Math.min(quest.alvo, progresso[quest.kind as string] ?? 0)
+  const feito = Math.min(quest.alvo, progresso[quest.kind] ?? 0)
   const completa = feito >= quest.alvo
   const resgatada = resgatadas.includes(quest.id)
   return (

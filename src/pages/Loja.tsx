@@ -1,9 +1,14 @@
-import { Check, Crown, Sparkles } from 'lucide-react'
+import {
+  Check,
+  Sparkles,
+  Video,
+  Infinity as Infinito,
+  ShieldCheck,
+} from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
 import { Cartao, Dialogo, Etiqueta } from '@/components/ui/Primitivos'
 import useAppStore from '@/stores/useAppStore'
-import { ENERGY_MAX, plans, shopItems } from '@/data/mechanics'
-import { cn } from '@/lib/utils'
+import { ENERGY_MAX, shopItems } from '@/data/mechanics'
 import * as React from 'react'
 import { toast } from 'sonner'
 
@@ -11,18 +16,27 @@ const comparativo = [
   {
     recurso: 'Energia',
     free: `${ENERGY_MAX} por vez, recarrega com o tempo`,
-    super: 'Ilimitada',
+    pago: 'Ilimitada',
   },
-  { recurso: 'Anúncios entre lições', free: 'Sim', super: 'Não' },
-  { recurso: 'Erros por lição', free: 'Limite de 5', super: 'Sem limite' },
+  {
+    recurso: 'Anúncios entre lições',
+    free: 'A cada 2–3 lições',
+    pago: 'Nenhum',
+  },
+  { recurso: 'Erros por lição', free: 'Limite de 5', pago: 'Sem limite' },
   {
     recurso: 'Revisão de desafio',
-    free: 'Uma tentativa por dia',
-    super: 'Ilimitada',
+    free: '1 tentativa por dia',
+    pago: 'Ilimitada',
   },
-  { recurso: 'Reparo de ofensiva', free: 'Não incluído', super: 'Um por mês' },
-  { recurso: 'Prática livre', free: 'Incluída', super: 'Incluída' },
-  { recurso: 'Histórias e glossário', free: 'Incluídos', super: 'Incluídos' },
+  { recurso: 'Reparo de ofensiva', free: 'Não incluído', pago: '1 por mês' },
+  {
+    recurso: 'Prática completa',
+    free: 'Erros e palavras',
+    pago: 'Tudo: falar, ouvir, rádio, chamada',
+  },
+  { recurso: 'Chamada de conversa', free: '1 por semana', pago: 'Ilimitada' },
+  { recurso: 'Histórias e glossário', free: 'Incluídos', pago: 'Incluídos' },
 ]
 
 export default function Loja() {
@@ -30,13 +44,7 @@ export default function Loja() {
   const [confirmar, setConfirmar] = React.useState<string | null>(null)
   const item = shopItems.find((i) => i.id === confirmar)
 
-  const comprar = (id: string, preco: number, titulo: string) => {
-    if (state.gems < preco) {
-      toast.error('Gemas insuficientes', {
-        description: 'Ganhe gemas fazendo missões e lições.',
-      })
-      return
-    }
+  const comprar = (id: string, titulo: string) => {
     dispatch({ type: 'COMPRAR', payload: id })
     toast.success(`${titulo} ativado`)
     setConfirmar(null)
@@ -61,7 +69,10 @@ export default function Loja() {
         {shopItems.map((i) => {
           const podePagar = state.gems >= i.preco
           return (
-            <div key={i.id} className="surface flex items-center gap-3 p-3.5">
+            <div
+              key={i.id}
+              className="surface flex flex-wrap items-center gap-3 p-3.5 sm:flex-nowrap"
+            >
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-brand-soft text-lg text-brand-strong">
                 {i.glyph}
               </span>
@@ -87,12 +98,39 @@ export default function Loja() {
 
       <section className="flex flex-col gap-3">
         <div className="flex items-center gap-2">
-          <Crown className="h-4 w-4 text-brand-strong" aria-hidden="true" />
+          <Sparkles className="h-4 w-4 text-brand-strong" aria-hidden="true" />
           <h2 className="text-[15px] font-semibold">Seu plano</h2>
           <Etiqueta tom={state.plano === 'super' ? 'marca' : 'neutro'}>
-            {state.plano === 'super' ? 'Assinante' : 'Grátis'}
+            {state.plano === 'super' ? 'Plano pago ativo' : 'Grátis'}
           </Etiqueta>
         </div>
+
+        <Cartao className="border-brand/30 bg-brand-soft/40">
+          <p className="text-[15px] font-semibold">Plano completo</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-foreground/80">
+            O plano mais completo reúne energia ilimitada, nenhum anúncio, erros
+            sem limite, tentativas ilimitadas nos desafios e todos os modos de
+            prática — inclusive a chamada de conversa.
+          </p>
+          <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
+            {[
+              'Energia ilimitada',
+              'Sem anúncios',
+              'Erros sem limite por lição',
+              'Desafios sem limite de tentativa',
+              'Prática completa liberada',
+              'Reparo de ofensiva mensal',
+            ].map((t) => (
+              <li key={t} className="flex items-center gap-1.5 text-[12px]">
+                <Check
+                  className="h-3.5 w-3.5 shrink-0 text-success"
+                  aria-hidden="true"
+                />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </Cartao>
 
         <div className="overflow-hidden rounded-lg border border-border">
           <table className="w-full text-[13px]">
@@ -101,7 +139,7 @@ export default function Loja() {
                 <th className="p-2.5 text-left font-semibold">Recurso</th>
                 <th className="p-2.5 text-left font-semibold">Grátis</th>
                 <th className="p-2.5 text-left font-semibold text-brand-strong">
-                  Super
+                  Completo
                 </th>
               </tr>
             </thead>
@@ -117,15 +155,7 @@ export default function Loja() {
                   <td className="p-2.5 align-top text-muted-foreground">
                     {linha.free}
                   </td>
-                  <td className="p-2.5 align-top">
-                    <span className="inline-flex items-start gap-1">
-                      <Check
-                        className="mt-0.5 h-3 w-3 shrink-0 text-success"
-                        aria-hidden="true"
-                      />
-                      {linha.super}
-                    </span>
-                  </td>
+                  <td className="p-2.5 align-top">{linha.pago}</td>
                 </tr>
               ))}
             </tbody>
@@ -133,11 +163,9 @@ export default function Loja() {
         </div>
 
         <p className="text-[12px] leading-relaxed text-muted-foreground">
-          O plano muda o conforto, não o conteúdo: as mesmas lições, as mesmas
-          histórias e as mesmas explicações ficam disponíveis para todos. Fonte
-          do comparativo: página de planos do Duolingo e carta ao acionista de
-          03/11/2026, que move a prática de conversa para o Super e encerra o
-          tier Max.
+          O plano muda o conforto, não o conteúdo: as mesmas lições, histórias e
+          explicações ficam para todos. Nenhum exercício é escondido atrás de
+          assinatura.
         </p>
 
         <Botao
@@ -151,17 +179,17 @@ export default function Loja() {
             toast.success(
               state.plano === 'super'
                 ? 'Voltou para o plano grátis'
-                : 'Plano Super ativado nesta demonstração',
+                : 'Plano completo ativado nesta demonstração',
             )
           }}
         >
           <Sparkles className="mr-1.5 h-4 w-4" />
           {state.plano === 'super'
             ? 'Voltar ao plano grátis'
-            : 'Experimentar o Super'}
+            : 'Experimentar o plano completo'}
         </Botao>
         <p className="text-center text-[11px] text-muted-foreground">
-          Alternância imediata, sem cobrança: é uma demonstração de produto.
+          Alternância imediata, sem cobrança: demonstração de produto.
         </p>
       </section>
 
@@ -174,7 +202,7 @@ export default function Loja() {
             <Botao
               larguraTotal
               disabled={!item || state.gems < (item?.preco ?? 0)}
-              onClick={() => item && comprar(item.id, item.preco, item.titulo)}
+              onClick={() => item && comprar(item.id, item.titulo)}
             >
               Confirmar por {item?.preco} gemas
             </Botao>

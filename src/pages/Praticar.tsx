@@ -7,6 +7,8 @@ import {
   Sparkles,
   Volume2,
   ArrowRight,
+  Radio,
+  Video,
 } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
 import { Cartao, Etiqueta, Numero } from '@/components/ui/Primitivos'
@@ -52,8 +54,8 @@ export default function Praticar() {
       id: 'palavras',
       icone: Layers,
       titulo: 'Palavras',
-      descricao: `${state.palavrasDominadas.length} termos dominados no glossário`,
-      acao: 'Praticar vocabulário',
+      descricao: `${state.palavrasDominadas.length} palavras dominadas no glossário`,
+      acao: 'Praticar palavras',
       destino: '/praticar/palavras',
       tom: 'marca',
       pronto: true,
@@ -61,11 +63,42 @@ export default function Praticar() {
     {
       id: 'falar',
       icone: Mic,
-      titulo: 'Conversa',
-      descricao: `${roleplays.length} situações de atendimento para treinar`,
+      titulo: 'Falar',
+      descricao: `${roleplays.length} situações reais de conversa para treinar`,
       acao: 'Abrir conversa',
       destino: '/praticar/conversa',
       tom: 'info',
+      pronto: true,
+    },
+    {
+      id: 'ouvir',
+      icone: Volume2,
+      titulo: 'Ouvir',
+      descricao: 'Treino de escuta com o navegador lendo as frases em inglês',
+      acao: 'Treinar escuta',
+      destino: '/praticar/ouvir',
+      tom: 'neutro',
+      pronto: true,
+    },
+    {
+      id: 'radio',
+      icone: Radio,
+      titulo: 'Rádio',
+      descricao:
+        'Frases soltas em sequência, sem interação — para ouvir enquanto faz outra coisa',
+      acao: 'Ligar rádio',
+      destino: '/praticar/radio',
+      tom: 'neutro',
+      pronto: true,
+    },
+    {
+      id: 'video',
+      icone: Video,
+      titulo: 'Chamada com a Lily',
+      descricao: 'Chamada curta de conversa, com falas curtas e retorno no fim',
+      acao: 'Chamar',
+      destino: '/praticar/chamada',
+      tom: 'marca',
       pronto: true,
     },
     {
@@ -80,16 +113,6 @@ export default function Praticar() {
       tom: 'marca',
       pronto: !!desafios[0],
     },
-    {
-      id: 'ouvir',
-      icone: Volume2,
-      titulo: 'Ouvir',
-      descricao: 'Treino de escuta com o próprio navegador lendo as frases',
-      acao: 'Abrir escuta',
-      destino: '/praticar/ouvir',
-      tom: 'neutro',
-      pronto: true,
-    },
   ]
 
   return (
@@ -100,8 +123,8 @@ export default function Praticar() {
           Escolha o que treinar hoje
         </h1>
         <p className="mt-1 text-[13px] text-muted-foreground">
-          Prática livre: nenhuma dessas opções avança a trilha, todas reforçam o
-          que você já viu.
+          Prática livre: nada aqui avança a trilha — tudo aqui reforça o que
+          você já viu.
         </p>
       </header>
 
@@ -126,7 +149,7 @@ export default function Praticar() {
           <div
             key={c.id}
             className={cn(
-              'surface flex items-start gap-3 p-4 transition-colors',
+              'surface flex flex-wrap items-start gap-3 p-4 transition-colors sm:flex-nowrap',
               c.pronto ? 'hover:bg-muted/40' : 'opacity-70',
             )}
           >
@@ -183,20 +206,20 @@ export default function Praticar() {
             </p>
             <p className="mt-1 text-[13px] leading-relaxed text-foreground/80">
               Errar não é o problema — repetir o mesmo erro é. Todo exercício
-              errado entra na fila com a sua explicação e só sai quando você
-              acerta de novo.
+              errado entra na fila com a explicação e só sai quando você acerta
+              de novo.
             </p>
           </div>
         </div>
       </Cartao>
 
       <p className="text-center text-[12px] text-muted-foreground">
-        Quer ver as histórias?{' '}
+        Quer ler?{' '}
         <Link
           to="/"
           className="font-medium text-brand-strong underline-offset-2 hover:underline"
         >
-          Elas ficam no fim da trilha
+          As histórias ficam no fim da trilha
         </Link>
         .
       </p>

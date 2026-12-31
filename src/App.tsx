@@ -10,6 +10,8 @@ import Praticar from './pages/Praticar'
 import PraticarPalavras from './pages/PraticarPalavras'
 import PraticarConversa from './pages/PraticarConversa'
 import PraticarOuvir from './pages/PraticarOuvir'
+import PraticarRadio from './pages/PraticarRadio'
+import PraticarChamada from './pages/PraticarChamada'
 import Liga from './pages/Liga'
 import Loja from './pages/Loja'
 import Perfil from './pages/Perfil'
@@ -31,6 +33,8 @@ const App = () => (
             <Route path="/praticar/palavras" element={<PraticarPalavras />} />
             <Route path="/praticar/conversa" element={<PraticarConversa />} />
             <Route path="/praticar/ouvir" element={<PraticarOuvir />} />
+            <Route path="/praticar/radio" element={<PraticarRadio />} />
+            <Route path="/praticar/chamada" element={<PraticarChamada />} />
             <Route path="/liga" element={<Liga />} />
             <Route path="/loja" element={<Loja />} />
             <Route path="/perfil" element={<Perfil />} />

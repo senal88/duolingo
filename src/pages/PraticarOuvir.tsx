@@ -4,30 +4,31 @@ import { ArrowLeft, Volume2, Check, X } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
 import { Barra, Etiqueta } from '@/components/ui/Primitivos'
 import useAppStore from '@/stores/useAppStore'
-import { units } from '@/data/curriculum'
 import { cn } from '@/lib/utils'
 import { tocarSom } from '@/lib/som'
 
-/* Treino de escuta: o navegador lê a frase, você escolhe qual ouviu.
+/* Treino de escuta: o navegador lê a frase em inglês, você escolhe qual ouviu.
    Sem serviço externo e sem guardar áudio. */
 
 const frases: string[] = [
-  'O ativo é igual ao passivo mais o patrimônio líquido.',
-  'A CBS substitui o PIS e a COFINS.',
-  'O IBS é compartilhado entre estados e municípios.',
-  'Todo débito tem um crédito de igual valor.',
-  'Perda provável se provisiona; perda possível se divulga.',
-  'Antes de propor, confirme o que o cliente pediu.',
-  'O split payment segrega o tributo no momento do pagamento.',
-  'Receita menos custos e despesas dá o resultado do período.',
+  'My name is Ana and I am from Brazil.',
+  'She works every day and drinks coffee in the morning.',
+  'How much is this? Can I pay by card?',
+  'I would like a coffee, please.',
+  'Where is the station, and how far is it?',
+  'My flight has been delayed by two hours.',
+  'Could I have a quieter room, if possible?',
+  'Can everyone see my screen before we begin?',
+  'I see your point, but I would suggest another approach.',
+  'I will send the summary by Friday.',
 ]
 
-function falar(texto: string, taxa = 0.92) {
+export function falarIngles(texto: string, taxa = 0.92) {
   try {
     if (!('speechSynthesis' in window)) return
     window.speechSynthesis.cancel()
     const u = new SpeechSynthesisUtterance(texto)
-    u.lang = 'pt-BR'
+    u.lang = 'en-US'
     u.rate = taxa
     window.speechSynthesis.speak(u)
   } catch {
@@ -59,7 +60,7 @@ export default function PraticarOuvir() {
 
   React.useEffect(() => {
     if (fim || !suportado) return
-    const t = setTimeout(() => falar(rodadaAtual.alvo), 320)
+    const t = setTimeout(() => falarIngles(rodadaAtual.alvo), 320)
     return () => clearTimeout(t)
   }, [rodada, fim, suportado, rodadaAtual.alvo])
 
@@ -67,8 +68,8 @@ export default function PraticarOuvir() {
     const xp = acertos * 3
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-5 py-16 text-center">
-        <span className="animate-pop grid h-16 w-16 place-items-center rounded-full bg-brand-soft text-2xl text-brand-strong">
-          <Check className="h-7 w-7" />
+        <span className="animate-pop grid h-16 w-16 place-items-center rounded-full bg-brand-soft">
+          <Check className="h-7 w-7 text-brand-strong" />
         </span>
         <div>
           <p className="text-lg font-semibold">Escuta concluída</p>
@@ -160,7 +161,7 @@ export default function PraticarOuvir() {
         <>
           <div className="flex flex-col items-center gap-3 py-6">
             <button
-              onClick={() => falar(rodadaAtual.alvo)}
+              onClick={() => falarIngles(rodadaAtual.alvo)}
               className="grid h-20 w-20 place-items-center rounded-full border-2 border-brand bg-brand-soft text-brand-strong transition-transform active:scale-95"
               aria-label="Ouvir a frase"
             >
@@ -206,8 +207,8 @@ export default function PraticarOuvir() {
       )}
 
       <p className="text-[11px] leading-relaxed text-muted-foreground">
-        As frases vêm do conteúdo das trilhas — {units.length} unidades no
-        total. A voz é a do próprio navegador.
+        As frases vêm do conteúdo das trilhas. A voz é a do próprio navegador,
+        em inglês.
       </p>
     </div>
   )
