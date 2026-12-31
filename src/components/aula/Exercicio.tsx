@@ -5,6 +5,12 @@ import type { Exercise } from '@/data/curriculum'
 import { Volume2, Check, X, ArrowRight } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
 import { falarComVoz, pararFala } from '@/lib/voz'
+import {
+  opcoesEmbaralhadas,
+  bancoEmbaralhado,
+  tokensEmbaralhados,
+  itensEmbaralhados,
+} from '@/lib/apresentacao'
 import useAppStore from '@/stores/useAppStore'
 
 export type Resultado = { correto: boolean; resposta: string }
@@ -26,6 +32,12 @@ function Escolha({
   onResponder: (correto: boolean, resposta: string) => void
 }) {
   const [sel, setSel] = React.useState<string | null>(null)
+  // Ordem de apresentação da tentativa (permutação estável por ID de exercício);
+  // a correção continua pelo ID, nunca pela posição.
+  const opcoes = React.useMemo(
+    () => opcoesEmbaralhadas(ex.id, ex.options),
+    [ex],
+  )
   const confirmar = () => {
     if (!sel) return
     const rotulo = ex.options.find((o) => o.id === sel)?.label ?? ''
@@ -52,7 +64,7 @@ function Escolha({
         role="radiogroup"
         aria-label={ex.prompt}
       >
-        {ex.options.map((op) => {
+        {opcoes.map((op) => {
           const on = sel === op.id
           return (
             <button
@@ -119,6 +131,8 @@ function Completar({
   onResponder: (correto: boolean, resposta: string) => void
 }) {
   const [sel, setSel] = React.useState<string | null>(null)
+  // Banco embaralhado por tentativa: a certa não nasce sempre na 1ª posição.
+  const banco = React.useMemo(() => bancoEmbaralhado(ex.id, ex.bank), [ex])
   const [antes, depois] = ex.sentence.split('{{}}')
   return (
     <div className="flex flex-col gap-6">
@@ -138,7 +152,7 @@ function Completar({
       </p>
 
       <div className="flex flex-wrap gap-2">
-        {ex.bank.map((t) => (
+        {banco.map((t) => (
           <button
             key={t}
             disabled={travado}
@@ -176,8 +190,10 @@ function Montar({
   travado: boolean
   onResponder: (correto: boolean, resposta: string) => void
 }) {
+  // Tokens apresentados em ordem embaralhada; a comparação é por conteúdo.
+  const banco = React.useMemo(() => tokensEmbaralhados(ex.id, ex.bank), [ex])
   const [usadas, setUsadas] = React.useState<number[]>([])
-  const escolhidas = usadas.map((i) => ex.bank[i])
+  const escolhidas = usadas.map((i) => banco[i])
 
   const alternar = (i: number) => {
     if (travado) return
@@ -207,7 +223,7 @@ function Montar({
                 onClick={() => alternar(i)}
                 className="rounded-md border border-brand/40 bg-card px-2.5 py-1.5 text-sm font-medium text-brand-strong"
               >
-                {ex.bank[i]}
+                {banco[i]}
               </button>
             ))
           )}
@@ -215,7 +231,7 @@ function Montar({
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {ex.bank.map((palavra, i) => {
+        {banco.map((palavra, i) => {
           const usada = usadas.includes(i)
           return (
             <button
@@ -256,7 +272,12 @@ function Ordenar({
   travado: boolean
   onResponder: (correto: boolean, resposta: string) => void
 }) {
-  const [ordem, setOrdem] = React.useState<string[]>(ex.items.map((i) => i.id))
+  // Apresentação nunca abre com a solução montada (itensEmbaralhados garante).
+  const exibidos = React.useMemo(
+    () => itensEmbaralhados(ex.id, ex.items, ex.correct),
+    [ex],
+  )
+  const [ordem, setOrdem] = React.useState<string[]>(exibidos.map((i) => i.id))
 
   const mover = (id: string, dir: -1 | 1) => {
     if (travado) return
@@ -275,7 +296,7 @@ function Ordenar({
       ordem.length === ex.correct.length &&
       ordem.every((id, i) => id === ex.correct[i])
     const texto = ordem
-      .map((id) => ex.items.find((it) => it.id === id)?.label ?? '')
+      .map((id) => exibidos.find((it) => it.id === id)?.label ?? '')
       .join(' → ')
     onResponder(igual, texto)
   }
@@ -434,19 +455,44 @@ export function Exercicio({
       <h2 className="text-xl font-semibold leading-snug">{ex.prompt}</h2>
 
       {ex.type === 'choice' || ex.type === 'image' || ex.type === 'listen' ? (
-        <Escolha ex={ex} travado={travado} onResponder={onResponder} />
+        <Escolha
+          key={ex.id}
+          ex={ex}
+          travado={travado}
+          onResponder={onResponder}
+        />
       ) : null}
       {ex.type === 'fill' ? (
-        <Completar ex={ex} travado={travado} onResponder={onResponder} />
+        <Completar
+          key={ex.id}
+          ex={ex}
+          travado={travado}
+          onResponder={onResponder}
+        />
       ) : null}
       {ex.type === 'build' ? (
-        <Montar ex={ex} travado={travado} onResponder={onResponder} />
+        <Montar
+          key={ex.id}
+          ex={ex}
+          travado={travado}
+          onResponder={onResponder}
+        />
       ) : null}
       {ex.type === 'order' ? (
-        <Ordenar ex={ex} travado={travado} onResponder={onResponder} />
+        <Ordenar
+          key={ex.id}
+          ex={ex}
+          travado={travado}
+          onResponder={onResponder}
+        />
       ) : null}
       {ex.type === 'speak' ? (
-        <Falar ex={ex} travado={travado} onResponder={onResponder} />
+        <Falar
+          key={ex.id}
+          ex={ex}
+          travado={travado}
+          onResponder={onResponder}
+        />
       ) : null}
     </div>
   )

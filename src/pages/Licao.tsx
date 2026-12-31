@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { X, Flame, Zap } from 'lucide-react'
+import { X, Flame, Zap, Receipt } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
 import { Barra, Dialogo, Etiqueta, Numero } from '@/components/ui/Primitivos'
 import { Exercicio, Retorno } from '@/components/aula/Exercicio'
@@ -17,9 +17,21 @@ import {
   XP_LEGENDARY_BONUS,
   XP_PER_LESSON_BONUS_PERFECT,
 } from '@/data/mechanics'
+import { reiniciarApresentacao } from '@/lib/apresentacao'
 import { tocarSom } from '@/lib/som'
 
 type Modo = 'licao' | 'revisao' | 'desafio'
+
+/* XP da lição: calculado UMA vez, no concluir, a partir do resultado real
+   (acertos/erros da sessão) — nunca re-contado pelo render. */
+function premiar(lesson: Lesson, acertos: number, erros: number, modo: Modo) {
+  const perfeita = erros === 0
+  const base =
+    lesson.xp +
+    (perfeita ? XP_PER_LESSON_BONUS_PERFECT : 0) +
+    (modo === 'desafio' ? XP_LEGENDARY_BONUS : 0)
+  return { perfeita, base } // o x2 do impulso é aplicado no redutor
+}
 
 export default function Licao() {
   const { id } = useParams<{ id: string }>()
@@ -29,7 +41,10 @@ export default function Licao() {
   const { state, dispatch } = useAppStore()
   const anuncio = useAnuncio()
 
-  const lesson: Lesson | undefined = React.useMemo(() => {
+  /* Fila da sessão congelada: definida UMA vez por montagem. A revisão entra
+     só com os exercícios que já estão pendentes (por ID) — nunca re-sorteia
+     quando o redutor marca erro. */
+  const lesson = React.useMemo(() => {
     const base = lessonById(id ?? '')
     if (!base) return undefined
     if (modo === 'revisao') {
@@ -47,7 +62,8 @@ export default function Licao() {
       }
     }
     return base
-  }, [id, modo, state.revisaoPendente])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, modo])
 
   const [indice, setIndice] = React.useState(0)
   const [acertos, setAcertos] = React.useState(0)
@@ -59,6 +75,13 @@ export default function Licao() {
   const [fim, setFim] = React.useState(false)
   const [semEnergia, setSemEnergia] = React.useState(false)
   const [limiteAtingido, setLimiteAtingido] = React.useState(false)
+  const [recibo, setRecibo] = React.useState<{
+    xp: number
+    acertos: number
+    erros: number
+    perfeita: boolean
+  } | null>(null)
+  const [concluida, setConcluida] = React.useState(false)
 
   const energia = energiaInfo(state)
   const limite = limiteErros(state)
@@ -94,10 +117,26 @@ export default function Licao() {
 
     const ultimo = indice + 1 >= exercicios.length
     if (ultimo) {
-      dispatch({
-        type: 'COMPLETAR_LICAO',
-        payload: { lesson, acertos, erros, tipo: modo },
-      })
+      // Registra o resultado UMA vez — o recibo congela o que foi premiado.
+      if (!concluida) {
+        const { base, perfeita } = premiar(lesson, acertos, erros, modo)
+        const impulso =
+          state.impulsoAte !== null && state.impulsoAte > Date.now()
+        const xpFinal = impulso ? base * 2 : base
+        dispatch({
+          type: 'COMPLETAR_LICAO',
+          payload: {
+            lesson,
+            acertos,
+            erros,
+            tipo: modo,
+            perfeita,
+            xpReal: xpFinal,
+          },
+        })
+        setConcluida(true)
+        setRecibo({ xp: xpFinal, acertos, erros, perfeita })
+      }
       tocarSom('conclusao')
       setFim(true)
       return
@@ -116,49 +155,52 @@ export default function Licao() {
     setIndice((i) => i + 1)
   }
 
-  const encerrar = () => navigate('/')
+  const encerrar = () => {
+    reiniciarApresentacao()
+    navigate('/')
+  }
 
-  if (fim) {
-    const perfeita = erros === 0
-    const base =
-      lesson.xp +
-      (perfeita ? XP_PER_LESSON_BONUS_PERFECT : 0) +
-      (modo === 'desafio' ? XP_LEGENDARY_BONUS : 0)
+  if (fim && recibo) {
+    const r = recibo
     const impulso = state.impulsoAte !== null && state.impulsoAte > Date.now()
-    const xpFinal = impulso ? base * 2 : base
-
     return (
       <div className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-8 px-5 py-10">
         <div className="animate-pop text-center">
           <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-brand-soft text-4xl text-brand-strong">
-            {perfeita ? '★' : '✓'}
+            {r.perfeita ? '★' : '✓'}
           </span>
           <h1 className="mt-5 text-2xl font-semibold">
-            {perfeita ? 'Lição perfeita' : 'Lição concluída'}
+            {r.perfeita ? 'Lição perfeita' : 'Lição concluída'}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {perfeita
+            {r.perfeita
               ? 'Nenhum erro. Cada explicação ficou registrada no seu histórico.'
-              : `${exercicios.length} exercícios · ${acertos} certos e ${erros} para revisar.`}
+              : `${exercicios.length} exercícios · ${r.acertos} certos e ${r.erros} para revisar.`}
           </p>
         </div>
 
         <div className="grid grid-cols-3 gap-3">
           <div className="surface p-3 text-center">
-            <Numero valor={`+${xpFinal}`} rotulo="XP" tom="brand" />
+            <Numero valor={`+${r.xp}`} rotulo="XP" tom="brand" />
           </div>
           <div className="surface p-3 text-center">
-            <Numero valor={acertos} rotulo="acertos" tom="sage" />
+            <Numero valor={r.acertos} rotulo="acertos" tom="sage" />
           </div>
           <div className="surface p-3 text-center">
-            <Numero valor={erros} rotulo="a revisar" />
+            <Numero valor={r.erros} rotulo="a revisar" />
           </div>
         </div>
 
-        {erros > 0 ? (
+        <p className="flex items-center justify-center gap-1.5 text-[12px] text-muted-foreground">
+          <Receipt className="h-3.5 w-3.5" aria-hidden="true" />
+          Premiação registrada uma única vez neste recibo.
+        </p>
+
+        {r.erros > 0 ? (
           <p className="rounded-lg border border-warning/30 bg-warning-soft p-3 text-sm leading-relaxed text-foreground/80">
-            {erros} {erros === 1 ? 'exercício entrou' : 'exercícios entraram'}{' '}
-            na fila de revisão e volta{erros === 1 ? '' : 'm'} em{' '}
+            {r.erros}{' '}
+            {r.erros === 1 ? 'exercício entrou' : 'exercícios entraram'} na fila
+            de revisão e volta{r.erros === 1 ? '' : 'm'} em{' '}
             <strong>Praticar → Erros</strong> até você acertar.
           </p>
         ) : null}
@@ -171,11 +213,14 @@ export default function Licao() {
             variante="quieto"
             larguraTotal
             onClick={() => {
+              reiniciarApresentacao()
               setIndice(0)
               setAcertos(0)
               setErros(0)
               setFim(false)
               setRetorno(null)
+              setConcluida(false)
+              setRecibo(null)
             }}
           >
             Repetir a lição
