@@ -186,7 +186,7 @@ export function SyncProvider({ children }: { children: React.ReactNode }) {
   // Entrada, troca de conta e saída.
   React.useEffect(() => {
     if (!backendConfigurado) return
-    return ouvirSessao((conta) => {
+    const parar = ouvirSessao((conta) => {
       const c = controle.current
       const trocou = (c.conta?.id ?? '') !== (conta?.id ?? '')
       c.conta = conta
@@ -232,6 +232,9 @@ export function SyncProvider({ children }: { children: React.ReactNode }) {
         }
       })()
     })
+    return () => {
+      parar()
+    }
   }, [agendar, atualizarUI, dispatch])
 
   // Espelha cada mudança do motor.

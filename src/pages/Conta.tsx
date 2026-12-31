@@ -237,7 +237,7 @@ export default function Conta() {
           </p>
         ) : null}
 
-        <Botao tipo="submit" larguraTotal tamanho="lg" disabled={ocupado}>
+        <Botao type="submit" larguraTotal tamanho="lg" disabled={ocupado}>
           {ocupado
             ? 'Aguarde…'
             : modo === 'criar'
@@ -245,6 +245,18 @@ export default function Conta() {
               : 'Entrar'}
         </Botao>
       </form>
+
+      {modo === 'entrar' ? (
+        <button
+          type="button"
+          onClick={() =>
+            navigate(`/redefinir?email=${encodeURIComponent(email)}`)
+          }
+          className="self-center rounded-md text-[12px] font-semibold text-brand-strong underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          Esqueci minha senha
+        </button>
+      ) : null}
 
       <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
         Sem conta, o app continua funcionando: só não há como recuperar o

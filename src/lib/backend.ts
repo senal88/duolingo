@@ -44,6 +44,10 @@ export interface RegistroAmizade extends BaseRecord {
   de: string
   para: string
   status: 'pendente' | 'aceita' | 'recusada'
+  expand?: {
+    de?: { id: string; name?: string }
+    para?: { id: string; name?: string }
+  }
 }
 
 export interface ListaResposta<T> {
@@ -201,6 +205,32 @@ export const entrar = async (email: string, senha: string): Promise<Conta> => {
   const nova = paraConta(dados.record)
   guardarSessao(dados.token, nova)
   return nova
+}
+
+/** Pede ao backend o e-mail com o link de redefinição de senha.
+    Responde igual para e-mail existente ou não (o backend faz o mesmo). */
+export const pedirRedefinicao = async (email: string): Promise<void> => {
+  await requisitar('/api/collections/users/request-password-reset', {
+    metodo: 'POST',
+    semAuth: true,
+    corpo: { email: email.trim() },
+  })
+}
+
+/** Define a nova senha a partir do token que veio no link do e-mail. */
+export const redefinirSenha = async (
+  token: string,
+  senha: string,
+): Promise<void> => {
+  await requisitar('/api/collections/users/confirm-password-reset', {
+    metodo: 'POST',
+    semAuth: true,
+    corpo: {
+      token,
+      password: senha,
+      passwordConfirm: senha,
+    },
+  })
 }
 
 export const criarConta = async (

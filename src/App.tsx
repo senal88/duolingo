@@ -21,12 +21,11 @@ import Perfil from './pages/Perfil'
 import Ajustes from './pages/Ajustes'
 import Conta from './pages/Conta'
 import Historia from './pages/Historia'
+import Redefinir from './pages/Redefinir'
 import NaoEncontrado from './pages/NaoEncontrado'
 
 const App = () => (
-  <BrowserRouter
-    future={{ v7_startTransition: false, v7_relativeSplatPath: false }}
-  >
+  <BrowserRouter>
     <AppProvider>
       <SyncProvider>
         <TooltipProvider>
@@ -51,6 +50,7 @@ const App = () => (
             </Route>
             <Route path="/licao/:id" element={<Licao />} />
             <Route path="/historia/:id" element={<Historia />} />
+            <Route path="/redefinir" element={<Redefinir />} />
             <Route path="*" element={<NaoEncontrado />} />
           </Routes>
         </TooltipProvider>
