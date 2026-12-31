@@ -4,6 +4,7 @@ import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import Layout from './components/Layout'
 import { AppProvider } from './stores/useAppStore'
+import { SyncProvider } from './lib/sync'
 import Trilha from './pages/Trilha'
 import Licao from './pages/Licao'
 import Praticar from './pages/Praticar'
@@ -18,6 +19,7 @@ import Liga from './pages/Liga'
 import Loja from './pages/Loja'
 import Perfil from './pages/Perfil'
 import Ajustes from './pages/Ajustes'
+import Conta from './pages/Conta'
 import Historia from './pages/Historia'
 import NaoEncontrado from './pages/NaoEncontrado'
 
@@ -26,30 +28,33 @@ const App = () => (
     future={{ v7_startTransition: false, v7_relativeSplatPath: false }}
   >
     <AppProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Trilha />} />
-            <Route path="/praticar" element={<Praticar />} />
-            <Route path="/praticar/palavras" element={<PraticarPalavras />} />
-            <Route path="/praticar/conversa" element={<PraticarConversa />} />
-            <Route path="/praticar/ouvir" element={<PraticarOuvir />} />
-            <Route path="/praticar/radio" element={<PraticarRadio />} />
-            <Route path="/praticar/chamada" element={<PraticarChamada />} />
-            <Route path="/praticar/amigo" element={<PraticarAmigo />} />
-            <Route path="/missoes" element={<Missoes />} />
-            <Route path="/liga" element={<Liga />} />
-            <Route path="/loja" element={<Loja />} />
-            <Route path="/perfil" element={<Perfil />} />
-            <Route path="/ajustes" element={<Ajustes />} />
-          </Route>
-          <Route path="/licao/:id" element={<Licao />} />
-          <Route path="/historia/:id" element={<Historia />} />
-          <Route path="*" element={<NaoEncontrado />} />
-        </Routes>
-      </TooltipProvider>
+      <SyncProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<Trilha />} />
+              <Route path="/praticar" element={<Praticar />} />
+              <Route path="/praticar/palavras" element={<PraticarPalavras />} />
+              <Route path="/praticar/conversa" element={<PraticarConversa />} />
+              <Route path="/praticar/ouvir" element={<PraticarOuvir />} />
+              <Route path="/praticar/radio" element={<PraticarRadio />} />
+              <Route path="/praticar/chamada" element={<PraticarChamada />} />
+              <Route path="/praticar/amigo" element={<PraticarAmigo />} />
+              <Route path="/missoes" element={<Missoes />} />
+              <Route path="/liga" element={<Liga />} />
+              <Route path="/loja" element={<Loja />} />
+              <Route path="/perfil" element={<Perfil />} />
+              <Route path="/ajustes" element={<Ajustes />} />
+              <Route path="/conta" element={<Conta />} />
+            </Route>
+            <Route path="/licao/:id" element={<Licao />} />
+            <Route path="/historia/:id" element={<Historia />} />
+            <Route path="*" element={<NaoEncontrado />} />
+          </Routes>
+        </TooltipProvider>
+      </SyncProvider>
     </AppProvider>
   </BrowserRouter>
 )

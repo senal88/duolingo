@@ -875,3 +875,44 @@ export const missaoAmigoInfo = (estado: AppState) => {
     fracao: Math.min(1, total / friendQuest.alvo),
   }
 }
+
+/* ---- ponte com o backend ---- */
+
+/** Lê o estado salvo neste navegador sem passar pelo React. */
+export const lerEstadoLocal = (): AppState => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return estadoInicial()
+    return {
+      ...estadoInicial(),
+      ...(JSON.parse(raw) as Partial<AppState>),
+      versao: VERSAO_ESTADO,
+    }
+  } catch {
+    return estadoInicial()
+  }
+}
+
+/** O que vai para a coluna `estado` no servidor. */
+export const estadoParaServidor = (estado: AppState): AppState => ({
+  ...estado,
+  versao: VERSAO_ESTADO,
+})
+
+/** Marca de onde veio a última cópia aplicada, para a interface avisar. */
+export const marcarOrigem = (origem: 'local' | 'servidor') => {
+  try {
+    localStorage.setItem('duolingo-smart-origem', origem)
+  } catch {
+    /* sem armazenamento: o aviso é só cosmético */
+  }
+}
+
+export const lerOrigem = (): 'local' | 'servidor' | null => {
+  try {
+    const valor = localStorage.getItem('duolingo-smart-origem')
+    return valor === 'local' || valor === 'servidor' ? valor : null
+  } catch {
+    return null
+  }
+}
