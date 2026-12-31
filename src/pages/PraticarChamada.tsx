@@ -8,6 +8,7 @@ import { falarIngles } from './PraticarOuvir'
 import { ehVozAvatarLuiz, pararFala } from '@/lib/voz'
 import { cn } from '@/lib/utils'
 import { tocarSom } from '@/lib/som'
+import { opcoesEmbaralhadas, reiniciarApresentacao } from '@/lib/apresentacao'
 
 /* Chamada de conversa: turnos curtos em inglês, resposta por escolha.
    Não grava áudio e não envia nada — a voz é a do próprio navegador. */
@@ -139,6 +140,21 @@ export default function PraticarChamada() {
 
   const atual = roteiro[turno]
 
+  /* P0A-A — apresentação embaralhada: a ordem das opções na tela é uma
+     permutação estável por tentativa (chave = turno + "fila" de repetição);
+     a correção segue pelo índice canônico (respostas guarda o índice) e a
+     nota real vem de atual.opcoes[i].nota. */
+  const opcoesApresentadas = React.useMemo(() => {
+    if (!atual) return []
+    const itens = atual.opcoes.map((op, i) => ({
+      id: String(i),
+      label: op.texto,
+      op,
+      i,
+    }))
+    return opcoesEmbaralhadas(`chamada#${turno}#${fila}`, itens)
+  }, [atual, turno, fila])
+
   React.useEffect(() => {
     if (fim || !atual || mudo) {
       pararFala()
@@ -156,10 +172,11 @@ export default function PraticarChamada() {
   }, [turno, fim, mudo, atual, fila])
 
   if (fim) {
-    const otimas = respostas.filter(
-      (r) => roteiro[r]?.opcoes[0] && r === 0,
-    ).length
-    const xp = 30
+    /* Nota real: conta pelo `nota` da opção ESCOLHIDA no turno (não `r === 0`) —
+       funciona igual com as opções embaralhadas. */
+    const notas = respostas.map((r, i) => roteiro[i]?.opcoes[r].nota)
+    const otimas = notas.filter((n) => n === 'otimo').length
+    const xp = otimas === roteiro.length ? 30 : Math.round(otimas * 7.5)
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-5 py-14">
         <span className="animate-pop grid h-20 w-20 place-items-center rounded-full bg-brand-soft text-2xl text-brand-strong">
@@ -176,6 +193,7 @@ export default function PraticarChamada() {
         <ul className="w-full flex flex-col gap-2">
           {roteiro.map((f, i) => {
             const op = f.opcoes[respostas[i] ?? 0]
+            if (!op) return null
             return (
               <li
                 key={i}
@@ -233,6 +251,7 @@ export default function PraticarChamada() {
               setTurno(0)
               setRespostas([])
               setFim(false)
+              reiniciarApresentacao('chamada-lily')
             }}
           >
             Chamar de novo
@@ -329,9 +348,9 @@ export default function PraticarChamada() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Sua resposta
         </p>
-        {atual.opcoes.map((op, i) => (
+        {opcoesApresentadas.map(({ op, i }) => (
           <button
-            key={i}
+            key={op.texto}
             onClick={() => responder(i)}
             className="rounded-lg border-2 border-border bg-card p-3 text-left transition-colors hover:border-brand hover:bg-brand-soft/40"
           >

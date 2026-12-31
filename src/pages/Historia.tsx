@@ -7,6 +7,7 @@ import useAppStore from '@/stores/useAppStore'
 import { stories } from '@/data/curriculum'
 import { cn } from '@/lib/utils'
 import { tocarSom } from '@/lib/som'
+import { opcoesEmbaralhadas, reiniciarApresentacao } from '@/lib/apresentacao'
 
 export default function Historia() {
   const { id } = useParams<{ id: string }>()
@@ -16,7 +17,25 @@ export default function Historia() {
   const [fase, setFase] = React.useState<'leitura' | 'pergunta' | 'fim'>(
     'leitura',
   )
-  const [escolha, setEscolha] = React.useState<number | null>(null)
+  const [escolha, setEscolha] = React.useState<string | null>(null)
+
+  /* P0A-A — apresentação embaralhada: a ordem na tela é uma permutação
+    estável por tentativa (chave = id da história); a correção segue por
+    ID/label, nunca por índice. */
+  const opcoesPergunta = React.useMemo(() => {
+    if (!historia) return []
+    return opcoesEmbaralhadas(
+      `historia-${historia.id}`,
+      historia.pergunta.options.map((texto) => ({ id: texto, label: texto })),
+    )
+  }, [historia])
+
+  /* Trocar de item zera a seleção e a permutação da tentativa. */
+  React.useEffect(() => {
+    setEscolha(null)
+    setFase('leitura')
+    reiniciarApresentacao(`historia-${id ?? ''}`)
+  }, [id])
 
   if (!historia) {
     return (
@@ -27,7 +46,9 @@ export default function Historia() {
     )
   }
 
-  const acertou = escolha === historia.pergunta.correct
+  // Correção por ID/label: o ID da opção é o próprio texto da alternativa.
+  const idCerta = historia.pergunta.options[historia.pergunta.correct]
+  const acertou = escolha !== null && escolha === idCerta
 
   const concluir = () => {
     dispatch({ type: 'CONCLUIR_HISTORIA', payload: { id: historia.id } })
@@ -70,7 +91,11 @@ export default function Historia() {
             <Botao
               larguraTotal
               tamanho="lg"
-              onClick={() => setFase('pergunta')}
+              onClick={() => {
+                setEscolha(null)
+                reiniciarApresentacao(`historia-${historia.id}`)
+                setFase('pergunta')
+              }}
             >
               Ir para a pergunta
             </Botao>
@@ -85,17 +110,17 @@ export default function Historia() {
             {historia.pergunta.prompt}
           </h2>
           <div className="flex flex-col gap-2.5" role="radiogroup">
-            {historia.pergunta.options.map((op, i) => {
-              const marcada = escolha === i
-              const certa = i === historia.pergunta.correct
+            {opcoesPergunta.map((op) => {
+              const marcada = escolha === op.id
+              const certa = op.id === idCerta
               const mostrar = escolha !== null
               return (
                 <button
-                  key={op}
+                  key={op.id}
                   role="radio"
                   aria-checked={marcada}
                   disabled={escolha !== null}
-                  onClick={() => setEscolha(i)}
+                  onClick={() => setEscolha(op.id)}
                   className={cn(
                     'flex items-center gap-3 rounded-lg border-2 p-3.5 text-left text-[14px] transition-colors',
                     mostrar && certa
@@ -114,7 +139,7 @@ export default function Historia() {
                   ) : (
                     <span className="h-4 w-4 shrink-0 rounded-full border border-input" />
                   )}
-                  {op}
+                  {op.label}
                 </button>
               )
             })}

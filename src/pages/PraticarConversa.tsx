@@ -7,6 +7,7 @@ import useAppStore from '@/stores/useAppStore'
 import { roleplays } from '@/data/curriculum'
 import { cn } from '@/lib/utils'
 import { tocarSom } from '@/lib/som'
+import { opcoesEmbaralhadas, reiniciarApresentacao } from '@/lib/apresentacao'
 
 const corNota = {
   otimo: 'border-success bg-success-soft',
@@ -21,6 +22,30 @@ export default function PraticarConversa() {
   const [turno, setTurno] = React.useState(0)
   const [escolhas, setEscolhas] = React.useState<number[]>([])
   const roteiro = roleplays.find((r) => r.id === id)
+
+  /* P0A-A — apresentação embaralhada: a ordem das opções na tela é uma
+     permutação estável por tentativa (chave = roleplay + turno); a correção
+     continua pelo ÍNDICE canônico armazenado em escolhas, e o texto exibido
+     é o da opção canônica — preserva flexões e pontuação. */
+  const opcoesApresentadas = React.useMemo(() => {
+    const t = roteiro?.turnos[turno]
+    if (!t) return []
+    const itens = t.opcoes.map((op, i) => ({
+      id: String(i),
+      label: op.texto,
+      op,
+      i,
+    }))
+    return opcoesEmbaralhadas(`${roteiro?.id ?? ''}#${turno}`, itens)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [roteiro, turno])
+
+  /* Trocar de item zera a seleção e a permutação da tentativa. */
+  React.useEffect(() => {
+    setEscolhas([])
+    setTurno(0)
+    reiniciarApresentacao(`rp-${id ?? ''}`)
+  }, [id])
 
   if (!roteiro) {
     return (
@@ -199,9 +224,9 @@ export default function PraticarConversa() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Sua resposta
         </p>
-        {atual.opcoes.map((op, i) => (
+        {opcoesApresentadas.map(({ op, i }) => (
           <button
-            key={i}
+            key={op.texto}
             onClick={() => {
               const novo = [...escolhas]
               novo[turno] = i
