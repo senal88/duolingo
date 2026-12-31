@@ -1,60 +1,169 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+@import './styles/tess_theme.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+  * {
+    @apply border-border;
+  }
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 142 69% 58%; /* Using Duo Green as primary base if needed */
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 40% 98%;
-    --secondary-foreground: 222.2 84% 4.9%;
-
-    --muted: 210 40% 98%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 98%;
-    --accent-foreground: 222.2 84% 4.9%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 142 69% 58%;
-
-    --radius: 1rem;
-
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 222.2 84% 4.9%;
-    --sidebar-primary: 222.2 84% 4.9%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 40% 98%;
-    --sidebar-accent-foreground: 222.2 84% 4.9%;
-    --sidebar-border: 214.3 31.8% 91.4%;
-    --sidebar-ring: 222.2 84% 4.9%;
+  html {
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply font-sans text-duo-text bg-white;
-    font-family: 'Nunito', system-ui, sans-serif;
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01' on;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  ::selection {
+    background: hsl(var(--brand) / 0.35);
+    color: hsl(var(--foreground));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 }
 
 @layer components {
+  /* Botão tátil: mantém o "peso" do jogo sem o verde Duolingo.
+     A sombra é a própria cor de marca em repouso; no toque ela some e o botão afunda. */
   .btn-3d {
-    @apply transition-transform active:translate-y-[2px] active:border-b-0 border-b-4 rounded-2xl font-bold uppercase tracking-wide;
+    @apply inline-flex select-none items-center justify-center rounded-lg border-b-[3px] font-semibold transition-[transform,border,background-color] duration-100;
+    border-bottom-color: hsl(var(--primary) / 0.45);
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .btn-3d:hover {
+    background: hsl(var(--primary) / 0.9);
+  }
+
+  .btn-3d:active:not(:disabled) {
+    @apply translate-y-[2px] border-b-0;
+  }
+
+  .btn-3d:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .btn-3d-gold {
+    background: hsl(var(--brand));
+    color: hsl(var(--brand-foreground));
+    border-bottom-color: hsl(var(--brand-strong));
+  }
+
+  .btn-3d-gold:hover {
+    background: hsl(var(--brand) / 0.92);
+  }
+
+  .btn-3d-quiet {
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--border));
+    border-bottom-width: 3px;
+    border-bottom-color: hsl(var(--border));
+  }
+
+  .btn-3d-quiet:hover {
+    background: hsl(var(--muted));
+  }
+
+  .surface {
+    @apply rounded-lg border bg-card;
+    border-color: hsl(var(--border));
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em];
+    color: hsl(var(--muted-foreground));
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Animações curtas: entrada de cartão e pulso de conquista. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.24s ease-out both;
+}
+
+.animate-pop {
+  animation: pop 0.22s ease-out both;
+}
+
+.animate-shake {
+  animation: shake 0.32s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-pop,
+  .animate-shake {
+    animation: none;
   }
 }
 
