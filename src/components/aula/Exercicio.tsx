@@ -4,7 +4,7 @@ import { Etiqueta } from '@/components/ui/Primitivos'
 import type { Exercise } from '@/data/curriculum'
 import { Volume2, Check, X, ArrowRight } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
-import { falarComVoz } from '@/lib/voz'
+import { falarComVoz, pararFala } from '@/lib/voz'
 import useAppStore from '@/stores/useAppStore'
 
 export type Resultado = { correto: boolean; resposta: string }
@@ -418,6 +418,10 @@ export function Exercicio({
   travado: boolean
   onResponder: (correto: boolean, resposta: string) => void
 }) {
+  React.useEffect(() => {
+    return () => pararFala()
+  }, [ex.id])
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center gap-2">

@@ -5,6 +5,7 @@ import { Botao } from '@/components/ui/Botao'
 import { Cartao, Etiqueta } from '@/components/ui/Primitivos'
 import useAppStore from '@/stores/useAppStore'
 import { falarIngles } from './PraticarOuvir'
+import { ehVozAvatarLuiz, pararFala } from '@/lib/voz'
 import { cn } from '@/lib/utils'
 import { tocarSom } from '@/lib/som'
 
@@ -128,7 +129,7 @@ const roteiro: Fala[] = [
 
 export default function PraticarChamada() {
   const navigate = useNavigate()
-  const { dispatch } = useAppStore()
+  const { state, dispatch } = useAppStore()
   const [turno, setTurno] = React.useState(0)
   const [fila, setFila] = React.useState(0)
   const [fim, setFim] = React.useState(false)
@@ -139,13 +140,19 @@ export default function PraticarChamada() {
   const atual = roteiro[turno]
 
   React.useEffect(() => {
-    if (fim || !atual || mudo) return
+    if (fim || !atual || mudo) {
+      pararFala()
+      return
+    }
     setEscutando(false)
     const t = setTimeout(() => {
       falarIngles(atual.lily, 0.95)
       setEscutando(true)
     }, 400)
-    return () => clearTimeout(t)
+    return () => {
+      clearTimeout(t)
+      pararFala()
+    }
   }, [turno, fim, mudo, atual, fila])
 
   if (fim) {
@@ -335,8 +342,9 @@ export default function PraticarChamada() {
       </div>
 
       <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
-        A Lily fala pelo sintetizador do navegador. Nenhum áudio seu é gravado
-        ou enviado.
+        {ehVozAvatarLuiz(state.vozUri)
+          ? 'Falando com a voz configurada em Ajustes (Luiz Sena · Avatar Lab). Nenhum áudio seu é gravado ou enviado.'
+          : 'A Lily fala pelo sintetizador do navegador. Nenhum áudio seu é gravado ou enviado.'}
       </p>
     </div>
   )

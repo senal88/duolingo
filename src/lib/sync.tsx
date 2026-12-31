@@ -79,6 +79,7 @@ const assinatura = (estado: AppState): string =>
     estado.missaoAmigo.resgatada ? 1 : 0,
     estado.pontosMes,
     estado.perfil.nome,
+    estado.vozUri ?? '',
   ].join('|')
 
 /** A cópia do servidor só vence se tiver mais progresso que a local. */

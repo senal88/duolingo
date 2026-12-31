@@ -20,7 +20,7 @@ import {
   type QuestKind,
 } from '@/data/mechanics'
 import { units, wordPacks, type Exercise, type Lesson } from '@/data/curriculum'
-import { definirVozPreferida } from '@/lib/voz'
+import { VOZ_LUIZ_AVATAR_LAB_URI, definirVozPreferida } from '@/lib/voz'
 import { CONQUISTAS, conquistadasDe } from '@/data/conquistas'
 import { addDays, dayKey, daysBetween, monthKey, weekStart } from '@/lib/dates'
 
@@ -236,7 +236,7 @@ const estadoInicial = (): AppState => {
       { id: 'f-3', nome: 'Beatriz L.', inicial: 'B', ofensiva: 8, dias: 3 },
     ],
     horasDeEstudo: 0,
-    vozUri: null,
+    vozUri: VOZ_LUIZ_AVATAR_LAB_URI,
     trilhasCustom: [],
     conquistadas: [],
     praticasComAmigo: 0,
