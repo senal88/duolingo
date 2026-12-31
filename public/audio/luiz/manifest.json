@@ -1,0 +1,786 @@
+{
+  "voiceId": "avatar-lab:luiz-sena",
+  "voiceName": "Luiz Sena · Avatar Lab",
+  "mode": "xvec",
+  "engine": "Qwen3-TTS-12Hz-0.6B-Base (MLX Audio 0.4.7, local Apple M4)",
+  "sourceAsset": {
+    "projectId": "7a9deaa6dd5548b585daa2da36f7a727",
+    "stored": "15a2e163d450443dba2e54a4dcab4959.mp4",
+    "sha256": "2de7e18d6b35c535d592f5c78270dadd34d2ee9d612abdbdec84dc70696a3a2f",
+    "referenceWindowSec": [
+      36.2,
+      45.8
+    ]
+  },
+  "originalSample": "/audio/luiz/amostra-original-ptbr.mp3",
+  "clips": {
+    "hello! this is your voice.": {
+      "file": "/audio/luiz/hello-this-is-your-voice-57df863d5d.mp3",
+      "text": "Hello! This is your voice.",
+      "duration": 1.77,
+      "bytes": 11180
+    },
+    "hi, my name is ana and i am from brazil.": {
+      "file": "/audio/luiz/hi-my-name-is-ana-and-i-am-f-e930686474.mp3",
+      "text": "Hi, my name is Ana and I am from Brazil.",
+      "duration": 2.95,
+      "bytes": 18236
+    },
+    "my sister is eighteen years old.": {
+      "file": "/audio/luiz/my-sister-is-eighteen-years-2021f5410e.mp3",
+      "text": "My sister is eighteen years old.",
+      "duration": 1.85,
+      "bytes": 11612
+    },
+    "would you like anything else?": {
+      "file": "/audio/luiz/would-you-like-anything-else-d830f1a9df.mp3",
+      "text": "Would you like anything else?",
+      "duration": 1.29,
+      "bytes": 8300
+    },
+    "could i have the bill, please?": {
+      "file": "/audio/luiz/could-i-have-the-bill-please-13c489c414.mp3",
+      "text": "Could I have the bill, please?",
+      "duration": 1.35,
+      "bytes": 8732
+    },
+    "your flight has been delayed by two hours.": {
+      "file": "/audio/luiz/your-flight-has-been-delayed-929ff95aa2.mp3",
+      "text": "Your flight has been delayed by two hours.",
+      "duration": 2.47,
+      "bytes": 15356
+    },
+    "that's a fair point. could we look at the numbers first?": {
+      "file": "/audio/luiz/that-s-a-fair-point-could-we-51a9ab5576.mp3",
+      "text": "That's a fair point. Could we look at the numbers first?",
+      "duration": 2.63,
+      "bytes": 16364
+    },
+    "thanks for sending this over. i will review it and get back to you tomorrow.": {
+      "file": "/audio/luiz/thanks-for-sending-this-over-05c2191295.mp3",
+      "text": "Thanks for sending this over. I will review it and get back to you tomorrow.",
+      "duration": 3.92,
+      "bytes": 24140
+    },
+    "my name is ana and i am from brazil.": {
+      "file": "/audio/luiz/my-name-is-ana-and-i-am-from-c47ccff356.mp3",
+      "text": "My name is Ana and I am from Brazil.",
+      "duration": 2.65,
+      "bytes": 16508
+    },
+    "she works every day and drinks coffee in the morning.": {
+      "file": "/audio/luiz/she-works-every-day-and-drin-f36c1e822f.mp3",
+      "text": "She works every day and drinks coffee in the morning.",
+      "duration": 2.48,
+      "bytes": 15500
+    },
+    "how much is this? can i pay by card?": {
+      "file": "/audio/luiz/how-much-is-this-can-i-pay-b-7db461d64d.mp3",
+      "text": "How much is this? Can I pay by card?",
+      "duration": 3.17,
+      "bytes": 19676
+    },
+    "i would like a coffee, please.": {
+      "file": "/audio/luiz/i-would-like-a-coffee-please-6af9e24076.mp3",
+      "text": "I would like a coffee, please.",
+      "duration": 1.42,
+      "bytes": 9164
+    },
+    "where is the station, and how far is it?": {
+      "file": "/audio/luiz/where-is-the-station-and-how-b5ebd7d552.mp3",
+      "text": "Where is the station, and how far is it?",
+      "duration": 2.73,
+      "bytes": 16940
+    },
+    "my flight has been delayed by two hours.": {
+      "file": "/audio/luiz/my-flight-has-been-delayed-b-45641452b9.mp3",
+      "text": "My flight has been delayed by two hours.",
+      "duration": 2.4,
+      "bytes": 15068
+    },
+    "could i have a quieter room, if possible?": {
+      "file": "/audio/luiz/could-i-have-a-quieter-room-68abc68298.mp3",
+      "text": "Could I have a quieter room, if possible?",
+      "duration": 2.36,
+      "bytes": 14780
+    },
+    "can everyone see my screen before we begin?": {
+      "file": "/audio/luiz/can-everyone-see-my-screen-b-a9ee5c8f93.mp3",
+      "text": "Can everyone see my screen before we begin?",
+      "duration": 2.62,
+      "bytes": 16364
+    },
+    "i see your point, but i would suggest another approach.": {
+      "file": "/audio/luiz/i-see-your-point-but-i-would-5003f8e0ac.mp3",
+      "text": "I see your point, but I would suggest another approach.",
+      "duration": 3.34,
+      "bytes": 20684
+    },
+    "i will send the summary by friday.": {
+      "file": "/audio/luiz/i-will-send-the-summary-by-f-3d8d41caed.mp3",
+      "text": "I will send the summary by Friday.",
+      "duration": 2.09,
+      "bytes": 13052
+    },
+    "nice to meet you. where are you from?": {
+      "file": "/audio/luiz/nice-to-meet-you-where-are-y-bda56afcfd.mp3",
+      "text": "Nice to meet you. Where are you from?",
+      "duration": 2.74,
+      "bytes": 17084
+    },
+    "i am twenty-five years old.": {
+      "file": "/audio/luiz/i-am-twenty-five-years-old-03b7428a46.mp3",
+      "text": "I am twenty-five years old.",
+      "duration": 1.53,
+      "bytes": 9740
+    },
+    "do you like coffee? what time do you start work?": {
+      "file": "/audio/luiz/do-you-like-coffee-what-time-a99eb10aff.mp3",
+      "text": "Do you like coffee? What time do you start work?",
+      "duration": 2.71,
+      "bytes": 16796
+    },
+    "where is the station? go straight and turn left.": {
+      "file": "/audio/luiz/where-is-the-station-go-stra-056c7233f2.mp3",
+      "text": "Where is the station? Go straight and turn left.",
+      "duration": 2.94,
+      "bytes": 18236
+    },
+    "i have a reservation for two nights.": {
+      "file": "/audio/luiz/i-have-a-reservation-for-two-606ab15938.mp3",
+      "text": "I have a reservation for two nights.",
+      "duration": 2.14,
+      "bytes": 13484
+    },
+    "please let me know if you have any questions.": {
+      "file": "/audio/luiz/please-let-me-know-if-you-ha-60968f3e97.mp3",
+      "text": "Please let me know if you have any questions.",
+      "duration": 2.35,
+      "bytes": 14636
+    },
+    "hi! i'm lily. how are you today?": {
+      "file": "/audio/luiz/hi-i-m-lily-how-are-you-toda-76794bb78e.mp3",
+      "text": "Hi! I'm Lily. How are you today?",
+      "duration": 2.39,
+      "bytes": 14924
+    },
+    "what are you doing this weekend?": {
+      "file": "/audio/luiz/what-are-you-doing-this-week-6cdc73818e.mp3",
+      "text": "What are you doing this weekend?",
+      "duration": 1.59,
+      "bytes": 10172
+    },
+    "do you like living in brazil?": {
+      "file": "/audio/luiz/do-you-like-living-in-brazil-e47d1f4548.mp3",
+      "text": "Do you like living in Brazil?",
+      "duration": 1.57,
+      "bytes": 10028
+    },
+    "one last one - why are you learning english?": {
+      "file": "/audio/luiz/one-last-one-why-are-you-lea-3e8fe5c4fb.mp3",
+      "text": "One last one — why are you learning English?",
+      "duration": 2.5,
+      "bytes": 15644
+    },
+    "i want to talk about it.": {
+      "file": "/audio/luiz/i-want-to-talk-about-it-cdcbed7765.mp3",
+      "text": "I want to talk about it.",
+      "duration": 1.27,
+      "bytes": 8156
+    },
+    "tell me more about it.": {
+      "file": "/audio/luiz/tell-me-more-about-it-3b1a797d27.mp3",
+      "text": "Tell me more about it.",
+      "duration": 1.16,
+      "bytes": 7580
+    },
+    "that sounds great to me.": {
+      "file": "/audio/luiz/that-sounds-great-to-me-f08bda7c06.mp3",
+      "text": "That sounds great to me.",
+      "duration": 1.31,
+      "bytes": 8444
+    },
+    "what do you think about it?": {
+      "file": "/audio/luiz/what-do-you-think-about-it-37cec2f05c.mp3",
+      "text": "What do you think about it?",
+      "duration": 1.04,
+      "bytes": 6860
+    },
+    "i have a meeting at two.": {
+      "file": "/audio/luiz/i-have-a-meeting-at-two-d49c2f62de.mp3",
+      "text": "I have a meeting at two.",
+      "duration": 1.21,
+      "bytes": 7868
+    },
+    "the deadline is on friday.": {
+      "file": "/audio/luiz/the-deadline-is-on-friday-91f1c4a4b0.mp3",
+      "text": "The deadline is on Friday.",
+      "duration": 1.4,
+      "bytes": 9020
+    },
+    "can we reschedule the call?": {
+      "file": "/audio/luiz/can-we-reschedule-the-call-740af0efe8.mp3",
+      "text": "Can we reschedule the call?",
+      "duration": 1.57,
+      "bytes": 10028
+    },
+    "i sent you the report by email.": {
+      "file": "/audio/luiz/i-sent-you-the-report-by-ema-cb3f646bae.mp3",
+      "text": "I sent you the report by email.",
+      "duration": 1.79,
+      "bytes": 11324
+    },
+    "where is the boarding gate?": {
+      "file": "/audio/luiz/where-is-the-boarding-gate-a9507c0ad5.mp3",
+      "text": "Where is the boarding gate?",
+      "duration": 1.33,
+      "bytes": 8588
+    },
+    "my flight was delayed.": {
+      "file": "/audio/luiz/my-flight-was-delayed-629d64f52b.mp3",
+      "text": "My flight was delayed.",
+      "duration": 1.29,
+      "bytes": 8300
+    },
+    "how do i get to the hotel?": {
+      "file": "/audio/luiz/how-do-i-get-to-the-hotel-1321797536.mp3",
+      "text": "How do I get to the hotel?",
+      "duration": 1.61,
+      "bytes": 10316
+    },
+    "my sister lives near my mother.": {
+      "file": "/audio/luiz/my-sister-lives-near-my-moth-0701792122.mp3",
+      "text": "My sister lives near my mother.",
+      "duration": 1.87,
+      "bytes": 11900
+    },
+    "we have dinner together on sundays.": {
+      "file": "/audio/luiz/we-have-dinner-together-on-s-1fe7545b64.mp3",
+      "text": "We have dinner together on Sundays.",
+      "duration": 2.0,
+      "bytes": 12620
+    },
+    "my son is six years old.": {
+      "file": "/audio/luiz/my-son-is-six-years-old-9e25d7bb25.mp3",
+      "text": "My son is six years old.",
+      "duration": 1.63,
+      "bytes": 10460
+    },
+    "i call my grandmother every week.": {
+      "file": "/audio/luiz/i-call-my-grandmother-every-4dca638b16.mp3",
+      "text": "I call my grandmother every week.",
+      "duration": 1.92,
+      "bytes": 12188
+    },
+    "can everyone see my screen?": {
+      "file": "/audio/luiz/can-everyone-see-my-screen-466eae29e9.mp3",
+      "text": "Can everyone see my screen?",
+      "duration": 1.66,
+      "bytes": 10604
+    },
+    "i forgot my password again.": {
+      "file": "/audio/luiz/i-forgot-my-password-again-5b23036cac.mp3",
+      "text": "I forgot my password again.",
+      "duration": 1.51,
+      "bytes": 9596
+    },
+    "the update is downloading.": {
+      "file": "/audio/luiz/the-update-is-downloading-978221f16d.mp3",
+      "text": "The update is downloading.",
+      "duration": 1.65,
+      "bytes": 10460
+    },
+    "please send me the link.": {
+      "file": "/audio/luiz/please-send-me-the-link-9ce53daa95.mp3",
+      "text": "Please send me the link.",
+      "duration": 1.61,
+      "bytes": 10316
+    },
+    "i am here for the job interview.": {
+      "file": "/audio/luiz/i-am-here-for-the-job-interv-a7a466220f.mp3",
+      "text": "I am here for the job interview.",
+      "duration": 1.63,
+      "bytes": 10316
+    },
+    "my main strength is problem solving.": {
+      "file": "/audio/luiz/my-main-strength-is-problem-84d906763e.mp3",
+      "text": "My main strength is problem solving.",
+      "duration": 2.1,
+      "bytes": 13196
+    },
+    "i have five years of experience.": {
+      "file": "/audio/luiz/i-have-five-years-of-experie-9117c9606e.mp3",
+      "text": "I have five years of experience.",
+      "duration": 1.99,
+      "bytes": 12476
+    },
+    "when do you need an answer?": {
+      "file": "/audio/luiz/when-do-you-need-an-answer-e382beefc4.mp3",
+      "text": "When do you need an answer?",
+      "duration": 1.34,
+      "bytes": 8588
+    },
+    "could i see the menu, please?": {
+      "file": "/audio/luiz/could-i-see-the-menu-please-6fb94b08a0.mp3",
+      "text": "Could I see the menu, please?",
+      "duration": 1.67,
+      "bytes": 10604
+    },
+    "i would like the grilled chicken.": {
+      "file": "/audio/luiz/i-would-like-the-grilled-chi-751713bc07.mp3",
+      "text": "I would like the grilled chicken.",
+      "duration": 1.96,
+      "bytes": 12332
+    },
+    "the check, please.": {
+      "file": "/audio/luiz/the-check-please-bdaab3fd44.mp3",
+      "text": "The check, please.",
+      "duration": 1.14,
+      "bytes": 7436
+    },
+    "this dish is not spicy, right?": {
+      "file": "/audio/luiz/this-dish-is-not-spicy-right-616bc081b5.mp3",
+      "text": "This dish is not spicy, right?",
+      "duration": 1.8,
+      "bytes": 11324
+    },
+    "did you watch the game yesterday?": {
+      "file": "/audio/luiz/did-you-watch-the-game-yeste-981f78da23.mp3",
+      "text": "Did you watch the game yesterday?",
+      "duration": 1.9,
+      "bytes": 12044
+    },
+    "our team won by two goals.": {
+      "file": "/audio/luiz/our-team-won-by-two-goals-3bcb0700d6.mp3",
+      "text": "Our team won by two goals.",
+      "duration": 1.87,
+      "bytes": 11756
+    },
+    "i go to the gym three times a week.": {
+      "file": "/audio/luiz/i-go-to-the-gym-three-times-10d8257a92.mp3",
+      "text": "I go to the gym three times a week.",
+      "duration": 1.91,
+      "bytes": 12044
+    },
+    "training starts at seven.": {
+      "file": "/audio/luiz/training-starts-at-seven-973a5b67fa.mp3",
+      "text": "Training starts at seven.",
+      "duration": 1.96,
+      "bytes": 12332
+    },
+    "meeting": {
+      "file": "/audio/luiz/meeting-0fd9243621.mp3",
+      "text": "meeting",
+      "duration": 0.53,
+      "bytes": 3692
+    },
+    "deadline": {
+      "file": "/audio/luiz/deadline-dfc8aeb398.mp3",
+      "text": "deadline",
+      "duration": 0.52,
+      "bytes": 3692
+    },
+    "schedule": {
+      "file": "/audio/luiz/schedule-5f72005e81.mp3",
+      "text": "schedule",
+      "duration": 0.47,
+      "bytes": 3404
+    },
+    "coworker": {
+      "file": "/audio/luiz/coworker-06c2de313d.mp3",
+      "text": "coworker",
+      "duration": 0.53,
+      "bytes": 3836
+    },
+    "report": {
+      "file": "/audio/luiz/report-845e918313.mp3",
+      "text": "report",
+      "duration": 0.56,
+      "bytes": 3980
+    },
+    "manager": {
+      "file": "/audio/luiz/manager-6ee4a469cd.mp3",
+      "text": "manager",
+      "duration": 0.63,
+      "bytes": 4412
+    },
+    "email": {
+      "file": "/audio/luiz/email-82244417f9.mp3",
+      "text": "email",
+      "duration": 0.53,
+      "bytes": 3836
+    },
+    "project": {
+      "file": "/audio/luiz/project-244210e484.mp3",
+      "text": "project",
+      "duration": 1.04,
+      "bytes": 6860
+    },
+    "task": {
+      "file": "/audio/luiz/task-0ebb429fa8.mp3",
+      "text": "task",
+      "duration": 0.34,
+      "bytes": 2684
+    },
+    "flight": {
+      "file": "/audio/luiz/flight-03b6b3e916.mp3",
+      "text": "flight",
+      "duration": 0.46,
+      "bytes": 3404
+    },
+    "luggage": {
+      "file": "/audio/luiz/luggage-f59e7a4ed3.mp3",
+      "text": "luggage",
+      "duration": 1.0,
+      "bytes": 6572
+    },
+    "passport": {
+      "file": "/audio/luiz/passport-cbc471ca60.mp3",
+      "text": "passport",
+      "duration": 1.03,
+      "bytes": 6716
+    },
+    "booking": {
+      "file": "/audio/luiz/booking-001d057c49.mp3",
+      "text": "booking",
+      "duration": 0.67,
+      "bytes": 4556
+    },
+    "gate": {
+      "file": "/audio/luiz/gate-c974e17b8e.mp3",
+      "text": "gate",
+      "duration": 0.5,
+      "bytes": 3548
+    },
+    "customs": {
+      "file": "/audio/luiz/customs-45e285133b.mp3",
+      "text": "customs",
+      "duration": 0.64,
+      "bytes": 4412
+    },
+    "map": {
+      "file": "/audio/luiz/map-60be986175.mp3",
+      "text": "map",
+      "duration": 0.5,
+      "bytes": 3548
+    },
+    "ticket": {
+      "file": "/audio/luiz/ticket-1406942915.mp3",
+      "text": "ticket",
+      "duration": 0.92,
+      "bytes": 6140
+    },
+    "hotel": {
+      "file": "/audio/luiz/hotel-8d53a3e367.mp3",
+      "text": "hotel",
+      "duration": 0.45,
+      "bytes": 3260
+    },
+    "beach": {
+      "file": "/audio/luiz/beach-ab36e84344.mp3",
+      "text": "beach",
+      "duration": 0.52,
+      "bytes": 3692
+    },
+    "mother": {
+      "file": "/audio/luiz/mother-cf0622ef2a.mp3",
+      "text": "mother",
+      "duration": 0.57,
+      "bytes": 3980
+    },
+    "father": {
+      "file": "/audio/luiz/father-88a1881f00.mp3",
+      "text": "father",
+      "duration": 0.53,
+      "bytes": 3692
+    },
+    "sister": {
+      "file": "/audio/luiz/sister-1980d3927f.mp3",
+      "text": "sister",
+      "duration": 0.82,
+      "bytes": 5564
+    },
+    "brother": {
+      "file": "/audio/luiz/brother-0b4bd77cec.mp3",
+      "text": "brother",
+      "duration": 0.63,
+      "bytes": 4412
+    },
+    "daughter": {
+      "file": "/audio/luiz/daughter-4ed28f82ca.mp3",
+      "text": "daughter",
+      "duration": 0.43,
+      "bytes": 3116
+    },
+    "son": {
+      "file": "/audio/luiz/son-98aa667548.mp3",
+      "text": "son",
+      "duration": 0.79,
+      "bytes": 5276
+    },
+    "grandmother": {
+      "file": "/audio/luiz/grandmother-c04d87aa70.mp3",
+      "text": "grandmother",
+      "duration": 0.87,
+      "bytes": 5852
+    },
+    "cousin": {
+      "file": "/audio/luiz/cousin-42e20cbe94.mp3",
+      "text": "cousin",
+      "duration": 0.7,
+      "bytes": 4844
+    },
+    "uncle": {
+      "file": "/audio/luiz/uncle-3107ea0301.mp3",
+      "text": "uncle",
+      "duration": 0.47,
+      "bytes": 3404
+    },
+    "wife": {
+      "file": "/audio/luiz/wife-9d52a3c8e4.mp3",
+      "text": "wife",
+      "duration": 0.5,
+      "bytes": 3548
+    },
+    "screen": {
+      "file": "/audio/luiz/screen-4cd6c29148.mp3",
+      "text": "screen",
+      "duration": 0.53,
+      "bytes": 3836
+    },
+    "password": {
+      "file": "/audio/luiz/password-5e884898da.mp3",
+      "text": "password",
+      "duration": 0.83,
+      "bytes": 5564
+    },
+    "download": {
+      "file": "/audio/luiz/download-68ff63fb82.mp3",
+      "text": "download",
+      "duration": 1.06,
+      "bytes": 7004
+    },
+    "update": {
+      "file": "/audio/luiz/update-2937013f21.mp3",
+      "text": "update",
+      "duration": 1.03,
+      "bytes": 6716
+    },
+    "device": {
+      "file": "/audio/luiz/device-263a4dbe41.mp3",
+      "text": "device",
+      "duration": 0.66,
+      "bytes": 4556
+    },
+    "battery": {
+      "file": "/audio/luiz/battery-f3d1701e1d.mp3",
+      "text": "battery",
+      "duration": 0.56,
+      "bytes": 3980
+    },
+    "file": {
+      "file": "/audio/luiz/file-3b9c358f36.mp3",
+      "text": "file",
+      "duration": 0.48,
+      "bytes": 3548
+    },
+    "backup": {
+      "file": "/audio/luiz/backup-54d00d8677.mp3",
+      "text": "backup",
+      "duration": 0.94,
+      "bytes": 6284
+    },
+    "settings": {
+      "file": "/audio/luiz/settings-cde0fb0dec.mp3",
+      "text": "settings",
+      "duration": 0.77,
+      "bytes": 5276
+    },
+    "link": {
+      "file": "/audio/luiz/link-b1b1bdb480.mp3",
+      "text": "link",
+      "duration": 1.21,
+      "bytes": 7868
+    },
+    "resume": {
+      "file": "/audio/luiz/resume-a83a31320d.mp3",
+      "text": "resume",
+      "duration": 0.76,
+      "bytes": 5132
+    },
+    "experience": {
+      "file": "/audio/luiz/experience-53e5e7c5a8.mp3",
+      "text": "experience",
+      "duration": 0.9,
+      "bytes": 5996
+    },
+    "skills": {
+      "file": "/audio/luiz/skills-32c1cf49a2.mp3",
+      "text": "skills",
+      "duration": 0.65,
+      "bytes": 4412
+    },
+    "salary": {
+      "file": "/audio/luiz/salary-6384e43c02.mp3",
+      "text": "salary",
+      "duration": 1.36,
+      "bytes": 8732
+    },
+    "hiring": {
+      "file": "/audio/luiz/hiring-b67edcdb95.mp3",
+      "text": "hiring",
+      "duration": 0.56,
+      "bytes": 3980
+    },
+    "interview": {
+      "file": "/audio/luiz/interview-0254094234.mp3",
+      "text": "interview",
+      "duration": 0.6,
+      "bytes": 4124
+    },
+    "strengths": {
+      "file": "/audio/luiz/strengths-c5bbbeefd2.mp3",
+      "text": "strengths",
+      "duration": 0.71,
+      "bytes": 4844
+    },
+    "position": {
+      "file": "/audio/luiz/position-5a45245950.mp3",
+      "text": "position",
+      "duration": 0.58,
+      "bytes": 4124
+    },
+    "candidate": {
+      "file": "/audio/luiz/candidate-dda18a0e21.mp3",
+      "text": "candidate",
+      "duration": 0.67,
+      "bytes": 4556
+    },
+    "goals": {
+      "file": "/audio/luiz/goals-b5b471c61b.mp3",
+      "text": "goals",
+      "duration": 0.76,
+      "bytes": 5132
+    },
+    "breakfast": {
+      "file": "/audio/luiz/breakfast-7c58ea2536.mp3",
+      "text": "breakfast",
+      "duration": 0.92,
+      "bytes": 6140
+    },
+    "lunch": {
+      "file": "/audio/luiz/lunch-f3bb79e48a.mp3",
+      "text": "lunch",
+      "duration": 0.53,
+      "bytes": 3836
+    },
+    "dinner": {
+      "file": "/audio/luiz/dinner-dda209044a.mp3",
+      "text": "dinner",
+      "duration": 0.76,
+      "bytes": 5132
+    },
+    "menu": {
+      "file": "/audio/luiz/menu-398991009d.mp3",
+      "text": "menu",
+      "duration": 0.47,
+      "bytes": 3404
+    },
+    "bill": {
+      "file": "/audio/luiz/bill-6232101675.mp3",
+      "text": "bill",
+      "duration": 0.43,
+      "bytes": 3116
+    },
+    "spicy": {
+      "file": "/audio/luiz/spicy-2efa64f917.mp3",
+      "text": "spicy",
+      "duration": 0.56,
+      "bytes": 3980
+    },
+    "dessert": {
+      "file": "/audio/luiz/dessert-6084392347.mp3",
+      "text": "dessert",
+      "duration": 0.55,
+      "bytes": 3836
+    },
+    "waiter": {
+      "file": "/audio/luiz/waiter-9beb7c0bd9.mp3",
+      "text": "waiter",
+      "duration": 0.46,
+      "bytes": 3404
+    },
+    "order": {
+      "file": "/audio/luiz/order-3eeb7e96e5.mp3",
+      "text": "order",
+      "duration": 0.63,
+      "bytes": 4412
+    },
+    "recipe": {
+      "file": "/audio/luiz/recipe-e1d8e55233.mp3",
+      "text": "recipe",
+      "duration": 0.99,
+      "bytes": 6572
+    },
+    "team": {
+      "file": "/audio/luiz/team-ca8b22d0db.mp3",
+      "text": "team",
+      "duration": 0.58,
+      "bytes": 4124
+    },
+    "game": {
+      "file": "/audio/luiz/game-6ca5cab77e.mp3",
+      "text": "game",
+      "duration": 0.51,
+      "bytes": 3692
+    },
+    "score": {
+      "file": "/audio/luiz/score-a575b79868.mp3",
+      "text": "score",
+      "duration": 0.58,
+      "bytes": 4124
+    },
+    "coach": {
+      "file": "/audio/luiz/coach-e0f167bc84.mp3",
+      "text": "coach",
+      "duration": 0.42,
+      "bytes": 3116
+    },
+    "player": {
+      "file": "/audio/luiz/player-cdb59355f3.mp3",
+      "text": "player",
+      "duration": 0.55,
+      "bytes": 3980
+    },
+    "training": {
+      "file": "/audio/luiz/training-c2fb788c7d.mp3",
+      "text": "training",
+      "duration": 0.6,
+      "bytes": 4124
+    },
+    "match": {
+      "file": "/audio/luiz/match-4945a70fa7.mp3",
+      "text": "match",
+      "duration": 0.49,
+      "bytes": 3548
+    },
+    "goal": {
+      "file": "/audio/luiz/goal-0304523eff.mp3",
+      "text": "goal",
+      "duration": 0.53,
+      "bytes": 3836
+    },
+    "race": {
+      "file": "/audio/luiz/race-129ce50dd9.mp3",
+      "text": "race",
+      "duration": 0.61,
+      "bytes": 4268
+    },
+    "workout": {
+      "file": "/audio/luiz/workout-b10c94bd8a.mp3",
+      "text": "workout",
+      "duration": 0.65,
+      "bytes": 4556
+    }
+  }
+}
