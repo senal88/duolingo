@@ -77,30 +77,42 @@ Fontes: `blog.duolingo.com/guide-to-duolingo-practice-hub` (18/02/2026),
 
 ## 2. O que foi implementado
 
-Versão `0.0.12`, build verde. Curso de **inglês para falantes de português**.
+Versão `0.0.16`, build verde e **publicada** em `duolingo.senamfo.com.br`. Curso de **inglês para
+falantes de português**.
 
-| Rota                      | O que entrega                                                                                                                                    | Mecânica do benchmark                 |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------- |
-| `/`                       | Trilha com 3 trilhas, 6 unidades, 14 lições; nós bloqueado/atual/concluído; cartão "continuar"; meta do dia; histórias                           | path + meta + stories                 |
-| `/licao/:id`              | 7 tipos de exercício (escolha, associação, completar, montar frase, sequência, ouvir, falar), retorno com explicação, energia e ofensiva no topo | lição + explicação + energia          |
-| `/licao/:id?modo=revisao` | Fila de erros: só os exercícios errados, sai da fila ao acertar                                                                                  | hub → erros                           |
-| `/licao/:id?modo=desafio` | Revisão de desafio com +20 XP e nó dourado                                                                                                       | níveis lendários                      |
-| `/praticar`               | Hub: erros, palavras, falar, ouvir, rádio, chamada, desafio                                                                                      | practice hub                          |
-| `/praticar/palavras`      | 3 glossários, 18 palavras, marcação de domínio                                                                                                   | palavras                              |
-| `/praticar/conversa`      | 3 roteiros, 9 turnos, retorno por turno                                                                                                          | roleplay                              |
-| `/praticar/ouvir`         | 6 rodadas de escuta; voz do navegador em inglês                                                                                                  | ouvir                                 |
-| `/praticar/radio`         | 12 faixas em sequência, sem interação                                                                                                            | rádio                                 |
-| `/praticar/chamada`       | Chamada com Lily: 4 turnos, áudio, mudo/encerrar, retorno final                                                                                  | chamada de vídeo                      |
-| `/liga`                   | Ranking semanal, zona de promoção e rebaixamento                                                                                                 | leaderboards                          |
-| `/loja`                   | 6 poderes + comparativo grátis/completo + alternância de plano                                                                                   | loja + planos                         |
-| `/perfil`                 | Desafio do mês, missão com amigo, semana, resumo mensal, 8 conquistas, missões diárias/semanais, histórico                                       | conquistas + missões + desafio mensal |
-| `/historia/:id`           | 3 histórias em inglês com pergunta de fechamento                                                                                                 | stories                               |
+| Rota                      | O que entrega                                                                                                                                    | Mecânica do benchmark        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
+| `/`                       | Trilha com 3 trilhas, 6 unidades, 14 lições; nós bloqueado/atual/concluído; cartão "continuar"; meta do dia; atalho de missões; histórias        | path + meta + stories        |
+| `/licao/:id`              | 7 tipos de exercício (escolha, associação, completar, montar frase, sequência, ouvir, falar), retorno com explicação, energia e ofensiva no topo | lição + explicação + energia |
+| `/licao/:id?modo=revisao` | Fila de erros: só os exercícios errados, sai da fila ao acertar                                                                                  | hub → erros                  |
+| `/licao/:id?modo=desafio` | Revisão de desafio com +20 XP e nó dourado                                                                                                       | níveis lendários             |
+| `/praticar`               | Hub com 8 modos: erros, desafio, falar, chamada, ouvir, rádio, palavras, com amigo                                                               | practice hub                 |
+| `/praticar/palavras`      | 3 glossários, 18 palavras, marcação de domínio                                                                                                   | palavras                     |
+| `/praticar/conversa`      | 3 roteiros, 9 turnos, retorno por turno                                                                                                          | roleplay                     |
+| `/praticar/ouvir`         | 6 rodadas de escuta; voz do navegador em inglês                                                                                                  | ouvir                        |
+| `/praticar/radio`         | 14 faixas em sequência, com tradução e escolha de faixa                                                                                          | rádio                        |
+| `/praticar/chamada`       | Chamada com Lily: 4 turnos, áudio, mudo/encerrar, retorno final                                                                                  | chamada de vídeo             |
+| `/praticar/amigo`         | Missão com amigo e ofensiva compartilhada, dia por dia                                                                                           | friend quest + friend streak |
+| `/missoes`                | Baús das diárias (bronze/prata/ouro), semanais, missão com amigo e selo do mês                                                                   | daily quests + baús          |
+| `/liga`                   | Ranking semanal com rivais que avançam ao longo da semana, zona de promoção e rebaixamento                                                       | leaderboards                 |
+| `/loja`                   | 6 poderes + comparativo grátis/completo + alternância de plano                                                                                   | loja + planos                |
+| `/perfil`                 | Desafio do mês, missão com amigo, semana, resumo mensal, 8 conquistas, histórico                                                                 | conquistas + desafio mensal  |
+| `/ajustes`                | Nome, meta, som, tema, exportar/importar backup e reiniciar                                                                                      | —                            |
+| `/historia/:id`           | 3 histórias em inglês com pergunta de fechamento                                                                                                 | stories                      |
 
 **Economia implementada:** XP, gemas, energia (5, +1 a cada 20 min), ofensiva com congelamento,
 limite de 5 erros por lição no grátis, impulso de 2× XP por 15 min, coruja noturna, meta de 20 XP
 (50 com o item), missão com amigo, desafio mensal com selo.
 
-**Persistência:** `localStorage`, com um único redutor. Sem backend — decisão desta fase.
+**Anúncio do plano grátis:** a cada duas lições concluídas aparece um intervalo simulado de 5
+segundos com a opção de assinar. É a mecânica real do benchmark — o plano pago remove o intervalo.
+
+**Persistência:** `localStorage`, com um único redutor e espelho diário de backup. Exportação e
+importação em JSON em `/ajustes`. Sem backend — decisão desta fase.
+
+**Selo da plataforma:** o `skip.js` só carrega no Builder e no preview técnico. Em produção
+(`duolingo.senamfo.com.br`) o app não carrega o script e nenhum selo aparece — verificado no
+snapshot da página publicada, que não traz o botão "Fechar badge".
 
 ---
 
@@ -128,7 +140,7 @@ Padrão do Grupo TESS aplicado ao produto:
 3. **Prática não avança trilha.** O hub é sempre paralelo.
 4. **Conteúdo é de idiomas.** Nada de tema contábil.
 
-### P0 — confiabilidade do que existe (1 sprint)
+### P0 — confiabilidade do que existe
 
 | Item                          | Pronto quando                             | Por quê                                        |
 | ----------------------------- | ----------------------------------------- | ---------------------------------------------- |
@@ -137,14 +149,13 @@ Padrão do Grupo TESS aplicado ao produto:
 | Banco de exercícios           | Exercício vem de dados, não de constante  | Permite trilha nova sem deploy                 |
 | Fila de revisão por exercício | Erro gera id estável entre sessões        | Já funciona, falta o vínculo com o banco       |
 
-### P1 — loops que faltam no código (1 sprint)
+### P1 — loops que ainda faltam
 
-| Item                       | Pronto quando                            | Referência    |
-| -------------------------- | ---------------------------------------- | ------------- |
-| Ofensiva compartilhada     | Até 5 amigos mantêm sequência            | friend streak |
-| Feed e cutucar             | Ver progresso de amigo e mandar cutucada | feed social   |
-| Baú de missão com animação | Missão dá baú (bronze/prata/ouro)        | daily quests  |
-| Liga com promoção real     | Virada de semana muda a liga             | leagues       |
+| Item                      | Pronto quando                                  | Referência   |
+| ------------------------- | ---------------------------------------------- | ------------ |
+| Feed social               | Ver progresso de amigos e celebrating/cutucar  | feed         |
+| Convite real de amigo     | Convidar por link e o outro aceitar            | friend quest |
+| Liga com virada de semana | Segunda-feira muda a liga e registra histórico | leagues      |
 
 ### P2 — conteúdo e áudio
 
@@ -171,5 +182,5 @@ diferencia de um clone.
   acabou. Tratar como indefinido.
 - **Nenhuma métrica do app foi medida em uso real.** Números do benchmark (22% com ofensiva
   compartilhada) são relatos da empresa, não medições minhas.
-- **O selo "Criado com o Skip"** aparece no canto inferior direito e precisa ser ocultado nas
-  configurações do Skip antes de publicar.
+- **Amigos são de demonstração:** sem backend não há convite real; a regra e o cálculo da missão
+  são os do produto.
