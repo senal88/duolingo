@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom'
-import { Sidebar, BottomNav, TopBar } from './Chrome'
+import { Sidebar, BottomNav, TopBar } from './layout/Chrome'
 
 export default function Layout() {
   const { pathname } = useLocation()
