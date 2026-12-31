@@ -1,5 +1,12 @@
 import * as React from 'react'
-import { Trophy, CalendarDays, Award, Users, Settings } from 'lucide-react'
+import {
+  Trophy,
+  CalendarDays,
+  Award,
+  Users,
+  Settings,
+  Medal,
+} from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Barra, Cartao, Etiqueta, Numero } from '@/components/ui/Primitivos'
 import { Botao } from '@/components/ui/Botao'
@@ -303,6 +310,14 @@ export default function Perfil() {
       </div>
 
       <div className="flex flex-col gap-2">
+        <Link to="/conquistas">
+          <Botao larguraTotal variante="quieto" className="justify-between">
+            <span className="inline-flex items-center gap-2">
+              <Medal className="h-4 w-4" /> Minhas conquistas
+            </span>
+            <span className="text-[11px] text-muted-foreground">abrir</span>
+          </Botao>
+        </Link>
         <Link to="/missoes">
           <Botao larguraTotal variante="quieto" className="justify-between">
             <span className="inline-flex items-center gap-2">

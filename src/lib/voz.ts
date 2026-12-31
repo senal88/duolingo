@@ -64,21 +64,31 @@ export const resolverVoz = (
   return [...vozes].sort((a, b) => pontuar(a) - pontuar(b))[0] ?? null
 }
 
+/** Guarda a voz preferida (definida em Ajustes) para uso global no app. */
+let vozPreferida: string | null = null
+
+export const definirVozPreferida = (uri: string | null): void => {
+  vozPreferida = uri
+}
+
+export const vozPreferidaAtual = (): string | null => vozPreferida
+
 /** Fala um texto com a voz configurada (padrão: melhor voz de inglês). */
 export const falarComVoz = (
   texto: string,
   uriEscolhida?: string | null,
 ): void => {
+  const alvo = uriEscolhida ?? vozPreferida
   try {
     if (!('speechSynthesis' in window) || !texto) return
     window.speechSynthesis.cancel()
     const fala = new SpeechSynthesisUtterance(texto)
-    const voz = resolverVoz(uriEscolhida)
+    const voz = resolverVoz(alvo)
     if (voz) {
       fala.voice = voz
       fala.lang = voz.lang
     }
-    fala.rate = 0.95
+    fala.rate = 0.9
     window.speechSynthesis.speak(fala)
   } catch {
     /* sem síntese de voz: o texto continua visível */

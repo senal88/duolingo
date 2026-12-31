@@ -18,6 +18,7 @@ import Missoes from './pages/Missoes'
 import Liga from './pages/Liga'
 import Loja from './pages/Loja'
 import Perfil from './pages/Perfil'
+import Conquistas from './pages/Conquistas'
 import Ajustes from './pages/Ajustes'
 import Conta from './pages/Conta'
 import Historia from './pages/Historia'
@@ -45,6 +46,7 @@ const App = () => (
               <Route path="/liga" element={<Liga />} />
               <Route path="/loja" element={<Loja />} />
               <Route path="/perfil" element={<Perfil />} />
+              <Route path="/conquistas" element={<Conquistas />} />
               <Route path="/ajustes" element={<Ajustes />} />
               <Route path="/conta" element={<Conta />} />
             </Route>

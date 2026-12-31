@@ -6,6 +6,7 @@ import { Barra, Etiqueta } from '@/components/ui/Primitivos'
 import useAppStore from '@/stores/useAppStore'
 import { cn } from '@/lib/utils'
 import { tocarSom } from '@/lib/som'
+import { resolverVoz, vozPreferidaAtual } from '@/lib/voz'
 
 /* Treino de escuta: o navegador lê a frase em inglês, você escolhe qual ouviu.
    Sem serviço externo e sem guardar áudio. */
@@ -25,10 +26,16 @@ const frases: string[] = [
 
 export function falarIngles(texto: string, taxa = 0.92) {
   try {
-    if (!('speechSynthesis' in window)) return
+    if (!('speechSynthesis' in window) || !texto) return
     window.speechSynthesis.cancel()
     const u = new SpeechSynthesisUtterance(texto)
-    u.lang = 'en-US'
+    const voz = resolverVoz(vozPreferidaAtual())
+    if (voz) {
+      u.voice = voz
+      u.lang = voz.lang
+    } else {
+      u.lang = 'en-US'
+    }
     u.rate = taxa
     window.speechSynthesis.speak(u)
   } catch {

@@ -4,20 +4,14 @@ import { Etiqueta } from '@/components/ui/Primitivos'
 import type { Exercise } from '@/data/curriculum'
 import { Volume2, Check, X, ArrowRight } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
+import { falarComVoz } from '@/lib/voz'
+import useAppStore from '@/stores/useAppStore'
 
 export type Resultado = { correto: boolean; resposta: string }
 
+/** Fala com a voz preferida definida em Ajustes (padrão: melhor voz de inglês). */
 function falar(texto: string) {
-  try {
-    if (!('speechSynthesis' in window)) return
-    window.speechSynthesis.cancel()
-    const fala = new SpeechSynthesisUtterance(texto)
-    fala.lang = 'pt-BR'
-    fala.rate = 0.95
-    window.speechSynthesis.speak(fala)
-  } catch {
-    /* sem síntese de voz: o texto continua visível */
-  }
+  falarComVoz(texto)
 }
 
 /* ---------- Tipos de exercício ---------- */

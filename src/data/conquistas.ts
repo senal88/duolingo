@@ -68,7 +68,7 @@ export const CONQUISTAS: ConquistaDef[] = [
     condicao: 'Acumule 100 XP',
     glyph: '⭐',
     recompensa: { diamantes: 10 },
-    verificar: (s) => s.xpTotal >= 100,
+    verificar: (s) => s.xp >= 100,
   },
   {
     id: 'xp-500',
@@ -77,7 +77,7 @@ export const CONQUISTAS: ConquistaDef[] = [
     condicao: 'Acumule 500 XP',
     glyph: '🌟',
     recompensa: { diamantes: 25 },
-    verificar: (s) => s.xpTotal >= 500,
+    verificar: (s) => s.xp >= 500,
   },
   {
     id: 'xp-1000',
@@ -86,7 +86,7 @@ export const CONQUISTAS: ConquistaDef[] = [
     condicao: 'Acumule 1000 XP',
     glyph: '🏆',
     recompensa: { diamantes: 50 },
-    verificar: (s) => s.xpTotal >= 1000,
+    verificar: (s) => s.xp >= 1000,
   },
   {
     id: 'trilha-custom',

@@ -4,7 +4,7 @@
    sem IA externa — decisão do projeto. */
 
 import type { Exercise, Lesson } from '@/data/curriculum'
-import { temasProntos, type TemaDef, vocabDeTemaLivre } from '@/data/temas'
+import { temasProntos, type TemaDef } from '@/data/temas'
 import { useAppStore, type TrilhaCustom } from '@/stores/useAppStore'
 import { cn } from '@/lib/utils'
 import { Botao } from '@/components/ui/Botao'

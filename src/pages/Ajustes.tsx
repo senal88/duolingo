@@ -11,6 +11,7 @@ import {
   Target,
   Moon,
   Sun,
+  Mic,
 } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
 import { Cartao, Dialogo, Etiqueta } from '@/components/ui/Primitivos'
@@ -19,6 +20,12 @@ import { definirSomHabilitado } from '@/lib/som'
 import { aplicarTema, lerTema, type Tema } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
+import {
+  aoCarregarVozes,
+  falarComVoz,
+  listarVozes,
+  type VozDisponivel,
+} from '@/lib/voz'
 
 /* Ajustes: nome, meta, som, tema, backup e reinício.
    O app não tem backend — a exportação é o que garante não perder o progresso. */
@@ -32,6 +39,16 @@ export default function Ajustes() {
   const [confirmarImport, setConfirmarImport] = React.useState(false)
   const [texto, setTexto] = React.useState('')
   const [erroImport, setErroImport] = React.useState<string | null>(null)
+  const [vozes, setVozes] = React.useState<VozDisponivel[]>(() => listarVozes())
+  const [vozUri, setVozUri] = React.useState<string | null>(
+    state.vozUri ?? null,
+  )
+  const suportaVoz =
+    typeof window !== 'undefined' && 'speechSynthesis' in window
+
+  React.useEffect(() => {
+    return aoCarregarVozes(() => setVozes(listarVozes()))
+  }, [])
 
   React.useEffect(() => {
     definirSomHabilitado(state.som)
@@ -222,6 +239,64 @@ export default function Ajustes() {
             {tema === 'dark' ? 'Usar claro' : 'Usar escuro'}
           </Botao>
         </div>
+      </Cartao>
+
+      <Cartao>
+        <p className="flex items-center gap-1.5 text-[13px] font-semibold">
+          <Mic className="h-3.5 w-3.5" /> Voz dos exercícios
+        </p>
+        <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
+          Vozes nativas do navegador, sem serviço externo. Escolha a que soa
+          melhor para você — vale para todos os exercícios que falam.
+        </p>
+        {suportaVoz ? (
+          <>
+            <label
+              htmlFor="voz-seletor"
+              className="mt-3 block text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground"
+            >
+              Voz preferida
+            </label>
+            <div className="mt-1 flex gap-2">
+              <select
+                id="voz-seletor"
+                value={vozUri ?? ''}
+                onChange={(e) => {
+                  const uri = e.target.value || null
+                  setVozUri(uri)
+                  dispatch({ type: 'DEFINIR_VOZ', payload: uri })
+                }}
+                className="min-w-0 flex-1 rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <option value="">Automática (melhor voz de inglês)</option>
+                {vozes.map((v) => (
+                  <option key={v.uri} value={v.uri}>
+                    {v.nome} ({v.lang})
+                  </option>
+                ))}
+              </select>
+              <Botao
+                tamanho="sm"
+                onClick={() =>
+                  falarComVoz('Hello! This is your voice.', vozUri)
+                }
+              >
+                Testar
+              </Botao>
+            </div>
+            {!vozes.length ? (
+              <p className="mt-2 text-[12px] text-muted-foreground">
+                Nenhuma voz encontrada ainda — alguns navegadores só listam as
+                vozes depois do primeiro uso.
+              </p>
+            ) : null}
+          </>
+        ) : (
+          <p className="mt-3 text-[12px] text-muted-foreground">
+            Este navegador não oferece síntese de voz; os exercícios continuam
+            com o texto na tela.
+          </p>
+        )}
       </Cartao>
 
       <Cartao>
