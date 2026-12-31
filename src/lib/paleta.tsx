@@ -4,7 +4,7 @@
    com o progresso nas coleções users/progresso do backend, sem migration. */
 
 import * as React from 'react'
-import { useAppStore } from '@/stores/useAppStore'
+import useAppStore from '@/stores/useAppStore'
 import { cn } from '@/lib/utils'
 
 export type Paleta = 'neutra' | 'feminina' | 'masculina'
@@ -41,7 +41,7 @@ const CLASSE: Record<Paleta, string> = {
   masculino: 'tema-masculino',
 }
 
-const lerPaleta = (): Paleta => {
+export const lerPaleta = (): Paleta => {
   try {
     const salvo = localStorage.getItem('duolingo-smart-paleta')
     if (salvo === 'feminina' || salvo === 'masculina' || salvo === 'neutra')

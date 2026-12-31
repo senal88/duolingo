@@ -252,7 +252,7 @@ export function TopBar() {
   const { state } = useAppStore()
   const energia = energiaInfo(state)
   return (
-    <header className="sticky top-0 z-20 -mx-4 mb-4 flex items-center justify-between gap-2 border-b border-border bg-background/95 px-4 py-2.5 backdrop-blur lg:hidden">
+    <header className="sticky top-0 z-20 -mx-3 mb-4 flex items-center justify-between gap-2 border-b border-border bg-background/95 px-3 py-2.5 backdrop-blur sm:-mx-4 sm:px-4 lg:hidden">
       <BrandLockup size="sm" />
       <div className="flex items-center gap-0.5">
         <Medidor
