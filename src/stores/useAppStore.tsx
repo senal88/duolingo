@@ -7,8 +7,6 @@ import {
   ENERGY_MAX,
   ENERGY_REFILL_MIN,
   STREAK_FREEZE_MAX,
-  XP_LEGENDARY_BONUS,
-  XP_PER_LESSON_BONUS_PERFECT,
   achievements,
   dailyQuests,
   friendQuest,
@@ -147,6 +145,13 @@ type Action =
         acertos: number
         erros: number
         tipo: 'licao' | 'revisao' | 'desafio'
+        /** Resultado real da sessão (recibo): o redutor não recalcula. */
+        perfeita: boolean
+        xpReal: number
+        /** Revisão: exercícios ACERTADOS nesta sessão (por ID, resolvem pendência). */
+        exerciciosResolvidos?: string[]
+        /** Revisão: exercícios ERRADOS de novo (por ID, permanecem na fila). */
+        exerciciosErrados?: string[]
       }
     }
   | { type: 'PERDER_ENERGIA' }
@@ -542,23 +547,24 @@ const atualizarLiga = (estado: AppState): LeagueMember[] => {
 const reduzir = (estado: AppState, action: Action): AppState => {
   switch (action.type) {
     case 'COMPLETAR_LICAO': {
-      const { lesson, acertos, erros, tipo } = action.payload
-      const perfeita = erros === 0
-      const bonusPerfeita = perfeita ? XP_PER_LESSON_BONUS_PERFECT : 0
-      const bonusDesafio = tipo === 'desafio' ? XP_LEGENDARY_BONUS : 0
-      const impulsoAtivo =
-        estado.impulsoAte !== null && estado.impulsoAte > Date.now()
-      const xpGanho = Math.round(
-        (lesson.xp + bonusPerfeita + bonusDesafio) * (impulsoAtivo ? 2 : 1),
-      )
+      const { lesson, acertos, erros, tipo, perfeita, xpReal } = action.payload
+      /* O XP vem da UI (recibo congelado, calculado UMA vez em Licao.tsx);
+         a store não re-conta bônus nem aplica o impulso de novo. */
+      const xpGanho = Math.max(0, Math.round(xpReal))
+
+      /* Revisão NÃO é lição concluída: é treino dos erros reais por ID.
+         A pendência daquele exercício só é resolvida por acerto independente
+         na revisão; erro mantém o item na fila. */
+      const registrarConclusao = tipo !== 'revisao'
+      const ehRevisao = tipo === 'revisao'
 
       let proximo: AppState = {
         ...estado,
         xp: estado.xp + xpGanho,
         gems: estado.gems + (perfeita ? 5 : 2),
-        licoesConcluidas: estado.licoesConcluidas.includes(lesson.id)
-          ? estado.licoesConcluidas
-          : [...estado.licoesConcluidas, lesson.id],
+        licoesConcluidas: registrarConclusao
+          ? [...estado.licoesConcluidas, lesson.id]
+          : estado.licoesConcluidas,
         licoesPerfeitas: perfeita
           ? estado.licoesPerfeitas + 1
           : estado.licoesPerfeitas,
@@ -580,15 +586,25 @@ const reduzir = (estado: AppState, action: Action): AppState => {
             : estado.licoesDesdeAnuncio,
       }
 
-      if (tipo === 'revisao') {
-        for (const ex of lesson.exercises) {
-          const restante = Math.max(
-            0,
-            (proximo.revisaoPendente[ex.id] ?? 0) - 1,
-          )
-          if (restante === 0) delete proximo.revisaoPendente[ex.id]
-          else proximo.revisaoPendente[ex.id] = restante
+      if (ehRevisao) {
+        /* Revisão dos erros reais por ID: a sessão não sabe aqui quem o usuário
+           acertou — a tela envia `exerciciosResolvidos` (os que ela ACERTOU
+           nesta sessão) e `exerciciosErrados` (os que ela ERROU de novo).
+           Acerto independente resolve a pendência; erro mantém o item. */
+        const resolvidos = new Set(action.payload.exerciciosResolvidos ?? [])
+        const errados = new Set(action.payload.exerciciosErrados ?? [])
+        const pendente = { ...proximo.revisaoPendente }
+        for (const id of resolvidos) {
+          if (!(id in pendente)) continue
+          const restante = Math.max(0, (pendente[id] ?? 0) - 1)
+          if (restante === 0) delete pendente[id]
+          else pendente[id] = restante
         }
+        for (const id of errados) {
+          // Erro repetido mantém o item na fila (reforço, não punição extra).
+          if (id in pendente) pendente[id] = Math.max(1, pendente[id] ?? 1)
+        }
+        proximo = { ...proximo, revisaoPendente: pendente }
       } else if (!perfeita && lesson.exercises.length > 0) {
         const quantos = Math.min(erros, lesson.exercises.length)
         for (let i = 0; i < quantos; i++) {

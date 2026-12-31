@@ -11,7 +11,6 @@ import {
   tokensEmbaralhados,
   itensEmbaralhados,
 } from '@/lib/apresentacao'
-import useAppStore from '@/stores/useAppStore'
 
 export type Resultado = { correto: boolean; resposta: string }
 
@@ -64,7 +63,7 @@ function Escolha({
         role="radiogroup"
         aria-label={ex.prompt}
       >
-        {opcoes.map((op) => {
+        {opcoes.map((op: { id: string; label: string; glyph?: string }) => {
           const on = sel === op.id
           return (
             <button

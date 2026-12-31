@@ -6,12 +6,9 @@ import { Barra, Dialogo, Etiqueta, Numero } from '@/components/ui/Primitivos'
 import { Exercicio, Retorno } from '@/components/aula/Exercicio'
 import { Anuncio, useAnuncio } from '@/components/aula/Anuncio'
 import useAppStore, { energiaInfo, limiteErros } from '@/stores/useAppStore'
-import {
-  lessonById,
-  unitOfLesson,
-  type Exercise,
-  type Lesson,
-} from '@/data/curriculum'
+import { unitOfLesson, type Exercise, type Lesson } from '@/data/curriculum'
+import { resolverLicao } from '@/lib/licoes'
+import type { TrilhaCustom } from '@/stores/useAppStore'
 import {
   ENERGY_MAX,
   XP_LEGENDARY_BONUS,
@@ -45,7 +42,7 @@ export default function Licao() {
      só com os exercícios que já estão pendentes (por ID) — nunca re-sorteia
      quando o redutor marca erro. */
   const lesson = React.useMemo(() => {
-    const base = lessonById(id ?? '')
+    const base = resolverLicao(id ?? '', state.trilhasCustom)
     if (!base) return undefined
     if (modo === 'revisao') {
       const pendentes = Object.keys(state.revisaoPendente)
@@ -68,6 +65,10 @@ export default function Licao() {
   const [indice, setIndice] = React.useState(0)
   const [acertos, setAcertos] = React.useState(0)
   const [erros, setErros] = React.useState(0)
+  /* Quem o usuário ACERTOU e ERROU nesta sessão, por ID de exercício —
+     o redutor da revisão usa isso para resolver/manter a pendência. */
+  const [certos, setCertos] = React.useState<string[]>([])
+  const [errados, setErrados] = React.useState<string[]>([])
   const [retorno, setRetorno] = React.useState<{
     correto: boolean
     explicacao: string
@@ -96,15 +97,17 @@ export default function Licao() {
   }
 
   const exercicios = lesson.exercises
-  const atual = exercicios[indice]
+  const atual = exercicios[Math.min(indice, exercicios.length - 1)]
   const progresso = ((indice + (retorno ? 1 : 0)) / exercicios.length) * 100
 
   const responder = (correto: boolean, _resposta: string) => {
     if (correto) {
       setAcertos((a) => a + 1)
+      setCertos((c) => (c.includes(atual.id) ? c : [...c, atual.id]))
       tocarSom('ok')
     } else {
       setErros((e) => e + 1)
+      setErrados((e2) => (e2.includes(atual.id) ? e2 : [...e2, atual.id]))
       dispatch({ type: 'PERDER_ENERGIA' })
       tocarSom('erro')
     }
@@ -132,6 +135,16 @@ export default function Licao() {
             tipo: modo,
             perfeita,
             xpReal: xpFinal,
+            ...(modo === 'revisao'
+              ? {
+                  exerciciosResolvidos: certos.filter((c) =>
+                    exercicios.some((e) => e.id === c),
+                  ),
+                  exerciciosErrados: errados.filter((c) =>
+                    exercicios.some((e) => e.id === c),
+                  ),
+                }
+              : {}),
           },
         })
         setConcluida(true)
@@ -286,13 +299,16 @@ export default function Licao() {
           ) : null}
         </div>
 
-        <Exercicio
-          ex={atual}
-          indice={indice}
-          total={exercicios.length}
-          travado={!!retorno}
-          onResponder={responder}
-        />
+        {atual ? (
+          <Exercicio
+            key={atual.id}
+            ex={atual}
+            indice={indice}
+            total={exercicios.length}
+            travado={!!retorno}
+            onResponder={responder}
+          />
+        ) : null}
       </main>
 
       {retorno ? (
