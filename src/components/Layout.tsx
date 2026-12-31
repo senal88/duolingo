@@ -12,16 +12,16 @@ export default function Layout() {
 
   if (areaDaAula) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-dvh w-full overflow-x-hidden bg-background">
         <Outlet />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh w-full overflow-x-hidden bg-background">
       <Sidebar />
-      <main className="mx-auto w-full max-w-[720px] px-4 pb-28 pt-2 lg:pb-16 lg:pl-[280px] lg:pr-8 lg:pt-8">
+      <main className="mx-auto w-full max-w-[720px] px-3 pb-28 pt-2 sm:px-4 lg:pb-16 lg:pl-[280px] lg:pr-8 lg:pt-8">
         <div className="lg:mx-auto lg:max-w-[680px]">
           <TopBar />
           <Outlet />

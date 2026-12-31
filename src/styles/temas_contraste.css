@@ -1,0 +1,121 @@
+/* Temas alternativos de alto contraste, escolhidos no cadastro.
+   Ambos seguem a norma do tema Tess (mesmas variáveis), mas com pares
+   de cores mais contrastantes que o padrão creme/dourado.
+
+   Classes no <html>: tema-feminino, tema-masculino, tema-neutro. */
+
+:root.tema-feminino {
+  /* Fundo rosado bem claro, tinta quase preta, vinho forte como marca. */
+  --background: 340 60% 97%; /* rosado claríssimo */
+  --foreground: 330 45% 12%; /* vinho quase preto */
+  --card: 0 0% 100%;
+  --card-foreground: 330 45% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 330 45% 12%;
+  --primary: 330 62% 26%; /* vinho escuro: 10:1 sobre o fundo */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 340 38% 92%;
+  --secondary-foreground: 330 45% 12%;
+  --muted: 340 36% 94%;
+  --muted-foreground: 330 22% 30%; /* cinza-vinho escuro: ~8:1 */
+  --accent: 340 38% 92%;
+  --accent-foreground: 330 45% 12%;
+  --brand: 330 62% 34%; /* vinho/magenta forte */
+  --brand-foreground: 0 0% 100%;
+  --brand-strong: 330 68% 22%;
+  --brand-light: 340 48% 72%;
+  --brand-soft: 340 52% 93%;
+  --success: 150 55% 24%;
+  --success-foreground: 0 0% 100%;
+  --success-soft: 150 30% 93%;
+  --warning: 25 75% 34%;
+  --warning-foreground: 0 0% 100%;
+  --warning-soft: 30 60% 93%;
+  --info: 260 45% 34%;
+  --info-foreground: 0 0% 100%;
+  --info-soft: 260 30% 93%;
+  --destructive: 0 65% 38%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-soft: 0 48% 95%;
+  --border: 330 22% 74%; /* linha visível, não sumida */
+  --input: 330 18% 38%;
+  --ring: 330 62% 26%;
+}
+
+:root.tema-masculino {
+  /* Fundo azul-gelo, tinta azul-noite, azul-marinho forte como marca. */
+  --background: 210 45% 96%;
+  --foreground: 215 50% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 50% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 50% 11%;
+  --primary: 215 65% 24%; /* azul-marinho: 10:1 sobre o fundo */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 212 34% 91%;
+  --secondary-foreground: 215 50% 11%;
+  --muted: 212 32% 93%;
+  --muted-foreground: 215 25% 29%; /* cinza-azul escuro: ~8:1 */
+  --accent: 212 34% 91%;
+  --accent-foreground: 215 50% 11%;
+  --brand: 215 68% 33%; /* azul cobalto forte */
+  --brand-foreground: 0 0% 100%;
+  --brand-strong: 215 72% 20%;
+  --brand-light: 210 48% 70%;
+  --brand-soft: 212 44% 92%;
+  --success: 152 58% 24%;
+  --success-foreground: 0 0% 100%;
+  --success-soft: 152 32% 92%;
+  --warning: 35 78% 32%;
+  --warning-foreground: 0 0% 100%;
+  --warning-soft: 38 62% 92%;
+  --info: 200 55% 32%;
+  --info-foreground: 0 0% 100%;
+  --info-soft: 202 40% 92%;
+  --destructive: 0 66% 37%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-soft: 0 48% 95%;
+  --border: 214 22% 73%;
+  --input: 214 20% 36%;
+  --ring: 215 65% 24%;
+}
+
+/* No escuro os dois temas compartilham o mesmo conjunto de alto contraste:
+   texto creme sobre base quase preta, acento dourado forte. */
+:root.tema-feminino.dark,
+:root.tema-masculino.dark {
+  --background: 240 12% 10%;
+  --foreground: 48 38.5% 97.5%;
+  --card: 240 10% 14%;
+  --card-foreground: 48 38.5% 97.5%;
+  --popover: 240 10% 14%;
+  --popover-foreground: 48 38.5% 97.5%;
+  --primary: 48 70% 62%;
+  --primary-foreground: 240 12% 10%;
+  --secondary: 240 8% 20%;
+  --secondary-foreground: 48 38.5% 97.5%;
+  --muted: 240 8% 17%;
+  --muted-foreground: 40 10% 78%;
+  --accent: 240 8% 20%;
+  --accent-foreground: 48 38.5% 97.5%;
+  --brand: 48 78% 62%;
+  --brand-foreground: 240 12% 10%;
+  --brand-strong: 48 84% 70%;
+  --brand-light: 48 78% 62%;
+  --brand-soft: 44 30% 18%;
+  --success: 135 45% 62%;
+  --success-foreground: 240 12% 10%;
+  --success-soft: 135 20% 16%;
+  --warning: 40 85% 62%;
+  --warning-foreground: 240 12% 10%;
+  --warning-soft: 40 30% 16%;
+  --info: 205 60% 66%;
+  --info-foreground: 240 12% 10%;
+  --info-soft: 205 25% 16%;
+  --destructive: 8 75% 66%;
+  --destructive-foreground: 240 12% 10%;
+  --destructive-soft: 4 30% 17%;
+  --border: 240 8% 30%;
+  --input: 240 8% 45%;
+  --ring: 48 78% 62%;
+}

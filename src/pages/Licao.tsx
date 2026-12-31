@@ -65,7 +65,7 @@ export default function Licao() {
 
   if (!lesson) {
     return (
-      <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
+      <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 px-5 text-center">
         <p className="text-lg font-semibold">Lição não encontrada</p>
         <Botao onClick={() => navigate('/')}>Voltar à trilha</Botao>
       </div>
@@ -128,7 +128,7 @@ export default function Licao() {
     const xpFinal = impulso ? base * 2 : base
 
     return (
-      <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-8 px-6 py-10">
+      <div className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-8 px-5 py-10">
         <div className="animate-pop text-center">
           <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-brand-soft text-4xl text-brand-strong">
             {perfeita ? '★' : '✓'}
@@ -194,8 +194,8 @@ export default function Licao() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-30 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
+    <div className="flex min-h-dvh flex-col">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/95 px-3 py-3 backdrop-blur sm:px-4">
         <div className="mx-auto flex max-w-[680px] items-center gap-3">
           <button
             onClick={encerrar}
@@ -224,7 +224,7 @@ export default function Licao() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[680px] flex-1 px-4 pb-40 pt-6">
+      <main className="mx-auto w-full max-w-[680px] flex-1 px-3 pb-40 pt-6 sm:px-4">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Etiqueta tom="neutro">
             {unitOfLesson(lesson.id)?.titulo ?? lesson.titulo}

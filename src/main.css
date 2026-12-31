@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import './styles/tess_theme.css';
+@import './styles/temas_contraste.css';
 
 @tailwind base;
 @tailwind components;
@@ -12,15 +13,48 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    /* O viewport nunca passa da largura do aparelho: sem scroll lateral e
+       sem o navegador tentar "ampliar" blocos mais largos que a tela. */
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
     font-feature-settings: 'ss01' on;
+    /* 16px evita o zoom automático do iOS em qualquer campo de formulário. */
+    font-size: 16px;
+    max-width: 100%;
+    overflow-x: hidden;
     transition:
       background-color 0.25s ease,
       color 0.25s ease;
+  }
+
+  /* Área de toque mínima acessível (WCAG 2.5.8). */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    min-height: 36px;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  /* Textos longos quebram em vez de empurrar a largura da tela. */
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  li,
+  blockquote {
+    overflow-wrap: anywhere;
   }
 
   ::selection {

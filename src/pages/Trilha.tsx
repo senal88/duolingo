@@ -125,8 +125,8 @@ export default function Trilha() {
 
       {/* Continuar */}
       {proximo ? (
-        <Cartao className="flex items-center gap-4 border-brand/30 bg-brand-soft/50">
-          <div className="flex-1">
+        <Cartao className="flex flex-col items-stretch gap-3 border-brand/30 bg-brand-soft/50 sm:flex-row sm:items-center sm:gap-4">
+          <div className="min-w-0 flex-1">
             <p className="eyebrow text-brand-strong">Continue de onde parou</p>
             <p className="mt-1 text-[15px] font-semibold">
               {proximo.lesson.titulo}
@@ -137,6 +137,8 @@ export default function Trilha() {
           </div>
           <Botao
             variante="dourado"
+            larguraTotal
+            className="sm:w-auto"
             onClick={() => {
               tocarSom('ok')
               navigate(`/licao/${proximo.lesson.id}`)

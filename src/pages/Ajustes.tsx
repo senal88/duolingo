@@ -12,12 +12,14 @@ import {
   Moon,
   Sun,
   Mic,
+  Palette,
 } from 'lucide-react'
 import { Botao } from '@/components/ui/Botao'
 import { Cartao, Dialogo, Etiqueta } from '@/components/ui/Primitivos'
 import useAppStore, { exportarEstado, lerBackup } from '@/stores/useAppStore'
 import { definirSomHabilitado } from '@/lib/som'
 import { aplicarTema, lerTema, type Tema } from '@/lib/theme'
+import { SeletorPaleta } from '@/lib/paleta'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
 import {
@@ -239,6 +241,17 @@ export default function Ajustes() {
             {tema === 'dark' ? 'Usar claro' : 'Usar escuro'}
           </Botao>
         </div>
+      </Cartao>
+
+      <Cartao>
+        <p className="flex items-center gap-1.5 text-[13px] font-semibold">
+          <Palette className="h-3.5 w-3.5" /> Design do app
+        </p>
+        <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
+          Escolhido no cadastro, pode mudar aqui a qualquer momento. As opções
+          feminina e masculina têm cores e contraste mais fortes.
+        </p>
+        <SeletorPaleta className="mt-3" />
       </Cartao>
 
       <Cartao>

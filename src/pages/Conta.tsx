@@ -26,6 +26,7 @@ import {
 } from '@/lib/backend'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
+import { SeletorPaleta, usePaleta, type Paleta } from '@/lib/paleta'
 
 /* Conta: entrar, criar e sair. Sem conta o app funciona, mas o progresso
    fica preso a este navegador. */
@@ -41,6 +42,16 @@ export default function Conta() {
   const [senha, setSenha] = React.useState('')
   const [erro, setErro] = React.useState<string | null>(null)
   const [ocupado, setOcupado] = React.useState(false)
+  const { definir: definirPaleta, paleta } = usePaleta()
+  // Guarda a escolha feita antes de ter conta; aplica na hora e persiste
+  // quando o cadastro/entrada conclui (a store já espelha para o DOM).
+  const [paletaPreCadastro, setPaletaPreCadastro] = React.useState<Paleta>(
+    () => paleta,
+  )
+
+  React.useEffect(() => {
+    setPaletaPreCadastro(paleta)
+  }, [paleta])
 
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -196,7 +207,7 @@ export default function Conta() {
         ))}
       </div>
 
-      <form onSubmit={enviar} className="flex flex-col gap-3">
+      <form onSubmit={enviar} className="flex w-full flex-col gap-3">
         {modo === 'criar' ? (
           <Campo
             id="nome"
@@ -229,6 +240,27 @@ export default function Conta() {
           dica={modo === 'criar' ? 'pelo menos 8 caracteres' : undefined}
           required
         />
+
+        {modo === 'criar' ? (
+          <Cartao className="gap-3">
+            <div>
+              <p className="text-[13px] font-semibold">
+                Escolha o design do app
+              </p>
+              <p className="mt-1 text-[12px] text-muted-foreground">
+                Opcional: um visual com cores e contraste mais fortes. Pode ser
+                trocado depois em Ajustes.
+              </p>
+            </div>
+            <SeletorPaleta
+              onChange={(id) => {
+                setPaletaPreCadastro(id)
+                definirPaleta(id)
+              }}
+              valor={paletaPreCadastro}
+            />
+          </Cartao>
+        ) : null}
 
         {erro ? (
           <p className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive-soft p-2.5 text-[12px] text-destructive">

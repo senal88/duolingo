@@ -117,6 +117,8 @@ export interface AppState {
   horasDeEstudo: number
   vozUri: string | null
   trilhasCustom: TrilhaCustom[]
+  /** Design escolhido no cadastro/Ajustes: neutro (padrão), feminino ou masculino. */
+  paleta: 'neutra' | 'feminina' | 'masculino' | undefined
   conquistadas: string[]
   praticasComAmigo: number
   bausAbertos: number
@@ -151,6 +153,7 @@ type Action =
   | { type: 'ALTERAR_PLANO'; payload: Plan }
   | { type: 'FECHAR_ANUNCIO' }
   | { type: 'DEFINIR_VOZ'; payload: string | null }
+  | { type: 'DEFINIR_PALETA'; payload: 'neutra' | 'feminina' | 'masculino' }
   | { type: 'CRIAR_TRILHA_CUSTOM'; payload: TrilhaCustom }
   | { type: 'APAGAR_TRILHA_CUSTOM'; payload: string }
   | { type: 'REGISTRAR_CONQUISTA'; payload: string }
@@ -808,6 +811,9 @@ const reduzir = (estado: AppState, action: Action): AppState => {
 
     case 'DEFINIR_VOZ':
       return { ...estado, vozUri: action.payload }
+
+    case 'DEFINIR_PALETA':
+      return { ...estado, paleta: action.payload }
 
     case 'CRIAR_TRILHA_CUSTOM':
       return {
