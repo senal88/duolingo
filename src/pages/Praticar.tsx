@@ -135,17 +135,17 @@ export default function Praticar() {
       </header>
 
       <div className="grid grid-cols-3 gap-2.5">
-        <Cartao className="p-3">
+        <Cartao className="min-w-0 p-3">
           <Numero valor={erros} rotulo="erros na fila" />
         </Cartao>
-        <Cartao className="p-3">
+        <Cartao className="min-w-0 p-3">
           <Numero
             valor={state.palavrasDominadas.length}
             rotulo="palavras"
             tom="sage"
           />
         </Cartao>
-        <Cartao className="p-3">
+        <Cartao className="min-w-0 p-3">
           <Numero valor={state.revisoesFeitas} rotulo="revisões" tom="brand" />
         </Cartao>
       </div>
@@ -191,7 +191,7 @@ export default function Praticar() {
               variante={c.id === 'erros' && erros > 0 ? 'dourado' : 'quieto'}
               disabled={!c.destino}
               onClick={() => c.destino && navigate(c.destino)}
-              className="shrink-0"
+              className="h-11 shrink-0 px-4"
             >
               {c.acao}
               <ArrowRight className="ml-1 h-3.5 w-3.5" />

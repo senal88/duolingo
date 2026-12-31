@@ -37,7 +37,7 @@ function Escolha({
       {ex.type === 'listen' && (
         <button
           onClick={() => falar(ex.audio)}
-          className="self-start inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
         >
           <Volume2 className="h-4 w-4 text-brand-strong" />
           Ouvir de novo
@@ -144,7 +144,7 @@ function Completar({
             disabled={travado}
             onClick={() => setSel(t)}
             className={cn(
-              'rounded-lg border-2 px-3 py-2 text-sm font-medium transition-all',
+              'rounded-lg border-2 px-4 py-2.5 text-sm font-medium transition-all',
               sel === t
                 ? 'border-brand bg-brand-soft text-brand-strong'
                 : 'border-border bg-card hover:bg-muted',
@@ -223,7 +223,7 @@ function Montar({
               disabled={usada || travado}
               onClick={() => alternar(i)}
               className={cn(
-                'rounded-lg border-2 px-3 py-2 text-sm font-medium transition-all',
+                'rounded-lg border-2 px-4 py-2.5 text-sm font-medium transition-all',
                 usada
                   ? 'border-dashed border-border bg-muted text-transparent'
                   : 'border-border bg-card hover:bg-muted',
@@ -294,12 +294,12 @@ function Ordenar({
                 {idx + 1}
               </span>
               <span className="flex-1 text-sm font-medium">{item?.label}</span>
-              <div className="flex gap-1">
+              <div className="flex gap-1.5">
                 <button
                   onClick={() => mover(id, -1)}
                   disabled={idx === 0 || travado}
                   aria-label={`Mover "${item?.label}" para cima`}
-                  className="rounded-md border border-border px-1.5 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-muted disabled:opacity-30"
+                  className="grid h-9 w-9 place-items-center rounded-md border border-border text-sm text-muted-foreground transition-colors hover:bg-muted active:bg-muted disabled:opacity-30"
                 >
                   ↑
                 </button>
@@ -307,7 +307,7 @@ function Ordenar({
                   onClick={() => mover(id, 1)}
                   disabled={idx === ordem.length - 1 || travado}
                   aria-label={`Mover "${item?.label}" para baixo`}
-                  className="rounded-md border border-border px-1.5 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-muted disabled:opacity-30"
+                  className="grid h-9 w-9 place-items-center rounded-md border border-border text-sm text-muted-foreground transition-colors hover:bg-muted active:bg-muted disabled:opacity-30"
                 >
                   ↓
                 </button>
@@ -342,7 +342,7 @@ function Falar({
 
       <button
         onClick={() => falar(ex.target)}
-        className="self-start inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
       >
         <Volume2 className="h-4 w-4 text-brand-strong" />
         Ouvir o modelo
@@ -365,7 +365,7 @@ function Falar({
                   }
                   disabled={travado}
                   aria-pressed={on}
-                  className="flex w-full items-center gap-3 text-left text-sm"
+                  className="flex min-h-[44px] w-full items-center gap-3 py-1 text-left text-sm"
                 >
                   <span
                     className={cn(

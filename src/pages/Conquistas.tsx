@@ -19,7 +19,7 @@ export default function Conquistas() {
       <header className="flex items-center gap-3">
         <button
           onClick={() => navigate('/perfil')}
-          className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           aria-label="Voltar"
         >
           <ArrowLeft className="h-5 w-5" />

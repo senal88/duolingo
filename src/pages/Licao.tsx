@@ -199,7 +199,7 @@ export default function Licao() {
         <div className="mx-auto flex max-w-[680px] items-center gap-3">
           <button
             onClick={encerrar}
-            className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             aria-label="Sair da lição"
           >
             <X className="h-5 w-5" />

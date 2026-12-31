@@ -57,7 +57,7 @@ export default function Perfil() {
         <Link
           to="/ajustes"
           aria-label="Ajustes"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <Settings className="h-4 w-4" />
         </Link>
@@ -66,16 +66,16 @@ export default function Perfil() {
       <CartaoConta />
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <Cartao className="p-3">
+        <Cartao className="min-w-0 p-3">
           <Numero valor={state.xp} rotulo="XP total" tom="brand" />
         </Cartao>
-        <Cartao className="p-3">
+        <Cartao className="min-w-0 p-3">
           <Numero valor={state.licoesPerfeitas} rotulo="perfeitas" tom="sage" />
         </Cartao>
-        <Cartao className="p-3">
+        <Cartao className="min-w-0 p-3">
           <Numero valor={state.desafiosConcluidos.length} rotulo="desafios" />
         </Cartao>
-        <Cartao className="p-3">
+        <Cartao className="min-w-0 p-3">
           <Numero valor={erros} rotulo="na revisão" />
         </Cartao>
       </div>
@@ -216,7 +216,7 @@ export default function Perfil() {
               aria-selected={aba === id}
               onClick={() => setAba(id)}
               className={cn(
-                'flex-1 rounded-md px-3 py-1.5 text-[12px] font-semibold transition-colors',
+                'flex-1 rounded-md px-3 py-3 text-[12px] font-semibold transition-colors',
                 aba === id
                   ? 'bg-card text-foreground shadow-sm'
                   : 'text-muted-foreground hover:text-foreground',

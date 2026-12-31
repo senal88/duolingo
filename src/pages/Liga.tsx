@@ -104,10 +104,10 @@ export default function Liga() {
           {comServidor ? (
             <button
               onClick={() => void carregar()}
-              className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="inline-flex h-11 items-center gap-1 rounded-md border border-border px-3 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <RefreshCw
-                className={cn('h-3 w-3', carregando && 'animate-spin')}
+                className={cn('h-3.5 w-3.5', carregando && 'animate-spin')}
               />
               atualizar
             </button>

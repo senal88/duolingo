@@ -132,7 +132,26 @@ export default function Loja() {
           </ul>
         </Cartao>
 
-        <div className="overflow-hidden rounded-lg border border-border">
+        {/* No mobile a tabela de 3 colunas estoura a largura: vira cartões. */}
+        <ul className="flex flex-col gap-2 sm:hidden">
+          {comparativo.map((linha) => (
+            <li
+              key={linha.recurso}
+              className="rounded-lg border border-border bg-card p-3"
+            >
+              <p className="text-[13px] font-semibold">{linha.recurso}</p>
+              <div className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-[12px] leading-snug">
+                <span className="font-medium text-muted-foreground">
+                  Grátis
+                </span>
+                <span className="text-muted-foreground">{linha.free}</span>
+                <span className="font-medium text-brand-strong">Completo</span>
+                <span>{linha.pago}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-hidden rounded-lg border border-border sm:block">
           <table className="w-full text-[13px]">
             <thead>
               <tr className="border-b border-border bg-muted/60">

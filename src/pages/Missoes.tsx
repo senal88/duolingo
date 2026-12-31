@@ -68,7 +68,7 @@ export default function Missoes() {
       <header className="flex items-center gap-3">
         <button
           onClick={() => navigate('/')}
-          className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="-ml-2 grid h-11 w-11 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
           aria-label="Voltar"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -156,6 +156,7 @@ export default function Missoes() {
                   tamanho="sm"
                   variante="dourado"
                   onClick={() => resgatarDiaria(q.id)}
+                  className="h-11 shrink-0 px-4"
                 >
                   Abrir baú
                 </Botao>
@@ -206,6 +207,7 @@ export default function Missoes() {
                   tamanho="sm"
                   variante="dourado"
                   onClick={() => resgatarSemanal(q.id)}
+                  className="h-11 shrink-0 px-4"
                 >
                   Resgatar
                 </Botao>
@@ -260,13 +262,14 @@ export default function Missoes() {
                   dispatch({ type: 'RESGATAR_AMIGO' })
                   tocarSom('conclusao')
                 }}
+                className="h-11 shrink-0 px-4"
               >
                 Resgatar
               </Botao>
             ) : (
               <button
                 onClick={() => navigate('/praticar/amigo')}
-                className="text-[11px] font-medium text-brand-strong hover:underline"
+                className="inline-flex min-h-[44px] items-center text-[11px] font-medium text-brand-strong hover:underline"
               >
                 Ver detalhes
               </button>

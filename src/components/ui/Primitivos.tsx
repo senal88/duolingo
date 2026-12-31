@@ -180,7 +180,7 @@ export function Dialogo({
           <h2 className="text-lg font-semibold">{titulo}</h2>
           <button
             onClick={onFechar}
-            className="rounded-md px-1.5 text-xl leading-none text-muted-foreground transition-colors hover:text-foreground"
+            className="-mr-1.5 grid h-11 w-11 place-items-center rounded-full text-xl leading-none text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             aria-label="Fechar"
           >
             ×
