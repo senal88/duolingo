@@ -51,8 +51,12 @@ export default function Historia() {
   const acertou = escolha !== null && escolha === idCerta
 
   const concluir = () => {
-    dispatch({ type: 'CONCLUIR_HISTORIA', payload: { id: historia.id } })
-    tocarSom('conclusao')
+    // P0A-C — resultado REAL: só acerto genuíno rende XP/gemas; erro é registrado.
+    dispatch({
+      type: 'CONCLUIR_HISTORIA',
+      payload: { id: historia.id, acertos: acertou ? 1 : 0 },
+    })
+    tocarSom(acertou ? 'conclusao' : 'erro')
     setFase('fim')
   }
 
@@ -177,7 +181,7 @@ export default function Historia() {
           <div>
             <p className="text-lg font-semibold">História concluída</p>
             <p className="mt-1 text-[13px] text-muted-foreground">
-              +15 XP e 5 gemas
+              {acertou ? '+15 XP e 5 gemas' : 'Sem acerto — sem XP desta vez'}
             </p>
           </div>
           <div className="flex w-full flex-col gap-2">

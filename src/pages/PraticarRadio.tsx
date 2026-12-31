@@ -123,23 +123,14 @@ export default function PraticarRadio() {
 
   const encerrar = () => {
     pararFala()
-    if (ouvidas >= 3) {
+    /* P0A-C — ouvir não é acerto: a escuta passiva fica como EXPOSIÇÃO
+       (registro de histórico com zero XP/acerto), nunca como lição,
+       revisão ou pontuação. Só perguntas respondidas entrariam na
+       acurácia — e o Rádio não tem perguntas. */
+    if (ouvidas > 0) {
       dispatch({
-        type: 'COMPLETAR_LICAO',
-        payload: {
-          lesson: {
-            id: 'radio-livre',
-            titulo: 'Rádio',
-            resumo: 'Escuta passiva',
-            xp: Math.min(20, ouvidas * 2),
-            exercises: [],
-          },
-          acertos: 0,
-          erros: 0,
-          tipo: 'revisao',
-          perfeita: false,
-          xpReal: 0,
-        },
+        type: 'CONCLUIR_HISTORIA',
+        payload: { id: `radio-${ouvidas}`, acertos: 0 },
       })
     }
     setTocando(false)

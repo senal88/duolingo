@@ -161,7 +161,7 @@ type Action =
   | { type: 'COMPRAR'; payload: string }
   | { type: 'RESGATAR_MISSAO'; payload: { id: string; diaria: boolean } }
   | { type: 'RESGATAR_AMIGO' }
-  | { type: 'CONCLUIR_HISTORIA'; payload: { id: string } }
+  | { type: 'CONCLUIR_HISTORIA'; payload: { id: string; acertos: number } }
   | { type: 'PRATICAR_PALAVRAS'; payload: { id: string; acertos: number } }
   | { type: 'REPARAR_OFENSIVA' }
   | { type: 'RECARGA_ENERGIA' }
@@ -797,12 +797,18 @@ const reduzir = (estado: AppState, action: Action): AppState => {
     }
 
     case 'CONCLUIR_HISTORIA': {
-      const xp = 15
+      const { acertos } = action.payload
+      const xp = acertos > 0 ? 15 : 0
+      const gems = acertos > 0 ? 5 : 0
       const proximo = {
         ...estado,
         xp: estado.xp + xp,
-        gems: estado.gems + 5,
-        ...progredirMissoes(estado, { xp, exercicios: 1, acertos: 1 }),
+        gems: estado.gems + gems,
+        ...progredirMissoes(estado, {
+          xp,
+          exercicios: 1,
+          acertos,
+        }),
       }
       return {
         ...proximo,
@@ -811,9 +817,9 @@ const reduzir = (estado: AppState, action: Action): AppState => {
           tipo: 'historia',
           titulo: action.payload.id,
           xp,
-          acertos: 1,
-          erros: 0,
-          perfeita: true,
+          acertos,
+          erros: acertos > 0 ? 0 : 1,
+          perfeita: acertos > 0,
         }),
       }
     }
