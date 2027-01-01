@@ -40,6 +40,10 @@ const App = () => (
             <Routes>
               <Route element={<Layout />}>
                 <Route path="/" element={<Trilha />} />
+                {/* Links antigos (/trilha, /ultra) caem na própria trilha —
+                    nunca no 404 genérico. */}
+                <Route path="/trilha" element={<Trilha />} />
+                <Route path="/ultra" element={<Trilha />} />
                 <Route path="/praticar" element={<Praticar />} />
                 <Route
                   path="/praticar/palavras"
